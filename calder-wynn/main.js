@@ -12,8 +12,12 @@
   // version B: scrolling down, the bar scrolls away with the hero (the logo stays in its cut-out) and the floating bar
   // drops in once past it; scrolling back up, the floating bar stays until the very top, then slips back into place
   const framedNav = !!hero && document.body.classList.contains('framed');
+  // the hero's height is measured when it changes, not on every scroll step (reading it while scrolling forced a
+  // fresh layout each step, which made arrow-key scrolling stutter; 28 Nov 2026)
+  let heroH = hero ? hero.offsetHeight : 0;
+  if (hero) new ResizeObserver(() => { heroH = hero.offsetHeight; }).observe(hero);
   const onScroll = () => {
-    const solid = !hero || window.scrollY > hero.offsetHeight - 90;
+    const solid = !hero || window.scrollY > heroH - 90;
     if (framedNav) {
       if (solid) nav.classList.add('is-solid');
       else if (window.scrollY <= 1) nav.classList.remove('is-solid');
@@ -33,9 +37,17 @@
   const setDock = () => dock && dock.classList.toggle('is-on', pastHero && !bookBox && !document.body.classList.contains('is-locked'));
   const agentBox = document.querySelector('.agent');
   if (agentBox && dock) {
-    const checkBox = () => { const r = agentBox.getBoundingClientRect(); const v = r.bottom > 120 && r.top < window.innerHeight - 120; if (v !== bookBox) { bookBox = v; setDock(); } };
-    addEventListener('scroll', checkBox, { passive: true }); addEventListener('resize', checkBox); checkBox();
+    // watched by the browser (no measuring on every scroll step): "on screen" = inside the window less 120px top and bottom
+    new IntersectionObserver(([e]) => { if (e.isIntersecting !== bookBox) { bookBox = e.isIntersecting; setDock(); } }, { rootMargin: '-120px 0px -120px 0px' }).observe(agentBox);
   }
+  /* while the page is scrolling, the glowing buttons hold still (resuming a moment after), so the browser has nothing
+     else to redraw and arrow-key and wheel scrolling stay smooth */
+  let scrollT;
+  addEventListener('scroll', () => {
+    if (!scrollT) document.documentElement.classList.add('is-scrolling');
+    clearTimeout(scrollT);
+    scrollT = setTimeout(() => { document.documentElement.classList.remove('is-scrolling'); scrollT = 0; }, 180);
+  }, { passive: true });
   const fabEl = document.querySelector('.wa-fab');
   if (hero) document.body.classList.add('has-hero');
   const setFab = () => fabEl && fabEl.classList.toggle('is-on', pastHero);
@@ -81,6 +93,9 @@
   document.addEventListener('click', (e) => { if (isOpen() && !sheet.contains(e.target) && !openBtn.contains(e.target)) setMenu(false); });
   addEventListener('scroll', () => { if (isOpen()) place(); }, { passive: true });
   addEventListener('resize', () => { if (isOpen()) place(); });
+
+  /* the glow's strip of light: a clipping span the strip slides inside (transform only, so it runs on the graphics card) */
+  $$('.btn--glow').forEach((b) => { if (!b.querySelector('.glow-run')) b.insertAdjacentHTML('afterbegin', '<span class="glow-run" aria-hidden="true"></span>'); });
 
   /* the strips loop seamlessly at one fixed speed: nothing pauses, slows or stops them */
   $$('.strip__track').forEach((track) => {
@@ -1051,7 +1066,8 @@
       clone.style.left = `${r.left}px`; clone.style.top = `${r.top}px`;
       const w = clone.getBoundingClientRect().width || r.width, h = r.height;
       const k = Math.min(innerWidth < 640 ? 2 : 2.7, (innerWidth * 0.84) / w);
-      clone.style.transform = `translate(${(innerWidth - w * k) / 2 - r.left}px, ${(innerHeight - h * k) / 2 - r.top}px) scale(${k})`;
+      // 5% above the middle of the screen: dead centre looked low on phones (28 Nov 2026)
+      clone.style.transform = `translate(${(innerWidth - w * k) / 2 - r.left}px, ${(innerHeight - h * k) / 2 - innerHeight * 0.05 - r.top}px) scale(${k})`;
       intro.classList.add('is-drawing');
       timers.push(setTimeout(() => { written = true; check(); }, (end + 0.9) * 1000));
     };

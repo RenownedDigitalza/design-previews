@@ -12,8 +12,12 @@
   // version B: scrolling down, the bar scrolls away with the hero (the logo stays in its cut-out) and the floating bar
   // drops in once past it; scrolling back up, the floating bar stays until the very top, then slips back into place
   const framedNav = !!hero && document.body.classList.contains('framed');
+  // the hero's height is measured when it changes, not on every scroll step (reading it while scrolling forced a
+  // fresh layout each step, which made arrow-key scrolling stutter; 28 Nov 2026)
+  let heroH = hero ? hero.offsetHeight : 0;
+  if (hero) new ResizeObserver(() => { heroH = hero.offsetHeight; }).observe(hero);
   const onScroll = () => {
-    const solid = !hero || window.scrollY > hero.offsetHeight - 90;
+    const solid = !hero || window.scrollY > heroH - 90;
     if (framedNav) {
       if (solid) nav.classList.add('is-solid');
       else if (window.scrollY <= 1) nav.classList.remove('is-solid');
@@ -34,9 +38,22 @@
   // ...and while the home page's closing "Book a viewing" band is on screen, so there's never two Book buttons at once
   const boxes = [document.querySelector('.agent'), document.querySelector('.cta .band')].filter(Boolean);
   if (boxes.length && dock) {
-    const checkBox = () => { const v = boxes.some((b) => { const r = b.getBoundingClientRect(); return r.bottom > 120 && r.top < window.innerHeight - 120; }); if (v !== bookBox) { bookBox = v; setDock(); } };
-    addEventListener('scroll', checkBox, { passive: true }); addEventListener('resize', checkBox); checkBox();
+    // watched by the browser (no measuring on every scroll step): "on screen" = inside the window less 120px top and bottom
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      const v = seen.size > 0; if (v !== bookBox) { bookBox = v; setDock(); }
+    }, { rootMargin: '-120px 0px -120px 0px' });
+    boxes.forEach((b) => io.observe(b));
   }
+  /* while the page is scrolling, the glowing buttons hold still (resuming a moment after), so the browser has nothing
+     else to redraw and arrow-key and wheel scrolling stay smooth */
+  let scrollT;
+  addEventListener('scroll', () => {
+    if (!scrollT) document.documentElement.classList.add('is-scrolling');
+    clearTimeout(scrollT);
+    scrollT = setTimeout(() => { document.documentElement.classList.remove('is-scrolling'); scrollT = 0; }, 180);
+  }, { passive: true });
   const fabEl = document.querySelector('.wa-fab');
   if (hero) document.body.classList.add('has-hero');
   const setFab = () => fabEl && fabEl.classList.toggle('is-on', pastHero);
@@ -82,6 +99,9 @@
   document.addEventListener('click', (e) => { if (isOpen() && !sheet.contains(e.target) && !openBtn.contains(e.target)) setMenu(false); });
   addEventListener('scroll', () => { if (isOpen()) place(); }, { passive: true });
   addEventListener('resize', () => { if (isOpen()) place(); });
+
+  /* the glow's strip of light: a clipping span the strip slides inside (transform only, so it runs on the graphics card) */
+  $$('.btn--glow').forEach((b) => { if (!b.querySelector('.glow-run')) b.insertAdjacentHTML('afterbegin', '<span class="glow-run" aria-hidden="true"></span>'); });
 
   /* the strips loop seamlessly at one fixed speed: nothing pauses, slows or stops them */
   $$('.strip__track').forEach((track) => {
