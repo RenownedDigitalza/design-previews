@@ -156,6 +156,9 @@
     notch.style.setProperty('--notch-h', `${Math.round(h)}px`);
   };
   window.addEventListener('resize', sizeNotch);
+  // the hero's photo arrows sit just left of the bottom-right rating tab, whatever its size
+  const sizeCut = () => { const cut = $('.framed .hero__cut'); if (!cut || !hero) return; hero.style.setProperty('--cut-w', `${cut.offsetWidth}px`); hero.style.setProperty('--cut-h', `${cut.offsetHeight}px`); };
+  sizeCut(); window.addEventListener('resize', sizeCut); document.fonts?.ready.then(sizeCut);
   document.fonts?.ready.then(sizeNotch);
 
   /* open hours on the landing screen: live open/closed in Cape Town time; the card starts open on a desktop */
@@ -460,7 +463,8 @@
       ready(imgs[0]).then(() => {
         imgs[0].classList.add('is-on');
         bar?.classList.add('is-on');
-        runShow($('.hero'), imgs, bar ? $$('.hero__dashes i', bar) : [], $('[data-hero-cap]'), bar);
+        const heroNav = $('[data-hero-nav]'); heroNav?.classList.add('is-on');
+        runShow($('.hero'), imgs, bar ? $$('.hero__dashes i', bar) : [], $('[data-hero-cap]'), heroNav);
       });
     };
     // first visit: wait for the film to end and the hero to settle; later visits: a moment on the still first
