@@ -8,6 +8,32 @@
   const dock = $('#dock');
   const hero = $('.hero');
 
+  /* home links: whichever home version the visitor came in on (framed.html is the default on inner pages) */
+  try {
+    const page = location.pathname.split('/').pop();
+    if (page === 'index.html' || page === 'framed.html') sessionStorage.setItem('cw-home', page);
+    else if (page === '' ) sessionStorage.setItem('cw-home', 'index.html');
+    if (sessionStorage.getItem('cw-home') === 'index.html') $$('a[href^="framed.html"]').forEach((a) => { a.setAttribute('href', a.getAttribute('href').replace(/^framed\.html/, 'index.html')); });
+  } catch { /* private mode: keep the default */ }
+
+  /* our own "are you sure?" box (the browser's confirm() can't be styled): the safe choice is green, on the right */
+  const ask = ({ title, text, yes, no = 'Cancel' }) => new Promise((done) => {
+    const d = document.createElement('dialog');
+    d.className = 'ask';
+    d.setAttribute('aria-labelledby', 'ask-h'); d.setAttribute('aria-describedby', 'ask-p');
+    d.innerHTML = `<span class="ask__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></span>
+      <h2 id="ask-h"></h2><p id="ask-p"></p>
+      <div class="ask__row"><button type="button" class="ask__quiet" data-ask-yes></button><button type="button" class="btn btn--primary" data-ask-no autofocus></button></div>`;
+    d.querySelector('h2').textContent = title; d.querySelector('p').textContent = text;
+    d.querySelector('[data-ask-yes]').textContent = yes; d.querySelector('[data-ask-no]').textContent = no;
+    let answer = false;
+    d.querySelector('[data-ask-yes]').addEventListener('click', () => { answer = true; d.close(); });
+    d.querySelector('[data-ask-no]').addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // a tap on the dimmed page behind = cancel
+    d.addEventListener('close', () => { d.remove(); done(answer); });
+    document.body.append(d); d.showModal();
+  });
+
   /* nav: solid once the hero has scrolled under it (always solid on the inner pages) */
   // version B: scrolling down, the bar scrolls away with the hero (the logo stays in its cut-out) and the floating bar
   // drops in once past it; scrolling back up, the floating bar stays until the very top, then slips back into place
@@ -297,8 +323,8 @@
       try { localStorage.removeItem(ACC); } catch { /* ignore */ }
       paintHearts(); paintProfile(); draw(); toast('You are logged out'); window.scrollTo(0, 0);
     });
-    $('[data-pf-delete]').addEventListener('click', () => {
-      if (!confirm('Delete your account, saved homes, viewings and history from this device? This cannot be undone.')) return;
+    $('[data-pf-delete]').addEventListener('click', async () => {
+      if (!await ask({ title: 'Delete your account?', text: 'Your account, saved homes, viewings and history will be removed from this device. This can\'t be undone.', yes: 'Delete everything' })) return;
       try { [ACC, SAVED, SEEN, 'cw-bookings'].forEach((k) => localStorage.removeItem(k)); } catch { /* ignore */ }
       saved.clear(); paintHearts(); paintProfile(); draw(); toast('Your account and data are deleted'); window.scrollTo(0, 0);
     });
@@ -647,6 +673,29 @@
     };
     setInterval(refresh, 30000);
     window.addEventListener('storage', refresh);
+
+    /* mobile numbers: spaced as they are typed, the South African way: 082 555 0142, or +27 82 555 0142 */
+    const tel = $('#d-phone');
+    if (tel) {
+      const fmt = (v) => {
+        const intl = v.trim().startsWith('+');
+        const d = v.replace(/\D/g, '').slice(0, intl ? 11 : 10);
+        if (intl) return ('+' + [d.slice(0, 2), d.slice(2, 4), d.slice(4, 7), d.slice(7, 11)].filter(Boolean).join(' ')).trim();
+        return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 10)].filter(Boolean).join(' ');
+      };
+      const tidy = () => {
+        const at = tel.selectionStart ?? tel.value.length;
+        const digitsBefore = tel.value.slice(0, at).replace(/\D/g, '').length; // keep the cursor after the same digit
+        const out = fmt(tel.value);
+        if (out === tel.value) return;
+        tel.value = out;
+        let pos = 0, seen = 0;
+        while (pos < out.length && seen < digitsBefore) { if (/\d/.test(out[pos])) seen++; pos++; }
+        try { tel.setSelectionRange(pos, pos); } catch { /* some inputs don't allow it */ }
+      };
+      tel.addEventListener('input', tidy); tel.addEventListener('change', tidy);
+      tel.setAttribute('maxlength', '16');
+    }
 
     /* step 3: details, then confirm */
     $$('[data-back]').forEach((b) => b.addEventListener('click', () => show(+b.closest('[data-step]').dataset.step - 1)));
