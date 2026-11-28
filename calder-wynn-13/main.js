@@ -17,20 +17,27 @@
   } catch { /* private mode: keep the default */ }
 
   /* our own "are you sure?" box (the browser's confirm() can't be styled): the safe choice is green, on the right */
-  const ask = ({ title, text, yes, no = 'Cancel' }) => new Promise((done) => {
+  const ASK_ICONS = {
+    bin: 'M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3', // deleting: red
+    logout: 'M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9', // logging out: grey
+  };
+  const ask = ({ title, text, yes, no = 'Cancel', icon = 'bin' }) => new Promise((done) => {
     const d = document.createElement('dialog');
-    d.className = 'ask';
+    d.className = `ask ask--${icon}`;
     d.setAttribute('aria-labelledby', 'ask-h'); d.setAttribute('aria-describedby', 'ask-p');
-    d.innerHTML = `<span class="ask__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></span>
+    d.innerHTML = `<span class="ask__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ASK_ICONS[icon] || ASK_ICONS.bin}"/></svg></span>
       <h2 id="ask-h"></h2><p id="ask-p"></p>
       <div class="ask__row"><button type="button" class="ask__quiet" data-ask-yes></button><button type="button" class="btn btn--primary" data-ask-no autofocus></button></div>`;
     d.querySelector('h2').textContent = title; d.querySelector('p').textContent = text;
     d.querySelector('[data-ask-yes]').textContent = yes; d.querySelector('[data-ask-no]').textContent = no;
-    let answer = false;
-    d.querySelector('[data-ask-yes]').addEventListener('click', () => { answer = true; d.close(); });
-    d.querySelector('[data-ask-no]').addEventListener('click', () => d.close());
-    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // a tap on the dimmed page behind = cancel
-    d.addEventListener('close', () => { d.remove(); done(answer); });
+    // the buttons answer straight away; the dialog's own close event only covers Esc (it can arrive late, so it never decides alone)
+    let settled = false;
+    const finish = (answer) => { if (settled) return; settled = true; if (d.open) d.close(); d.remove(); done(answer); };
+    d.querySelector('[data-ask-yes]').addEventListener('click', () => finish(true));
+    d.querySelector('[data-ask-no]').addEventListener('click', () => finish(false));
+    d.addEventListener('click', (e) => { if (e.target === d) finish(false); }); // a tap on the dimmed page behind = cancel
+    d.addEventListener('cancel', () => finish(false)); // Esc
+    d.addEventListener('close', () => finish(false));
     document.body.append(d); d.showModal();
   });
 
@@ -319,7 +326,8 @@
     draw();
     $('[data-pf-signin]').addEventListener('click', () => openSignup?.(null, { signin: true, then: draw }));
     $('[data-pf-join]').addEventListener('click', () => openSignup?.(null, { signin: false, then: draw }));
-    $('[data-pf-logout]').addEventListener('click', () => {
+    $('[data-pf-logout]').addEventListener('click', async () => {
+      if (!await ask({ title: 'Log out?', text: 'Your saved homes and viewings stay on this device. Sign in again to see them.', yes: 'Log out', icon: 'logout' })) return;
       try { localStorage.removeItem(ACC); } catch { /* ignore */ }
       paintHearts(); paintProfile(); draw(); toast('You are logged out'); window.scrollTo(0, 0);
     });
