@@ -8,6 +8,14 @@
   const dock = $('#dock');
   const hero = $('.hero');
 
+  /* home links: whichever home version the visitor came in on (framed.html is the default on inner pages) */
+  try {
+    const page = location.pathname.split('/').pop();
+    if (page === 'index.html' || page === 'framed.html') sessionStorage.setItem('cw-home', page);
+    else if (page === '') sessionStorage.setItem('cw-home', 'index.html');
+    if (sessionStorage.getItem('cw-home') === 'index.html') $$('a[href^="framed.html"]').forEach((a) => { a.setAttribute('href', a.getAttribute('href').replace(/^framed\.html/, 'index.html')); });
+  } catch { /* private mode: keep the default */ }
+
   /* nav: solid once the hero has scrolled under it (always solid on the inner pages) */
   // version B: scrolling down, the bar scrolls away with the hero (the logo stays in its cut-out) and the floating bar
   // drops in once past it; scrolling back up, the floating bar stays until the very top, then slips back into place
