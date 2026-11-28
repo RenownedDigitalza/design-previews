@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a viewing · Calder &amp; Wynn</title>
+<meta name="description" content="Book a private viewing in three steps: choose the house, pick a free day and time, add your details.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book a viewing · Calder &amp; Wynn">
+<meta property="og:description" content="Book a private viewing in three steps: choose the house, pick a free day and time, add your details.">
+<meta property="og:image" content="/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1111">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.min.css?v=aa58a708">
+<!-- always the newest version: GitHub Pages lets browsers keep a page for 10 minutes, so each page asks for version.txt (never cached)
+     and, if the site has changed since this copy was saved, reloads the fresh copy once. On a host where pages are not cached
+     (Cloudflare Pages / Netlify with Cache-Control: no-cache on HTML) this script can be removed. -->
+<script>(function(){var v='aa58a708';if(!window.fetch||/[?&]fresh=/.test(location.search))return;fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():v}).then(function(n){n=n.trim();if(n&&n!==v&&/^[0-9a-f]{8}$/.test(n))location.replace(location.pathname+'?fresh='+n+location.hash)}).catch(function(){})})();</script>
+<script>
+// logo intro: once per visit (tab session), never with reduced motion. The CSS runs it; this only switches it on and off.
+(() => { try {
+  if (sessionStorage.getItem('intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sessionStorage.setItem('intro-seen', '1');
+  const h = document.documentElement; h.classList.add('is-intro', 'intro-hold', 'hero-film');
+  window.__introT = setTimeout(() => h.classList.remove('is-intro', 'intro-hold', 'hero-film'), 6000); // safety net; main.js runs the intro
+} catch (e) {} })();
+</script>
+<script>
+// the photo-flies-into-the-page animation only runs going INTO a house page. Leaving one (back button or a link),
+// the photos would fly back to cards that have moved, which looks like the page reshuffling, so it is skipped.
+(() => {
+  const houses = ["linden-row.html","mill-pond-road.html","cavendish-close.html","quarry-lane.html","kloof-terrace.html","glen-crescent.html","oak-hollow.html","harbour-ridge.html","beach-road-apartment.html","stadium-view.html","fish-eagle-lane.html","sandy-cove.html","upper-bishops.html","protea-close.html","liesbeek-walk.html","chapel-gardens.html","campground-row.html","forest-glade.html","vineyard-way.html","silvertree-close.html","vlei-view.html","kite-beach-house.html","aurora-heights.html","rosewood-crest.html","panorama-rise.html","lagoon-gate.html","helderberg-view.html","eikehof.html","jonkershoek-house.html","bay-crescent.html"];
+  const isHouse = (url) => !!url && houses.some((h) => new URL(url, location.href).pathname.endsWith('/' + h));
+  addEventListener('pageswap', (e) => { if (e.viewTransition && (isHouse(location.href) || e.activation?.navigationType === 'traverse')) e.viewTransition.skipTransition(); });
+  addEventListener('pagereveal', (e) => { const a = window.navigation?.activation; if (e.viewTransition && a && (isHouse(a.from?.url) || a.navigationType === 'traverse')) e.viewTransition.skipTransition(); });
+})();
+</script>
+</head>
+<body class="listing booking-page">
+<div class="intro" aria-hidden="true"><div class="intro__bg"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="back" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 20 20"><path d="M6.6 2.8 8.4 6.6 6.9 8.1a10 10 0 0 0 5 5l1.5-1.5 3.8 1.8-.5 3a1.6 1.6 0 0 1-1.7 1.3A14.8 14.8 0 0 1 2.3 4.4 1.6 1.6 0 0 1 3.6 2.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="mail" viewBox="0 0 20 20"><path d="M3 5h14v10H3z M3.5 5.5 10 11l6.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 20 20"><path d="M10 18s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="menu" viewBox="0 0 20 20"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="send" viewBox="0 0 20 20"><path fill="currentColor" d="M3 17.5 18 10 3 2.5l.1 5.8L13 10l-9.9 1.7z"/></symbol>
+  <symbol id="grid" viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="verified" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.5l2.2 1.6 2.7-.1.9 2.6 2.2 1.6-.8 2.6.8 2.6-2.2 1.6-.9 2.6-2.7-.1L10 18.5l-2.2-1.6-2.7.1-.9-2.6L2 12.8l.8-2.6L2 7.6l2.2-1.6.9-2.6 2.7.1z"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bed" viewBox="0 0 20 20"><path d="M2.5 4.5v11M2.5 12h15v3.5M17.5 12V9.5a2 2 0 0 0-2-2H9V12M5.8 10.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bath" viewBox="0 0 20 20"><path d="M2.5 10h15v1.5a4.5 4.5 0 0 1-4.5 4.5H7a4.5 4.5 0 0 1-4.5-4.5zM5 10V5.2a1.7 1.7 0 0 1 3.3-.6M6 16l-1 1.6M14 16l1 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="size" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM3 7h2.5M3 11h2.5M7 3v2.5M11 3v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="car" viewBox="0 0 20 20"><path d="M3 14v-3l1.8-4.2A1.5 1.5 0 0 1 6.2 6h7.6a1.5 1.5 0 0 1 1.4.8L17 11v3zM3 14v2h2.5v-2M14.5 14v2H17v-2M6 11.2h.01M14 11.2h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="filter" viewBox="0 0 20 20"><path d="M3 5.5h8.5M15.5 5.5H17M3 10h2M9 10h8M3 14.5h8.5M15.5 14.5H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="13.5" cy="5.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="10" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13.5" cy="14.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="user" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 17c.9-3 3.3-4.6 6.2-4.6s5.3 1.6 6.2 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="logout" viewBox="0 0 20 20"><path d="M8 4H5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 5 16h3M12.5 13.5 16 10l-3.5-3.5M16 10H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.5-9.2-9.1C1.6 8 3.7 4.6 7.1 4.6c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.4 0 5.5 3.4 4.3 6.6-1.8 4.6-9.2 9.1-9.2 9.1z" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="logo" href="index.html#top" aria-label="Calder and Wynn, home">
+      <span class="logo__mark" aria-hidden="true">C&amp;W</span>
+      <span class="logo__name"><b>Calder &amp; Wynn</b><small>Private home sales</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="listings.html">Listings</a>
+      <a href="index.html#viewings">Viewings</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--glass btn--round nav__social" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Calder and Wynn on Instagram"><img class="brand brand--light" src="brand/instagram-glyph-white.svg" alt="" width="18" height="18"><img class="brand brand--dark" src="brand/instagram-glyph-black.svg" alt="" width="18" height="18"></a>
+      <a class="btn btn--glass btn--round nav__social" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Calder and Wynn on Facebook"><img class="brand brand--light" src="brand/facebook-logo-white.png" alt="" width="18" height="18"><img class="brand brand--dark" src="brand/facebook-logo-blue.png" alt="" width="18" height="18"></a>
+      <a class="btn btn--glass btn--round nav__profile" href="profile.html" data-profile-link aria-label="Your profile"><span class="nav__avatar" data-profile-initial><svg class="" aria-hidden="true"><use href="#user"/></svg></span></a>
+      <a class="btn btn--glass btn--round" href="tel:+27215550142" aria-label="Call 021 555 0142"><svg class="" aria-hidden="true"><use href="#phone"/></svg></a>
+      <button class="btn btn--glass btn--round nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open the menu" data-menu-open><svg class="" aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- the menu: a small dropdown under the menu button, not a full page -->
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a class="sheet__profile" href="profile.html" data-profile-link data-menu-link>
+    <span class="sheet__avatar" data-profile-initial aria-hidden="true"><svg class="" aria-hidden="true"><use href="#user"/></svg></span>
+    <span class="sheet__who"><b data-profile-name>Sign in</b><small data-profile-sub>Save homes, see your viewings</small></span>
+  </a>
+  <ul class="sheet__links">
+    <li><a href="index.html#top" data-menu-link>Home</a></li>
+    <li><a href="listings.html" data-menu-link>Listings</a></li>
+    <li><a href="index.html#viewings" data-menu-link>How a viewing works</a></li>
+    <li><a href="index.html#visit" data-menu-link>Office</a></li>
+    <li><a href="index.html#staff" data-menu-link>Staff</a></li>
+    <li><a href="index.html#reviews" data-menu-link>Reviews</a></li>
+    <li><a href="index.html#faq" data-menu-link>FAQ</a></li>
+    <li><a href="#contact" data-menu-link>Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="page-top">
+  <section class="section" style="padding-top:32px" aria-labelledby="book-h">
+    <div class="wrap booking">
+      <div>
+        <span class="label">Book a viewing</span>
+        <h1 id="book-h"><span class="thin">Three steps,</span> <span class="bold">one hour.</span></h1>
+        <ol class="stepper" data-stepper>
+          <li class="is-now"><b>1</b> House</li>
+          <li><b>2</b> Day &amp; time</li>
+          <li><b>3</b> Your details</li>
+        </ol>
+
+        <section class="step-panel" data-step="1" aria-labelledby="s1-h">
+          <h2 id="s1-h">Which house would you like to see?</h2>
+          <div class="field pick__find"><label for="pick-q">Find a house</label><input id="pick-q" type="search" placeholder="Name, suburb or region" autocomplete="off" enterkeyhint="search" data-pick-find></div>
+          <div class="pick" role="radiogroup" aria-label="Houses">
+            <label><input type="radio" name="house" value="linden-row" data-name="Linden Row" data-area="Constantia" data-find="linden row constantia southern suburbs" data-price="R 4,950,000" data-img="https://images.unsplash.com/photo-1771366260867-7e07094579d7?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1771366260867-7e07094579d7?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Linden Row</b><small>Constantia · 4 bed · R 4,950,000</small></span></label>
+            <label><input type="radio" name="house" value="mill-pond-road" data-name="Mill Pond Road" data-area="Durbanville" data-find="mill pond road durbanville northern suburbs" data-price="R 5,400,000" data-img="https://images.unsplash.com/photo-1627141234469-24711efb373c?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1627141234469-24711efb373c?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Mill Pond Road</b><small>Durbanville · 3 bed · R 5,400,000</small></span></label>
+            <label><input type="radio" name="house" value="cavendish-close" data-name="Cavendish Close" data-area="Constantia" data-find="cavendish close constantia southern suburbs" data-price="R 7,850,000" data-img="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Cavendish Close</b><small>Constantia · 5 bed · R 7,850,000</small></span></label>
+            <label><input type="radio" name="house" value="quarry-lane" data-name="Quarry Lane" data-area="Somerset West" data-find="quarry lane somerset west helderberg" data-price="R 5,150,000" data-img="https://images.unsplash.com/photo-1783125127341-81112b795c23?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1783125127341-81112b795c23?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Quarry Lane</b><small>Somerset West · 4 bed · R 5,150,000</small></span></label>
+            <label><input type="radio" name="house" value="kloof-terrace" data-name="Kloof Terrace" data-area="Camps Bay" data-find="kloof terrace camps bay atlantic seaboard" data-price="R 18,500,000" data-img="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Kloof Terrace</b><small>Camps Bay · 5 bed · R 18,500,000</small></span></label>
+            <label><input type="radio" name="house" value="glen-crescent" data-name="Glen Crescent" data-area="Camps Bay" data-find="glen crescent camps bay atlantic seaboard" data-price="R 12,900,000" data-img="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Glen Crescent</b><small>Camps Bay · 4 bed · R 12,900,000</small></span></label>
+            <label><input type="radio" name="house" value="oak-hollow" data-name="Oak Hollow" data-area="Hout Bay" data-find="oak hollow hout bay atlantic seaboard" data-price="R 8,750,000" data-img="https://images.unsplash.com/photo-1757524492552-d47a66a2b63e?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1757524492552-d47a66a2b63e?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Oak Hollow</b><small>Hout Bay · 4 bed · R 8,750,000</small></span></label>
+            <label><input type="radio" name="house" value="harbour-ridge" data-name="Harbour Ridge" data-area="Hout Bay" data-find="harbour ridge hout bay atlantic seaboard" data-price="R 6,450,000" data-img="https://images.unsplash.com/photo-1756706718604-ef4af3970e33?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1756706718604-ef4af3970e33?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Harbour Ridge</b><small>Hout Bay · 3 bed · R 6,450,000</small></span></label>
+            <label><input type="radio" name="house" value="beach-road-apartment" data-name="Beach Road Apartment" data-area="Sea Point" data-find="beach road apartment sea point atlantic seaboard" data-price="R 4,200,000" data-img="https://images.unsplash.com/photo-1624204386084-dd8c05e32226?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1624204386084-dd8c05e32226?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Beach Road Apartment</b><small>Sea Point · 2 bed · R 4,200,000</small></span></label>
+            <label><input type="radio" name="house" value="stadium-view" data-name="Stadium View" data-area="Green Point" data-find="stadium view green point atlantic seaboard" data-price="R 3,650,000" data-img="https://images.unsplash.com/photo-1604142484923-2cc1b626c481?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1604142484923-2cc1b626c481?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Stadium View</b><small>Green Point · 2 bed · R 3,650,000</small></span></label>
+            <label><input type="radio" name="house" value="fish-eagle-lane" data-name="Fish Eagle Lane" data-area="Noordhoek" data-find="fish eagle lane noordhoek atlantic seaboard" data-price="R 7,300,000" data-img="https://images.unsplash.com/photo-1766603636700-e9d80473f40f?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1766603636700-e9d80473f40f?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Fish Eagle Lane</b><small>Noordhoek · 4 bed · R 7,300,000</small></span></label>
+            <label><input type="radio" name="house" value="sandy-cove" data-name="Sandy Cove" data-area="Llandudno" data-find="sandy cove llandudno atlantic seaboard" data-price="R 21,000,000" data-img="https://images.unsplash.com/photo-1748063578185-3d68121b11ff?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1748063578185-3d68121b11ff?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Sandy Cove</b><small>Llandudno · 5 bed · R 21,000,000</small></span></label>
+            <label><input type="radio" name="house" value="upper-bishops" data-name="Upper Bishops" data-area="Bishopscourt" data-find="upper bishops bishopscourt southern suburbs" data-price="R 16,750,000" data-img="https://images.unsplash.com/photo-1778910554261-837b19e25c26?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1778910554261-837b19e25c26?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Upper Bishops</b><small>Bishopscourt · 6 bed · R 16,750,000</small></span></label>
+            <label><input type="radio" name="house" value="protea-close" data-name="Protea Close" data-area="Bishopscourt" data-find="protea close bishopscourt southern suburbs" data-price="R 11,200,000" data-img="https://images.unsplash.com/photo-1757361652977-218a1173e8d6?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1757361652977-218a1173e8d6?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Protea Close</b><small>Bishopscourt · 5 bed · R 11,200,000</small></span></label>
+            <label><input type="radio" name="house" value="liesbeek-walk" data-name="Liesbeek Walk" data-area="Newlands" data-find="liesbeek walk newlands southern suburbs" data-price="R 7,950,000" data-img="https://images.unsplash.com/photo-1690731987727-ab5daed3620b?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1690731987727-ab5daed3620b?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Liesbeek Walk</b><small>Newlands · 4 bed · R 7,950,000</small></span></label>
+            <label><input type="radio" name="house" value="chapel-gardens" data-name="Chapel Gardens" data-area="Rondebosch" data-find="chapel gardens rondebosch southern suburbs" data-price="R 6,200,000" data-img="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Chapel Gardens</b><small>Rondebosch · 4 bed · R 6,200,000</small></span></label>
+            <label><input type="radio" name="house" value="campground-row" data-name="Campground Row" data-area="Rondebosch" data-find="campground row rondebosch southern suburbs" data-price="R 4,450,000" data-img="https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Campground Row</b><small>Rondebosch · 3 bed · R 4,450,000</small></span></label>
+            <label><input type="radio" name="house" value="forest-glade" data-name="Forest Glade" data-area="Tokai" data-find="forest glade tokai southern suburbs" data-price="R 5,800,000" data-img="https://images.unsplash.com/photo-1762810981576-1b07f76af9d2?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1762810981576-1b07f76af9d2?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Forest Glade</b><small>Tokai · 4 bed · R 5,800,000</small></span></label>
+            <label><input type="radio" name="house" value="vineyard-way" data-name="Vineyard Way" data-area="Constantia" data-find="vineyard way constantia southern suburbs" data-price="R 9,600,000" data-img="https://images.unsplash.com/photo-1782939355849-4a748ada9c84?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1782939355849-4a748ada9c84?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Vineyard Way</b><small>Constantia · 5 bed · R 9,600,000</small></span></label>
+            <label><input type="radio" name="house" value="silvertree-close" data-name="Silvertree Close" data-area="Bergvliet" data-find="silvertree close bergvliet southern suburbs" data-price="R 5,350,000" data-img="https://images.unsplash.com/photo-1633354747567-e0682586f082?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1633354747567-e0682586f082?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Silvertree Close</b><small>Bergvliet · 3 bed · R 5,350,000</small></span></label>
+            <label><input type="radio" name="house" value="vlei-view" data-name="Vlei View" data-area="Bloubergstrand" data-find="vlei view bloubergstrand northern suburbs" data-price="R 6,900,000" data-img="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Vlei View</b><small>Bloubergstrand · 4 bed · R 6,900,000</small></span></label>
+            <label><input type="radio" name="house" value="kite-beach-house" data-name="Kite Beach House" data-area="Bloubergstrand" data-find="kite beach house bloubergstrand northern suburbs" data-price="R 5,250,000" data-img="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Kite Beach House</b><small>Bloubergstrand · 3 bed · R 5,250,000</small></span></label>
+            <label><input type="radio" name="house" value="aurora-heights" data-name="Aurora Heights" data-area="Durbanville" data-find="aurora heights durbanville northern suburbs" data-price="R 4,650,000" data-img="https://images.unsplash.com/photo-1793890941663-2c56379d1710?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1793890941663-2c56379d1710?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Aurora Heights</b><small>Durbanville · 4 bed · R 4,650,000</small></span></label>
+            <label><input type="radio" name="house" value="rosewood-crest" data-name="Rosewood Crest" data-area="Welgemoed" data-find="rosewood crest welgemoed northern suburbs" data-price="R 5,950,000" data-img="https://images.unsplash.com/photo-1598635031829-4bfae29d33eb?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1598635031829-4bfae29d33eb?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Rosewood Crest</b><small>Welgemoed · 4 bed · R 5,950,000</small></span></label>
+            <label><input type="radio" name="house" value="panorama-rise" data-name="Panorama Rise" data-area="Plattekloof" data-find="panorama rise plattekloof northern suburbs" data-price="R 7,400,000" data-img="https://images.unsplash.com/photo-1745761320791-5ae142edee8c?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1745761320791-5ae142edee8c?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Panorama Rise</b><small>Plattekloof · 5 bed · R 7,400,000</small></span></label>
+            <label><input type="radio" name="house" value="lagoon-gate" data-name="Lagoon Gate" data-area="Milnerton" data-find="lagoon gate milnerton northern suburbs" data-price="R 3,950,000" data-img="https://images.unsplash.com/photo-1622015663319-e97e697503ee?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1622015663319-e97e697503ee?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Lagoon Gate</b><small>Milnerton · 3 bed · R 3,950,000</small></span></label>
+            <label><input type="radio" name="house" value="helderberg-view" data-name="Helderberg View" data-area="Somerset West" data-find="helderberg view somerset west helderberg" data-price="R 6,800,000" data-img="https://images.unsplash.com/photo-1717167398817-121e3c283dbb?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1717167398817-121e3c283dbb?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Helderberg View</b><small>Somerset West · 4 bed · R 6,800,000</small></span></label>
+            <label><input type="radio" name="house" value="eikehof" data-name="Eikehof" data-area="Stellenbosch" data-find="eikehof stellenbosch helderberg" data-price="R 8,250,000" data-img="https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Eikehof</b><small>Stellenbosch · 4 bed · R 8,250,000</small></span></label>
+            <label><input type="radio" name="house" value="jonkershoek-house" data-name="Jonkershoek House" data-area="Stellenbosch" data-find="jonkershoek house stellenbosch helderberg" data-price="R 9,900,000" data-img="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Jonkershoek House</b><small>Stellenbosch · 5 bed · R 9,900,000</small></span></label>
+            <label><input type="radio" name="house" value="bay-crescent" data-name="Bay Crescent" data-area="Gordon's Bay" data-find="bay crescent gordon's bay helderberg" data-price="R 5,600,000" data-img="https://images.unsplash.com/photo-1759355787174-044355f63c55?w=680&h=425&q=62&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1759355787174-044355f63c55?w=160&h=160&q=62&auto=format&fit=crop" alt="" loading="lazy"><span><b>Bay Crescent</b><small>Gordon's Bay · 3 bed · R 5,600,000</small></span></label>
+          </div>
+          <p class="pick__none" data-pick-none hidden>No house matches that. Try a suburb such as Camps Bay or Stellenbosch.</p>
+          <div class="step-actions"><a class="btn btn--soft" href="listings.html"><svg class="" aria-hidden="true"><use href="#back"/></svg> Listings</a><button class="btn btn--primary" type="button" data-next disabled>Next <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </section>
+
+        <section class="step-panel" data-step="2" aria-labelledby="s2-h" hidden>
+          <h2 id="s2-h">Pick a day</h2>
+          <p><span class="live">Live availability</span></p>
+          <div class="cal">
+            <div class="cal__head"><b data-cal-title></b><span class="cal__nav"><button class="btn btn--soft btn--round" type="button" data-cal-prev aria-label="Previous month"><svg class="" aria-hidden="true"><use href="#back"/></svg></button><button class="btn btn--soft btn--round" type="button" data-cal-next aria-label="Next month"><svg class="" aria-hidden="true"><use href="#arrow"/></svg></button></span></div>
+            <div class="cal__grid" data-cal-grid role="grid" aria-label="Viewing days"></div>
+            <div class="legend"><span><i></i>Free</span><span><i class="full"></i>Fully booked</span><span><i class="sel"></i>Your pick</span><span><i class="closed"></i>No viewings</span></div>
+          </div>
+          <div class="times" data-times hidden>
+            <h3 data-times-title>Free times</h3>
+            <div class="times__grid" data-times-grid role="group" aria-label="Free times"></div>
+          </div>
+          <div class="step-actions"><button class="btn btn--soft" type="button" data-back><svg class="" aria-hidden="true"><use href="#back"/></svg> Back</button><button class="btn btn--primary" type="button" data-next disabled>Next <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </section>
+
+        <section class="step-panel" data-step="3" aria-labelledby="s3-h" hidden>
+          <h2 id="s3-h">Your details</h2>
+          <div class="recap" data-recap></div>
+          <form class="details-form" data-details novalidate>
+            <div class="field field--full"><label for="d-name">Full name</label><input id="d-name" name="name" enterkeyhint="next" type="text" autocomplete="name" required aria-describedby="d-name-err"><p class="field__err" id="d-name-err" hidden>Write the name the viewing is under.</p></div>
+            <div class="field"><label for="d-phone">Mobile number</label><input id="d-phone" name="phone" enterkeyhint="next" type="tel" autocomplete="tel" inputmode="tel" placeholder="082 000 0000" required aria-describedby="d-phone-err"><p class="field__err" id="d-phone-err" hidden>Write a mobile number we can WhatsApp.</p></div>
+            <div class="field"><label for="d-email">Email</label><input id="d-email" name="email" enterkeyhint="done" type="email" autocomplete="email" placeholder="you@email.com" required aria-describedby="d-email-err"><p class="field__err" id="d-email-err" hidden>Write an email address with an @.</p></div>
+            <fieldset class="seg field--full"><legend>How many people are coming?</legend><label><input type="radio" name="people" value="1"><span>1</span></label><label><input type="radio" name="people" value="2" checked><span>2</span></label><label><input type="radio" name="people" value="3"><span>3</span></label><label><input type="radio" name="people" value="4"><span>4</span></label><label><input type="radio" name="people" value="5"><span>5</span></label><label><input type="radio" name="people" value="6"><span>6+</span></label></fieldset>
+            <div class="step-actions"><button class="btn btn--soft" type="button" data-back><svg class="" aria-hidden="true"><use href="#back"/></svg> Back</button><button class="btn btn--primary" type="submit">Confirm booking <svg class="arrow" aria-hidden="true"><use href="#check"/></svg></button></div>
+            <p class="form__status" role="status"></p>
+          </form>
+        </section>
+
+        <section class="step-panel done" data-step="done" aria-labelledby="done-h" hidden tabindex="-1">
+          <span class="done__tick"><svg class="" aria-hidden="true"><use href="#check"/></svg></span>
+          <h2 id="done-h">You're booked.</h2>
+          <p>We've held the slot for you. A confirmation goes to your email and WhatsApp, and we'll remind you the evening before.</p>
+          <dl data-done-list></dl>
+          <div class="row"><a class="btn btn--primary" href="listings.html">Back to the listings</a><button class="btn btn--soft" type="button" data-again>Book another viewing</button></div>
+        </section>
+      </div>
+
+      <aside class="summary" aria-label="Your viewing so far" data-summary>
+        <img src="https://images.unsplash.com/photo-1771366260867-7e07094579d7?w=680&h=425&q=62&auto=format&fit=crop" alt="" data-sum-img>
+        <div class="summary__body">
+          <b>Your viewing</b>
+          <dl>
+            <div><dt>House</dt><dd data-sum-house>Not chosen yet</dd></div>
+            <div><dt>Day</dt><dd data-sum-day>–</dd></div>
+            <div><dt>Time</dt><dd data-sum-time>–</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<dialog class="signup" data-signup aria-labelledby="signup-h">
+  <button class="btn btn--soft btn--round signup__x" type="button" aria-label="Close" data-signup-close><svg class="" aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="signup-h" data-signup-title>Save this home</h2>
+  <p class="signup__lead" data-signup-lead>Make a free account to keep the homes you like in one place. We'll tell you if the price changes or an offer comes in.</p>
+  <div class="signup__home" data-signup-home></div>
+  <form class="signup__form" data-signup-form novalidate>
+    <div class="field" data-signup-only><label for="su-name">Your name</label><input id="su-name" name="name" autocomplete="name" enterkeyhint="next"></div>
+    <div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="go"></div>
+    <label class="signup__agree" data-signup-only><input type="checkbox" name="agree"><span>Calder &amp; Wynn may keep my name and email to save these homes and contact me about them. I can ask for my account to be deleted at any time.</span></label>
+    <p class="form__status signup__err" data-signup-status role="alert"></p>
+    <button class="btn btn--primary" type="submit" data-signup-submit><svg class="" aria-hidden="true"><use href="#heart"/></svg> <span>Create account and save</span></button>
+  </form>
+  <p class="signup__alt"><span data-signup-ask>Already have an account?</span> <button class="linkish" type="button" data-signup-mode>Sign in</button></p>
+  <p class="signup__demo">Demo site: your account and saved homes stay on this device.</p>
+</dialog>
+<footer class="footer on-dark" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__big"><span>Calder</span> <b>&amp; Wynn</b></p>
+      <div class="gbadge">
+        <span class="gbadge__num">4.9</span>
+        <div><span aria-label="4.9 out of 5 stars"><span class="stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></span></span><small>87 reviews on Google · Nov 2026</small></div>
+      </div>
+    </div>
+    <div class="contact">
+      <a href="tel:+27215550142"><span class="contact__ico"><svg class="" aria-hidden="true"><use href="#phone"/></svg></span><span><small>Call</small><b>021 555 0142</b></span></a>
+      <a href="#" data-wa-open><span class="contact__ico"><img class="brand" src="brand/whatsapp-glyph-black.svg" alt="" width="18" height="18"></span><span><small>WhatsApp</small><b>082 555 0142</b></span></a>
+      <a href="mailto:hello@calderwynn.example"><span class="contact__ico"><svg class="" aria-hidden="true"><use href="#mail"/></svg></span><span><small>Email</small><b>hello@calderwynn.example</b></span></a>
+      <div><span class="contact__ico"><svg class="" aria-hidden="true"><use href="#pin"/></svg></span><span><small>Office</small><b>Orchard Street</b></span></div>
+    </div>
+    <div class="footer__cols">
+      <div><h3>Viewings</h3><ul><li>Thursday to Sunday</li><li>One family an hour</li><li><a href="book.html">Book a viewing</a></li></ul></div>
+      <div><h3>Office hours</h3><ul><li>Thu–Fri 09:00–18:00</li><li>Sat 09:00–16:00</li><li>Sun 11:00–15:00</li></ul></div>
+      <div><h3>Also</h3><ul><li><a href="index.html#reviews">Reviews</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Calder &amp; Wynn. A fictional company: the houses, prices, reviews, phone numbers, bookings and chat are made up for this demo.</span>
+      <a href="credits.html">Photographs via Unsplash</a>
+      <span class="footer__credit">Developed by <a href="https://renowneddigital.co.za" rel="noopener">Renowned Digital</a></span>
+    </div>
+  </div>
+</footer>
+<button class="wa-fab" type="button" aria-label="Chat with us on WhatsApp" aria-expanded="false" aria-controls="wa-chat" data-wa-open><svg class="mascot" viewBox="0 0 80 122" aria-hidden="true">
+  <ellipse class="mascot__shadow" cx="40" cy="118" rx="16" ry="2.4" fill="#000" opacity=".16"/>
+  <g class="mascot__all" stroke="#1b1d22" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M31 90 L30.6 110.6 L38.4 110.6 L39.4 92.4 Z M40.6 92.4 L41.6 110.6 L49.4 110.6 L49 90 Z" fill="#2b2f38"/>
+    <path d="M28.6 110.4 q.2-3 4.6-3 q5.6 0 6 3.2 q.2 2.2-2.2 2.2 h-6.8 q-1.8 0-1.6-2.4 z M40.8 110.6 q.4-3.2 6-3.2 q4.4 0 4.6 3 q.2 2.4-1.6 2.4 h-6.8 q-2.4 0-2.2-2.2 z" fill="#5b3b27"/>
+    <path d="M25.8 60.2 q-4.6 9 -5.8 20.4 l5.8 1.2 q1.4-8.6 5-15.4 z" fill="#22314f"/>
+    <path d="M19.6 80.6 l6 1.2 l-.4 2 l-6-1.2 z" fill="#fff"/>
+    <path d="M19.4 82.8 q-1.6 4.4 1.6 6 q3.6 1.2 5-2.4 q.6-2-.4-3.4 z" fill="#b57c56"/>
+    <path d="M21.6 88.6 v5.4" fill="none"/>
+    <circle cx="21.6" cy="95.2" r="1.6" fill="#e6b94e"/>
+    <path d="M21 96.6 l.6 4.6 l1.2-.4 l-.2-1.2 l.8-.2 l-.2-1 l.8-.4 l-.6-1.6 z" fill="#e6b94e" stroke-width=".9"/>
+    <path d="M17.4 96.8 l4.2 1.4 l-1 3 l-4.2-1.4 z" fill="#1ea862" stroke-width=".9"/>
+    <path d="M25.4 58.6 q14.6-6.2 29.2 0 l2.8 33 q-17.4 5.2-34.8 0 z" fill="#22314f"/>
+    <path d="M34.4 55.8 L40 70.4 L45.6 55.8 q-5.6-1.4-11.2 0 z" fill="#fff"/>
+    <path d="M34 56 l6 14.4 l-3.4 5.6 l-5.6-18.6 z M46 56 l-6 14.4 l3.4 5.6 l5.6-18.6 z" fill="#18233b"/>
+    <path d="M38.5 57.2 h3 l.8 2.8 l-.8 1.1 h-3 l-.8-1.1 z" fill="#17955a"/>
+    <path d="M38.3 61.2 h3.4 l1.1 11.2 l-2.8 3.4 l-2.8-3.4 z" fill="#1ea862"/>
+    <rect x="45.6" y="66.4" width="7.2" height="4.4" rx=".8" fill="#fff" stroke-width=".9"/>
+    <path d="M47 68 h4.4 M47 69.4 h2.8" stroke="#1ea862" stroke-width=".8"/>
+    <circle cx="40" cy="80.4" r=".9" fill="#0f1626" stroke="none"/><circle cx="40" cy="85.4" r=".9" fill="#0f1626" stroke="none"/>
+    <g class="mascot__head">
+      <path d="M36 50 h8 v6 q-4 2.2 -8 0 z" fill="#a8704b"/>
+      <ellipse cx="24.8" cy="38.6" rx="2.4" ry="3.4" fill="#a8704b"/>
+      <ellipse cx="55.2" cy="38.6" rx="2.4" ry="3.4" fill="#a8704b"/>
+      <ellipse cx="40" cy="37" rx="15.4" ry="17" fill="#b57c56"/>
+      <path d="M24.8 35.4 q-2.2-15 15.2-17.8 q15.2-1.4 15.4 15.4 q-3.4-5.8-9.8-6.8 q-3 3.6-10.4 4 q-6.4.6-10.4 5.2 z" fill="#1c1a1f"/>
+      <path d="M31.6 32.6 q3-1.6 5.6-.4 M43 32.2 q2.6-1.2 5.6.4" fill="none" stroke-width="1.6"/>
+      <g class="mascot__eyes" stroke="none" fill="#1b1d22">
+        <ellipse cx="34.4" cy="37.6" rx="1.5" ry="1.9"/><ellipse cx="45.6" cy="37.6" rx="1.5" ry="1.9"/>
+        <circle cx="34.9" cy="37" r=".5" fill="#fff"/><circle cx="46.1" cy="37" r=".5" fill="#fff"/>
+      </g>
+      <path d="M40 38.6 q-.8 3 .4 4.2" fill="none" stroke="#8a5536" stroke-width="1.1"/>
+      <path d="M34.6 45 q5.4 4.6 10.8 0 q-5.4 1.6 -10.8 0 z" fill="#fff" stroke-width="1.1"/>
+      <circle cx="30.4" cy="42.8" r="2.2" fill="#d9846a" stroke="none" opacity=".35"/><circle cx="49.6" cy="42.8" r="2.2" fill="#d9846a" stroke="none" opacity=".35"/>
+    </g>
+    <g class="mascot__arm">
+      <path d="M54.2 60.6 q6.4-3.6 9.2-14.6 l-6-1.8 q-2.4 8.6 -6.6 11.2 z" fill="#22314f"/>
+      <path d="M57.2 44 l6.2 1.8 l.6-2 l-6.2-1.8 z" fill="#fff"/>
+      <path d="M58.6 42.6 q-1.8-4.4 .2-7.6 l1.4-.4 q-.2-3.8 2-4 q1.4-.1 1.8 2 q1.4-1.2 2.6.4 q.8 1.2-.2 3.4 q1.6.2 1.6 2.2 q-.4 3.6-4.4 5 q-3 .8-5-1 z" fill="#b57c56"/>
+      <path d="M62.2 35.4 v3.2 M64.8 35.6 l-.4 3" fill="none" stroke="#8a5536" stroke-width=".8"/>
+    </g>
+  </g>
+</svg><span class="wa-fab__say" aria-hidden="true">Ask me anything!</span></button>
+<section class="wa" id="wa-chat" role="dialog" aria-label="Chat with the Calder and Wynn assistant">
+  <header class="wa__head">
+    <span class="wa__av" aria-hidden="true">C&amp;W</span>
+    <span class="wa__who"><b>Calder &amp; Wynn assistant</b><small data-wa-status>AI assistant · replies instantly</small></span>
+    <button class="wa__close" type="button" aria-label="Close the chat" data-wa-close><svg class="" aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <div class="wa__body" data-wa-body aria-live="polite">
+    <span class="wa__day">Today</span>
+    <span class="wa__note">Demo conversation, illustrative only</span>
+  </div>
+  <div class="wa__quick" data-wa-quick>
+    <button type="button">Which houses have a pool?</button>
+    <button type="button">What can I see on Sunday?</button>
+    <button type="button">Is the price negotiable?</button>
+    <button type="button">Talk to a person</button>
+  </div>
+  <form class="wa__foot" data-wa-form>
+    <input type="text" placeholder="Message" aria-label="Your message" autocomplete="off">
+    <button type="submit" aria-label="Send"><svg class="" aria-hidden="true"><use href="#send"/></svg></button>
+  </form>
+</section>
+<script src="main.js?v=aa58a708" defer></script>
+</body>
+</html>
