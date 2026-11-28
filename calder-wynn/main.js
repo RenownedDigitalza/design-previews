@@ -1125,4 +1125,66 @@
     const btn = box.querySelector('[data-map-load]');
     if (btn) btn.addEventListener('click', () => { try { localStorage.setItem(MAPS, '1'); } catch { /* private mode: loads this time only */ } liveMap(box, true); });
   });
+  /* ---------- keyboard glide (28 Nov 2026) ----------
+     The browser's own arrow-key scroll moves 40px and stops, so on a laptop the page steps along like a text
+     document. Premium sites smooth this themselves (Lenis, the usual library, smooths only the wheel and touch and
+     leaves keys native), so this does it here, without a library:
+     - a tap of Up/Down glides 140px; Page Up/Down and Space glide most of a screen; Home/End glide to the ends;
+     - holding Up/Down builds up speed, then eases to a stop when the key comes up;
+     - forms, the chat, the menu, dropdowns, the photo viewer and anything with its own scroll keep the browser's keys;
+     - people who ask their device for less motion get the browser's normal scroll, untouched. */
+  if (!reduced) {
+    const root = document.documentElement;
+    const busy = () => document.body.classList.contains('is-locked') || document.body.classList.contains('menu-open')
+      || document.querySelector('dialog[open], .wa.is-open, .lightbox.is-open, .dd.is-open, [data-filter-panel].is-open');
+    const ownKeys = (el) => {
+      for (let n = el; n && n !== document.body && n !== root; n = n.parentElement) {
+        if (n.matches('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="listbox"], [role="slider"], audio, video, iframe')) return true;
+        const oy = getComputedStyle(n).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) return true;
+      }
+      return false;
+    };
+    const max = () => root.scrollHeight - innerHeight;
+    let pos = scrollY, target = scrollY, held = 0, heldAt = 0, raf = 0, last = 0;
+    const frame = (t) => {
+      const dt = Math.min(48, t - (last || t)); last = t;
+      if (held) {
+        const speed = Math.min(1300, 650 + (t - heldAt) * 1.4); // px a second: starts brisk, builds while the key is held
+        target = Math.max(0, Math.min(max(), target + held * speed * dt / 1000));
+      }
+      pos += (target - pos) * (1 - Math.pow(1 - 0.16, dt / 16.67)); // ease towards the target, the same at 60 or 120 Hz
+      if (Math.abs(target - pos) < 0.5 && !held) pos = target;
+      window.scrollTo({ top: pos, behavior: 'instant' });
+      if (pos !== target || held) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
+    };
+    const glideBy = (dy) => {
+      if (!raf) { pos = scrollY; target = scrollY; }
+      target = Math.max(0, Math.min(max(), target + dy));
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; held = 0; pos = target = scrollY; };
+    addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || busy() || ownKeys(document.activeElement)) return;
+      const page = innerHeight * 0.85;
+      let dy = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowDown' ? 1 : -1;
+        if (e.repeat) { if (held !== dir) { held = dir; heldAt = performance.now(); if (!raf) { pos = target = scrollY; raf = requestAnimationFrame(frame); } } return; }
+        dy = dir * 140;
+      } else if (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) dy = page;
+      else if (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) dy = -page;
+      else if (e.key === 'Home') dy = -scrollY - 1e6;
+      else if (e.key === 'End') dy = 1e6;
+      if (dy === null) return;
+      if (e.key === ' ' && document.activeElement?.matches('button, summary, a[href], [role="button"]')) return; // Space presses buttons
+      e.preventDefault();
+      glideBy(dy);
+    });
+    addEventListener('keyup', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') held = 0; });
+    addEventListener('blur', () => { held = 0; });
+    // the wheel, a touch, a drag on the scrollbar or a tap on a link takes over at once
+    ['wheel', 'touchstart', 'pointerdown'].forEach((t) => addEventListener(t, () => { if (raf) stop(); }, { passive: true }));
+  }
 })();
