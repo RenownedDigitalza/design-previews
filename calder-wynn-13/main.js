@@ -31,9 +31,10 @@
   // the floating bar slides away while a house page's own booking box (same buttons) is on screen
   let bookBox = false;
   const setDock = () => dock && dock.classList.toggle('is-on', pastHero && !bookBox && !document.body.classList.contains('is-locked'));
-  const agentBox = document.querySelector('.agent');
-  if (agentBox && dock) {
-    const checkBox = () => { const r = agentBox.getBoundingClientRect(); const v = r.bottom > 120 && r.top < window.innerHeight - 120; if (v !== bookBox) { bookBox = v; setDock(); } };
+  // ...and while the home page's closing "Book a viewing" band is on screen, so there's never two Book buttons at once
+  const boxes = [document.querySelector('.agent'), document.querySelector('.cta .band')].filter(Boolean);
+  if (boxes.length && dock) {
+    const checkBox = () => { const v = boxes.some((b) => { const r = b.getBoundingClientRect(); return r.bottom > 120 && r.top < window.innerHeight - 120; }); if (v !== bookBox) { bookBox = v; setDock(); } };
     addEventListener('scroll', checkBox, { passive: true }); addEventListener('resize', checkBox); checkBox();
   }
   const fabEl = document.querySelector('.wa-fab');
@@ -1051,7 +1052,8 @@
       clone.style.left = `${r.left}px`; clone.style.top = `${r.top}px`;
       const w = clone.getBoundingClientRect().width || r.width, h = r.height;
       const k = Math.min(innerWidth < 640 ? 2 : 2.7, (innerWidth * 0.84) / w);
-      clone.style.transform = `translate(${(innerWidth - w * k) / 2 - r.left}px, ${(innerHeight - h * k) / 2 - r.top}px) scale(${k})`;
+      // 5% above the middle of the screen: dead centre looked low on phones (28 Nov 2026)
+      clone.style.transform = `translate(${(innerWidth - w * k) / 2 - r.left}px, ${(innerHeight - h * k) / 2 - innerHeight * 0.05 - r.top}px) scale(${k})`;
       intro.classList.add('is-drawing');
       timers.push(setTimeout(() => { written = true; check(); }, (end + 0.9) * 1000));
     };
