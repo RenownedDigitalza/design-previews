@@ -336,6 +336,13 @@
       try { [ACC, SAVED, SEEN, 'cw-bookings'].forEach((k) => localStorage.removeItem(k)); } catch { /* ignore */ }
       saved.clear(); paintHearts(); paintProfile(); draw(); toast('Your account and data are deleted'); window.scrollTo(0, 0);
     });
+    // the chips at the top filter the page like the area chips on the listings: one section, or All (29 Nov 2026)
+    const chips = $$('[data-pf-show]', pf);
+    chips.forEach((c) => c.addEventListener('click', () => {
+      const only = c.dataset.pfShow;
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      ['saved', 'viewings', 'seen'].forEach((id) => { const sec = document.getElementById(id); if (sec) sec.hidden = !!only && id !== only; });
+    }));
     pf.addEventListener('click', (e) => { const b = e.target.closest('[data-unsave]'); if (b) { setSaved(b.dataset.unsave, false); draw(); toast('Removed from your saved homes'); } });
     // arriving signed out: ask to sign in straight away
     if (!account()) setTimeout(() => openSignup?.(null, { signin: true, then: draw }), 350);
@@ -399,7 +406,7 @@
     el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); // a swipe is not a tap
     el.addEventListener('dragstart', (e) => e.preventDefault()); // no ghost image when dragging with a mouse
   };
-  const runShow = (box, imgs, dashes, cap) => {
+  const runShow = (box, imgs, dashes, cap, nav) => {
     const N = imgs.length, at = (n) => ((n % N) + N) % N;
     let i = 0, goal = 0, on = true, busy = false, seq = 0;
     const mark = () => {
@@ -433,13 +440,15 @@
     let manualT = 0, all = false;
     const byHand = (d) => { box.classList.add('is-manual'); clearTimeout(manualT); manualT = setTimeout(() => box.classList.remove('is-manual'), 1600); if (!all) { all = true; imgs.forEach(ready); } show(goal + d); loop(); };
     swipe(box, () => byHand(-1), () => byHand(1));
+    // the little arrows (laptops have no swipe): same as a swipe
+    if (nav) [['[data-show-prev]', -1], ['[data-show-next]', 1]].forEach(([q, d]) => $(q, nav)?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); byHand(d); }));
     neighbours();
     if (calm) return;
     new IntersectionObserver(([e]) => { on = e.isIntersecting; box.classList.toggle('is-paused', !on); }).observe(box);
     loop();
   };
   const band = $('[data-show]');
-  if (band) runShow(band, $$('.show__img', band), $$('.show__bar i', band), $('[data-show-cap]', band));
+  if (band) runShow(band, $$('.show__img', band), $$('.show__bar i', band), $('[data-show-cap]', band), $('[data-band-nav]'));
   const heroShow = $('[data-hero-show]');
   if (heroShow && !calm) {
     const bar = $('[data-hero-bar]');
@@ -451,7 +460,7 @@
       ready(imgs[0]).then(() => {
         imgs[0].classList.add('is-on');
         bar?.classList.add('is-on');
-        runShow($('.hero'), imgs, bar ? $$('i', bar) : [], $('[data-hero-cap]'));
+        runShow($('.hero'), imgs, bar ? $$('.hero__dashes i', bar) : [], $('[data-hero-cap]'), bar);
       });
     };
     // first visit: wait for the film to end and the hero to settle; later visits: a moment on the still first
@@ -481,11 +490,16 @@
       const [lo, hi] = (filters.price.value || '0-999999999').split('-').map(Number);
       const mine = onlySaved?.getAttribute('aria-pressed') === 'true';
       const key = sorts[filters.sort.value] || sorts['price-asc'];
-      cards.sort((a, b) => key(a) - key(b)).forEach((c) => list.appendChild(c));
+      // only move cards when the order really changes: moving them all (even into the same order) made the phone
+      // lose its place and jump back to the top whenever someone saved a home (29 Nov 2026)
+      const y = scrollY;
+      cards.sort((a, b) => key(a) - key(b));
+      const now = [...list.querySelectorAll(':scope > [data-card]')];
+      if (cards.some((c, i) => now[i] !== c)) cards.forEach((c) => list.appendChild(c));
       let shown = 0;
       cards.forEach((c) => {
         const p = +c.dataset.price;
-        const ok = (!area || c.dataset.region === area) && +c.dataset.beds >= beds && p >= lo && p < hi && (!mine || saved.has(c.dataset.id));
+        const ok = (!area || c.dataset.region === area) && (!beds || +c.dataset.beds === beds) && p >= lo && p < hi && (!mine || saved.has(c.dataset.id)); // "4 beds" means exactly 4
         if (ok) shown++;
         c.classList.toggle('is-out', !ok);
         c.hidden = !ok || shown > limit; // filtered out, or past the 'show more' line
@@ -503,7 +517,9 @@
       const on = (beds ? 1 : 0) + (filters.price.value ? 1 : 0);
       const badge = $('[data-filter-count]'); if (badge) { badge.hidden = !on; badge.textContent = on; }
       const done = $('[data-filter-done]'); if (done) done.textContent = n === 1 ? 'Show 1 home' : `Show ${n} homes`;
+      if (keepPlace && Math.abs(scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' }); // saving a home never moves the page
     };
+    let keepPlace = false;
     const q = new URLSearchParams(location.search);
     if (q.get('area')) filters.area.value = q.get('area');
     if (q.get('price')) filters.price.value = q.get('price');
@@ -519,7 +535,7 @@
       if (!store.get(ACC, null) && !saved.size) { toast('Tap the heart on a home to save it'); return; }
       onlySaved.setAttribute('aria-pressed', String(onlySaved.getAttribute('aria-pressed') !== 'true')); apply();
     });
-    addEventListener('saved:change', apply);
+    addEventListener('saved:change', () => { keepPlace = true; apply(); keepPlace = false; });
     // hovering a card lights its pin, and the other way round
     cards.forEach((c) => {
       const p = pins.get(c.dataset.id);
@@ -533,7 +549,7 @@
     // the Filters panel: grows out of its button; closes on Done, Esc, or a tap outside
     const fBtn = $('[data-filter-open]'), panel = $('[data-filter-panel]');
     if (fBtn && panel) {
-      const setOpen = (v) => { panel.classList.toggle('is-open', v); fBtn.setAttribute('aria-expanded', String(v)); if (v) setTimeout(() => $('select', panel).focus({ preventScroll: true }), 60); };
+      const setOpen = (v) => { panel.classList.toggle('is-open', v); fBtn.setAttribute('aria-expanded', String(v)); if (v) setTimeout(() => ($('.dd__btn', panel) || $('select', panel)).focus({ preventScroll: true }), 60); };
       fBtn.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
       $('[data-filter-done]', panel).addEventListener('click', () => { setOpen(false); fBtn.focus(); });
       $('[data-filter-clear]', panel).addEventListener('click', () => { filters.beds.value = '0'; filters.price.value = ''; filters.sort.value = 'views'; filters.dispatchEvent(new Event('change')); });
@@ -919,7 +935,7 @@
 
   /* ---------- dropdowns: the native select stays (hidden) and holds the value; the list is the site's own, the same on every device ---------- */
   const dds = [];
-  $$('.filter select').forEach((sel, n) => {
+  $$('.filter select, .lx__panel select').forEach((sel, n) => { // every filter uses the site's own dropdown, never the phone's picker
     const wrap = sel.parentElement;
     const id = sel.id || `dd-${n}`;
     const label = $('label', wrap);
@@ -991,7 +1007,7 @@
       e.preventDefault();
     });
     list.addEventListener('focusout', (e) => { if (!pressing && !wrap.contains(e.relatedTarget)) close(false); });
-    if (sel.form) sel.form.addEventListener('reset', () => setTimeout(sync));
+    if (sel.form) { sel.form.addEventListener('reset', () => setTimeout(sync)); sel.form.addEventListener('change', sync); } // Clear and other code-made changes show too
     sync();
   });
   if (dds.length) {
