@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a cut · Marlow &amp; Ash, Melville</title>
+<meta name="description" content="Book a skin fade, haircut, beard trim or shave at Marlow & Ash Barbers in Melville: pick the service, your barber and a free time. Tuesday to Saturday.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book a cut · Marlow &amp; Ash, Melville">
+<meta property="og:description" content="Book a skin fade, haircut, beard trim or shave at Marlow & Ash Barbers in Melville: pick the service, your barber and a free time. Tuesday to Saturday.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&h=630&q=62&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1111">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.min.css?v=1a90bbf6">
+<!-- always the newest version: GitHub Pages lets browsers keep a page for 10 minutes, so each page asks for version.txt (never cached)
+     and, if the site has changed since this copy was saved, reloads the fresh copy once. On a host where pages are not cached
+     (Cloudflare Pages / Netlify with Cache-Control: no-cache on HTML) this script can be removed. -->
+<script>(function(){var v='1a90bbf6';if(!window.fetch||/[?&]fresh=/.test(location.search))return;fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():v}).then(function(n){n=n.trim();if(n&&n!==v&&/^[0-9a-f]{8}$/.test(n)){try{sessionStorage.removeItem('intro-seen')}catch(e){}var q=location.search.replace(/^\?/,'');location.replace(location.pathname+'?'+(q?q+'&':'')+'fresh='+n+location.hash)}}).catch(function(){})})();</script>
+<script>
+// logo intro: once per visit (tab session), never with reduced motion. The CSS runs it; this only switches it on and off.
+(() => { try {
+  if (sessionStorage.getItem('intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sessionStorage.setItem('intro-seen', '1');
+  const h = document.documentElement; h.classList.add('is-intro', 'intro-hold');
+  window.__introT = setTimeout(() => h.classList.remove('is-intro', 'intro-hold'), 6000); // safety net; main.js runs the intro
+} catch (e) {} })();
+</script>
+</head>
+<body class="listing booking-page">
+<div class="intro" aria-hidden="true"><div class="intro__bg"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="back" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 20 20"><path d="M6.6 2.8 8.4 6.6 6.9 8.1a10 10 0 0 0 5 5l1.5-1.5 3.8 1.8-.5 3a1.6 1.6 0 0 1-1.7 1.3A14.8 14.8 0 0 1 2.3 4.4 1.6 1.6 0 0 1 3.6 2.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="mail" viewBox="0 0 20 20"><path d="M3 5h14v10H3z M3.5 5.5 10 11l6.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 20 20"><path d="M10 18s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="menu" viewBox="0 0 20 20"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="send" viewBox="0 0 20 20"><path fill="currentColor" d="M3 17.5 18 10 3 2.5l.1 5.8L13 10l-9.9 1.7z"/></symbol>
+  <symbol id="check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4.2l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="users" viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 16c.7-2.6 2.6-4 5-4s4.3 1.4 5 4M13 4.6a2.6 2.6 0 0 1 0 5M14.6 12.2c1.5.5 2.5 1.8 2.9 3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="logo" href="framed.html#top" aria-label="Marlow &amp; Ash, home">
+      <span class="logo__mark" aria-hidden="true">M&amp;A</span>
+      <span class="logo__name"><b>Marlow &amp; Ash</b><small>Barbers · Melville</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="framed.html#services">Services</a>
+      <a href="framed.html#gallery">Gallery</a>
+      <a href="framed.html#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--glass btn--round nav__social" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Marlow &amp; Ash on Instagram"><img class="brand brand--light" src="brand/instagram-glyph-white.svg" alt="" width="18" height="18"><img class="brand brand--dark" src="brand/instagram-glyph-black.svg" alt="" width="18" height="18"></a>
+      <a class="btn btn--glass btn--round nav__social" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Marlow &amp; Ash on Facebook"><img class="brand brand--light" src="brand/facebook-logo-white.png" alt="" width="18" height="18"><img class="brand brand--dark" src="brand/facebook-logo-blue.png" alt="" width="18" height="18"></a>
+      <a class="btn btn--glass btn--round" href="tel:+27115550186" aria-label="Call 011 555 0186"><svg class="" aria-hidden="true"><use href="#phone"/></svg></a>
+      <button class="btn btn--glass btn--round nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open the menu" data-menu-open><svg class="" aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- the menu: a small dropdown under the menu button, not a full page -->
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <ul class="sheet__links">
+    <li><a href="framed.html#top" data-menu-link>Home</a></li>
+    <li><a href="framed.html#services" data-menu-link>Services and prices</a></li>
+    <li><a href="framed.html#how" data-menu-link>How it works</a></li>
+    <li><a href="framed.html#gallery" data-menu-link>Gallery</a></li>
+    <li><a href="framed.html#visit" data-menu-link>Find us</a></li>
+    <li><a href="framed.html#staff" data-menu-link>Barbers</a></li>
+    <li><a href="framed.html#reviews" data-menu-link>Reviews</a></li>
+    <li><a href="framed.html#faq" data-menu-link>FAQ</a></li>
+    <li><a href="book.html" data-menu-link>Book a cut</a></li>
+    <li><a href="#contact" data-menu-link>Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="page-top">
+  <section class="section" style="padding-top:32px" aria-labelledby="book-h">
+    <div class="wrap booking">
+      <div>
+        <span class="label">Book a cut</span>
+        <h1 id="book-h"><span class="thin">Book your cut</span> <span class="bold">in four steps.</span></h1>
+        <ol class="stepper" data-stepper>
+          <li class="is-now"><b>1</b> Service</li>
+          <li><b>2</b> Barber</li>
+          <li><b>3</b> Day &amp; time</li>
+          <li><b>4</b> Your details</li>
+        </ol>
+
+        <section class="step-panel" data-step="1" aria-labelledby="s1-h">
+          <h2 id="s1-h">What are you coming in for?</h2>
+          <div class="pick" role="radiogroup" aria-label="Services">
+            <label><input type="radio" name="service" value="skin-fade"><img src="https://images.unsplash.com/photo-1545921772-ec7d64bc0bba?w=160&h=160&q=62&auto=format&fit=crop" alt="" width="72" height="72" loading="lazy"><span><b>Skin fade</b><small><span class="pick__price">R 220</span> · 45 min</small></span></label>
+            <label><input type="radio" name="service" value="haircut"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=160&h=160&q=62&auto=format&fit=crop" alt="" width="72" height="72" loading="lazy"><span><b>Haircut</b><small><span class="pick__price">R 180</span> · 40 min</small></span></label>
+            <label><input type="radio" name="service" value="beard"><img src="https://images.unsplash.com/photo-1717089256239-dc2ed4d9dfc6?w=160&h=160&q=62&auto=format&fit=crop" alt="" width="72" height="72" loading="lazy"><span><b>Beard trim and shape-up</b><small><span class="pick__price">R 140</span> · 30 min</small></span></label>
+            <label><input type="radio" name="service" value="shave"><img src="https://images.unsplash.com/photo-1653875700329-a7c8aca94c95?w=160&h=160&q=62&auto=format&fit=crop" alt="" width="72" height="72" loading="lazy"><span><b>Hot towel shave</b><small><span class="pick__price">R 200</span> · 40 min</small></span></label>
+            <label><input type="radio" name="service" value="kids"><img src="https://images.unsplash.com/photo-1633990700440-30a1f452a95b?w=160&h=160&q=62&auto=format&fit=crop" alt="" width="72" height="72" loading="lazy"><span><b>Kids’ cut (under 12)</b><small><span class="pick__price">R 130</span> · 30 min</small></span></label>
+            <label><input type="radio" name="service" value="combo"><img src="https://images.unsplash.com/photo-1705976062088-5433328c2dcd?w=160&h=160&q=62&auto=format&fit=crop" alt="" width="72" height="72" loading="lazy"><span><b>Cut and beard</b><small><span class="pick__price">R 320</span> · 75 min</small></span></label>
+          </div>
+          <div class="step-actions"><a class="btn btn--soft" href="framed.html#services"><svg class="" aria-hidden="true"><use href="#back"/></svg> Services</a><button class="btn btn--primary" type="button" data-next disabled>Next <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </section>
+
+        <section class="step-panel" data-step="2" aria-labelledby="s2-h" hidden>
+          <h2 id="s2-h">Who would you like?</h2>
+          <div class="pick pick--barbers" role="radiogroup" aria-label="Barbers">
+            <label><input type="radio" name="barber" value="any" checked><span class="pick__any" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#users"/></svg></span><span><b>Any barber</b><small>The first free chair</small></span></label>
+            <label><input type="radio" name="barber" value="kagiso"><img src="https://images.unsplash.com/photo-1584965561213-995ab9177de9?w=160&h=160&q=62&auto=format&fit=crop&crop=faces" alt="" width="72" height="72" loading="lazy"><span><b>Kagiso Mokoena</b><small>Skin fades</small></span></label>
+            <label><input type="radio" name="barber" value="thabo"><img src="https://images.unsplash.com/photo-1584119164246-461d43e9bab3?w=160&h=160&q=62&auto=format&fit=crop&crop=faces" alt="" width="72" height="72" loading="lazy"><span><b>Thabo Dlamini</b><small>Fades and designs</small></span></label>
+            <label><input type="radio" name="barber" value="musa"><img src="https://images.unsplash.com/photo-1612214070475-1e73f478188c?w=160&h=160&q=62&auto=format&fit=crop&crop=faces" alt="" width="72" height="72" loading="lazy"><span><b>Musa Nkosi</b><small>Beards and hot towel shaves</small></span></label>
+            <label><input type="radio" name="barber" value="jess"><img src="https://images.unsplash.com/photo-1602982903808-29f783644d21?w=160&h=160&q=62&auto=format&fit=crop&crop=faces" alt="" width="72" height="72" loading="lazy"><span><b>Jess van Wyk</b><small>Kids’ cuts and scissor work</small></span></label>
+          </div>
+          <div class="step-actions"><button class="btn btn--soft" type="button" data-back><svg class="" aria-hidden="true"><use href="#back"/></svg> Back</button><button class="btn btn--primary" type="button" data-next>Next <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </section>
+
+        <section class="step-panel" data-step="3" aria-labelledby="s3-h" hidden>
+          <h2 id="s3-h">Pick a day</h2>
+          <p><span class="live">Live availability</span></p>
+          <div class="cal">
+            <div class="cal__head"><b data-cal-title></b><span class="cal__nav"><button class="btn btn--soft btn--round" type="button" data-cal-prev aria-label="Previous month"><svg class="" aria-hidden="true"><use href="#back"/></svg></button><button class="btn btn--soft btn--round" type="button" data-cal-next aria-label="Next month"><svg class="" aria-hidden="true"><use href="#arrow"/></svg></button></span></div>
+            <div class="cal__grid" data-cal-grid role="grid" aria-label="Days"></div>
+            <div class="legend"><span><i></i>Free</span><span><i class="full"></i>Fully booked</span><span><i class="sel"></i>Your pick</span><span><i class="closed"></i>Closed</span></div>
+          </div>
+          <div class="times" data-times hidden>
+            <h3 data-times-title>Free times</h3>
+            <div class="times__grid" data-times-grid role="group" aria-label="Free times"></div>
+          </div>
+          <div class="step-actions"><button class="btn btn--soft" type="button" data-back><svg class="" aria-hidden="true"><use href="#back"/></svg> Back</button><button class="btn btn--primary" type="button" data-next disabled>Next <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </section>
+
+        <section class="step-panel" data-step="4" aria-labelledby="s4-h" hidden>
+          <h2 id="s4-h">Your details</h2>
+          <div class="recap" data-recap></div>
+          <form class="details-form" data-details novalidate>
+            <div class="field field--full"><label for="d-name">Full name</label><input id="d-name" name="name" enterkeyhint="next" type="text" autocomplete="name" maxlength="80" required aria-describedby="d-name-err"><p class="field__err" id="d-name-err" hidden>Write the name the booking is under.</p></div>
+            <div class="field"><label for="d-phone">Mobile number</label><input id="d-phone" name="phone" enterkeyhint="next" type="tel" autocomplete="tel" inputmode="tel" placeholder="082 000 0000" required aria-describedby="d-phone-err"><p class="field__err" id="d-phone-err" hidden>Write a mobile number we can WhatsApp.</p></div>
+            <div class="field"><label for="d-email">Email (optional)</label><input id="d-email" name="email" enterkeyhint="done" type="email" autocomplete="email" maxlength="120" placeholder="you@email.com" aria-describedby="d-email-err"><p class="field__err" id="d-email-err" hidden>Check the email address, or leave it empty.</p></div>
+            <!-- spam guard (honeypot): people never see or fill this; bots do, and their booking is dropped -->
+            <div class="hp" aria-hidden="true"><label for="d-website">Website</label><input id="d-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="step-actions"><button class="btn btn--soft" type="button" data-back><svg class="" aria-hidden="true"><use href="#back"/></svg> Back</button><button class="btn btn--primary" type="submit">Confirm my booking <svg class="arrow" aria-hidden="true"><use href="#check"/></svg></button></div>
+            <p class="form__status" role="status"></p>
+          </form>
+        </section>
+
+        <section class="step-panel done" data-step="done" aria-labelledby="done-h" hidden tabindex="-1">
+          <span class="done__tick"><svg class="" aria-hidden="true"><use href="#check"/></svg></span>
+          <h2 id="done-h">You're booked.</h2>
+          <p>Your chair is held. We'll WhatsApp you a reminder the evening before.</p>
+          <dl data-done-list></dl>
+          <div class="row"><a class="btn btn--primary" href="framed.html">Back to the home page</a><button class="btn btn--soft" type="button" data-again>Book another cut</button></div>
+        </section>
+      </div>
+
+      <aside class="summary" aria-label="Your booking so far" data-summary>
+        <img src="https://images.unsplash.com/photo-1545921772-ec7d64bc0bba?w=680&h=425&q=62&auto=format&fit=crop" alt="" data-sum-img>
+        <div class="summary__body">
+          <b>Your booking</b>
+          <dl>
+            <div><dt>Service</dt><dd data-sum-service>Not chosen yet</dd></div>
+            <div><dt>Barber</dt><dd data-sum-barber>Any barber</dd></div>
+            <div><dt>Day</dt><dd data-sum-day>–</dd></div>
+            <div><dt>Time</dt><dd data-sum-time>–</dd></div>
+            <div><dt>Price</dt><dd data-sum-price>–</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer on-dark" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__big"><span>Marlow</span> <b>&amp; Ash</b></p>
+      <div class="gbadge">
+        <span class="gbadge__num">4.9</span>
+        <div><span aria-label="4.9 out of 5 stars"><span class="stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></span></span><small>212 reviews on Google · Nov 2026</small></div>
+      </div>
+    </div>
+    <div class="contact">
+      <a href="tel:+27115550186"><span class="contact__ico"><svg class="" aria-hidden="true"><use href="#phone"/></svg></span><span><small>Call</small><b>011 555 0186</b></span></a>
+      <a href="#" data-wa-open><span class="contact__ico"><img class="brand" src="brand/whatsapp-glyph-black.svg" alt="" width="18" height="18"></span><span><small>WhatsApp</small><b>082 555 0186</b></span></a>
+      <a href="mailto:hello@marlowash.example"><span class="contact__ico"><svg class="" aria-hidden="true"><use href="#mail"/></svg></span><span><small>Email</small><b>hello@marlowash.example</b></span></a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Melville%2C%20Johannesburg" target="_blank" rel="noopener"><span class="contact__ico"><svg class="" aria-hidden="true"><use href="#pin"/></svg></span><span><small>Shop</small><b>Fourth Avenue, Melville</b></span></a>
+    </div>
+    <div class="footer__cols">
+      <div><h3>Book</h3><ul><li>Tuesday to Saturday</li><li>In the chair on time</li><li><a href="book.html">Book a cut</a></li></ul></div>
+      <div><h3>Open hours</h3><ul><li>Tue – Fri 09:00–19:00</li><li>Saturday 08:00–16:00</li><li>Monday and Sunday closed</li></ul></div>
+      <div><h3>Also</h3><ul><li><a href="framed.html#reviews">Reviews</a></li><li><a href="framed.html#faq">FAQ</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Marlow &amp; Ash. A fictional barbershop: the reviews, numbers, prices, phone numbers, bookings and chat are made up for this demo.</span>
+      <a href="credits.html">Photographs via Unsplash</a>
+      <span class="footer__credit">Developed by <a href="https://renowneddigital.co.za" rel="noopener">Renowned Digital</a></span>
+    </div>
+  </div>
+</footer>
+<button class="wa-fab" type="button" aria-label="Chat with the Marlow &amp; Ash assistant" aria-expanded="false" aria-controls="wa-chat" data-wa-open><svg class="mascot" viewBox="0 0 80 122" aria-hidden="true">
+  <ellipse class="mascot__shadow" cx="40" cy="118" rx="16" ry="2.4" fill="#000" opacity=".16"/>
+  <g class="mascot__all" stroke="#1b1d22" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M31 90 L30.6 110.6 L38.4 110.6 L39.4 92.4 Z M40.6 92.4 L41.6 110.6 L49.4 110.6 L49 90 Z" fill="#2b2f38"/>
+    <path d="M28.6 110.4 q.2-3 4.6-3 q5.6 0 6 3.2 q.2 2.2-2.2 2.2 h-6.8 q-1.8 0-1.6-2.4 z M40.8 110.6 q.4-3.2 6-3.2 q4.4 0 4.6 3 q.2 2.4-1.6 2.4 h-6.8 q-2.4 0-2.2-2.2 z" fill="#1b1d22"/>
+    <path d="M25.8 60.2 q-4.6 9 -5.8 20.4 l5.8 1.2 q1.4-8.6 5-15.4 z" fill="#f3f3f1"/>
+    <path d="M19.6 80.6 l6 1.2 l-.4 2 l-6-1.2 z" fill="#dfe2e0"/>
+    <path d="M20.8 88.4 l-1.8 10.2 l1.3 .3 l2-10.2 z M22.6 88.4 l1.6 10.2 l-1.3 .3 l-1.8-10.2 z" fill="#c9cdd2" stroke-width=".8"/>
+    <path d="M19.4 82.8 q-1.6 4.4 1.6 6 q3.6 1.2 5-2.4 q.6-2-.4-3.4 z" fill="#b57c56"/>
+    <path d="M25.4 58.6 q14.6-6.2 29.2 0 l2.8 33 q-17.4 5.2-34.8 0 z" fill="#f3f3f1"/>
+    <path d="M35.2 55.6 l4.8 4.4 l4.8-4.4" fill="none" stroke-width="1.1"/>
+    <path d="M31.4 62.4 q1.2-5.6 3.6-6.6 M48.6 62.4 q-1.2-5.6 -3.6-6.6" fill="none" stroke-width="1.6"/>
+    <path d="M31 62.4 h18 l2.4 29.4 q-11.4 3 -22.8 0 z" fill="#1f2328"/>
+    <rect x="35.4" y="73" width="9.2" height="6.4" rx="1" fill="#2b3038" stroke-width=".9"/>
+    <path d="M37 72.2 v2.6 M38.4 72.2 v2.6 M39.8 72.2 v2.6 M41.2 72.2 v2.6 M36.6 72.4 h6" stroke="#13906a" stroke-width=".8"/>
+    <g class="mascot__head">
+      <path d="M36 50 h8 v6 q-4 2.2 -8 0 z" fill="#a8704b"/>
+      <ellipse cx="24.8" cy="38.6" rx="2.4" ry="3.4" fill="#a8704b"/>
+      <ellipse cx="55.2" cy="38.6" rx="2.4" ry="3.4" fill="#a8704b"/>
+      <ellipse cx="40" cy="37" rx="15.4" ry="17" fill="#b57c56"/>
+      <path d="M24.8 35.4 q-2.2-15 15.2-17.8 q15.2-1.4 15.4 15.4 q-3.4-5.8-9.8-6.8 q-3 3.6-10.4 4 q-6.4.6-10.4 5.2 z" fill="#1c1a1f"/>
+      <path d="M31.6 32.6 q3-1.6 5.6-.4 M43 32.2 q2.6-1.2 5.6.4" fill="none" stroke-width="1.6"/>
+      <g class="mascot__eyes" stroke="none" fill="#1b1d22">
+        <ellipse cx="34.4" cy="37.6" rx="1.5" ry="1.9"/><ellipse cx="45.6" cy="37.6" rx="1.5" ry="1.9"/>
+        <circle cx="34.9" cy="37" r=".5" fill="#fff"/><circle cx="46.1" cy="37" r=".5" fill="#fff"/>
+      </g>
+      <path d="M40 38.6 q-.8 3 .4 4.2" fill="none" stroke="#8a5536" stroke-width="1.1"/>
+      <path d="M34.6 45 q5.4 4.6 10.8 0 q-5.4 1.6 -10.8 0 z" fill="#fff" stroke-width="1.1"/>
+      <circle cx="30.4" cy="42.8" r="2.2" fill="#d9846a" stroke="none" opacity=".35"/><circle cx="49.6" cy="42.8" r="2.2" fill="#d9846a" stroke="none" opacity=".35"/>
+    </g>
+    <g class="mascot__arm">
+      <path d="M54.2 60.6 q6.4-3.6 9.2-14.6 l-6-1.8 q-2.4 8.6 -6.6 11.2 z" fill="#f3f3f1"/>
+      <path d="M57.2 44 l6.2 1.8 l.6-2 l-6.2-1.8 z" fill="#dfe2e0"/>
+      <path d="M58.6 42.6 q-1.8-4.4 .2-7.6 l1.4-.4 q-.2-3.8 2-4 q1.4-.1 1.8 2 q1.4-1.2 2.6.4 q.8 1.2-.2 3.4 q1.6.2 1.6 2.2 q-.4 3.6-4.4 5 q-3 .8-5-1 z" fill="#b57c56"/>
+      <path d="M62.2 35.4 v3.2 M64.8 35.6 l-.4 3" fill="none" stroke="#8a5536" stroke-width=".8"/>
+    </g>
+  </g>
+</svg><span class="wa-fab__say" aria-hidden="true">Ask me anything!</span></button>
+<section class="wa" id="wa-chat" role="dialog" aria-label="Chat with the Marlow &amp; Ash assistant">
+  <header class="wa__head">
+    <span class="wa__av" aria-hidden="true">M&amp;A</span>
+    <span class="wa__who"><b>Marlow &amp; Ash assistant</b><small data-wa-status>AI assistant · replies instantly</small></span>
+    <button class="wa__close" type="button" aria-label="Close the chat" data-wa-close><svg class="" aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <div class="wa__body" data-wa-body aria-live="polite">
+    <span class="wa__day">Today</span>
+    <span class="wa__note">Demo conversation, illustrative only</span>
+  </div>
+  <div class="wa__quick" data-wa-quick>
+    <button type="button">How much is a fade?</button>
+    <button type="button">Any space on Saturday?</button>
+    <button type="button">Do you take walk-ins?</button>
+    <button type="button">Book a fade</button>
+    <button type="button">Talk to a person</button>
+  </div>
+  <form class="wa__foot" data-wa-form>
+    <input type="text" placeholder="Message" aria-label="Your message" autocomplete="off" maxlength="300">
+    <button type="submit" aria-label="Send"><svg class="" aria-hidden="true"><use href="#send"/></svg></button>
+  </form>
+</section>
+<script type="application/json" id="biz-data">{"hours":{"2":[9,19],"3":[9,19],"4":[9,19],"5":[9,19],"6":[8,16]},"closed":["2026-12-16","2026-12-25","2026-12-26","2027-01-01","2027-03-22","2027-03-26","2027-03-29","2027-04-27"],"services":[{"id":"skin-fade","name":"Skin fade","price":220,"mins":45,"img":"https://images.unsplash.com/photo-1545921772-ec7d64bc0bba?w=680&h=425&q=62&auto=format&fit=crop"},{"id":"haircut","name":"Haircut","price":180,"mins":40,"img":"https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=680&h=425&q=62&auto=format&fit=crop"},{"id":"beard","name":"Beard trim and shape-up","price":140,"mins":30,"img":"https://images.unsplash.com/photo-1717089256239-dc2ed4d9dfc6?w=680&h=425&q=62&auto=format&fit=crop"},{"id":"shave","name":"Hot towel shave","price":200,"mins":40,"img":"https://images.unsplash.com/photo-1653875700329-a7c8aca94c95?w=680&h=425&q=62&auto=format&fit=crop"},{"id":"kids","name":"Kids’ cut (under 12)","price":130,"mins":30,"img":"https://images.unsplash.com/photo-1633990700440-30a1f452a95b?w=680&h=425&q=62&auto=format&fit=crop"},{"id":"combo","name":"Cut and beard","price":320,"mins":75,"img":"https://images.unsplash.com/photo-1705976062088-5433328c2dcd?w=680&h=425&q=62&auto=format&fit=crop"}],"team":[{"id":"kagiso","name":"Kagiso Mokoena","first":"Kagiso"},{"id":"thabo","name":"Thabo Dlamini","first":"Thabo"},{"id":"musa","name":"Musa Nkosi","first":"Musa"},{"id":"jess","name":"Jess van Wyk","first":"Jess"}],"chat":{"hello":"Hi 👋 I’m the Marlow &amp; Ash assistant. I can tell you prices and book you a cut, any time of day.","demo":[["me","Hi, can I get a fade this Saturday?"],["bot","Yes! A skin fade is R 220 and takes about 45 minutes. Saturday has free chairs at 08:30, 11:00 and 14:30. Any barber, or someone special?"],["me","11:00 with Thabo please"],["bot","Done ✅ Saturday 11:00, skin fade with Thabo. You’ll be in the chair within 5 minutes of 11:00, or your next cut is on us.\n\nWant a WhatsApp reminder on Friday evening?"],["me","Yes please"],["bot","Reminder set for Friday at 18:00 👍 See you on Saturday!"]],"quick":["How much is a fade?","Any space on Saturday?","Do you take walk-ins?","Book a fade","Talk to a person"],"replies":[["kid|child|\\bson\\b|\\bboy|daughter","Kids’ cuts are R 130 for under-12s and take about 30 minutes. Jess is great with little ones. {book}"],["beard|shave|towel|razor","A beard trim and shape-up is R 140 (30 min), a hot towel shave R 200 (40 min), and a cut and beard R 320 (75 min). Musa is our beard man. {book}"],["book|appointment|slot","Easy: pick your cut, barber, day and time here and you’re booked in a minute. {book}"],["walk.?in|queue|wait","Yes, we take walk-ins when a chair is free, but bookings come first. Saturdays fill up, so booking is the safe bet. {book}"],["price|cost|how much|fade|cut|haircut|r ?\\d","A skin fade is R 220 (45 min) and a haircut R 180 (40 min). Beard trims from R 140, kids’ cuts R 130. No deposit: you pay after. {book}"],["saturday|sunday|monday|tuesday|wednesday|thursday|friday|today|tomorrow|weekend|when|time|open|hour","We’re open Tuesday to Friday 09:00 to 19:00 and Saturday 08:00 to 16:00 (closed Sunday and Monday). Saturdays go fast. You can see every free time live here: {book}"],["where|park|address|find|located","We’re on Fourth Avenue in Melville, Johannesburg. Park on Fourth Avenue or the side streets; there’s a car guard during the day."],["pay|card|cash|deposit","No deposit. You pay after your cut, by card, tap or cash."],["person|human|\\bcall|speak|talk|someone","Of course. Kagiso will reply here within the hour, or call us on 011 555 0186 (Tue to Sat)."],["\\b(hi|hello|hey|morning|afternoon|howzit|sawubona|molo)\\b","Hi! 👋 Ask me about prices, times or our barbers, or tell me a day and I’ll find you a chair."],["thank|great|perfect|cool|\\bok\\b|sharp|\\bshot\\b","Pleasure! Anything else, just message me here. 😊"]],"fallback":"Good question! I’ll pass that to Kagiso and he’ll reply here shortly. Meanwhile, I can tell you prices or find you a time.","bookLink":"Book a cut"},"phone":"011 555 0186"}</script>
+<script src="main.js?v=1a90bbf6" defer></script>
+</body>
+</html>
