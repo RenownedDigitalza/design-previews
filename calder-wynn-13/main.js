@@ -450,8 +450,6 @@
     new IntersectionObserver(([e]) => { on = e.isIntersecting; box.classList.toggle('is-paused', !on); }).observe(box);
     loop();
   };
-  const band = $('[data-show]');
-  if (band) runShow(band, $$('.show__img', band), $$('.show__bar i', band), $('[data-show-cap]', band), $('[data-band-nav]'));
   const heroShow = $('[data-hero-show]');
   if (heroShow && !calm) {
     const bar = $('[data-hero-bar]');
@@ -750,6 +748,28 @@
       form.reset(); radios.forEach((r) => { r.checked = false; });
       Object.assign(state, { house: null, name: '', date: null, time: null });
       $('[data-next]', s1).disabled = true; next2.disabled = true; sum(); show(1);
+    });
+  }
+
+  const valForm = $('[data-val]');
+  if (valForm) {
+    valForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      let first = null, n = 0;
+      $$('[required]', valForm).forEach((f) => {
+        const v = f.value.trim();
+        const bad = !v || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) || (f.type === 'tel' && v.replace(/\D/g, '').length < 9);
+        f.setAttribute('aria-invalid', String(bad));
+        document.getElementById(f.getAttribute('aria-describedby')).hidden = !bad;
+        if (bad) { n++; first ||= f; }
+      });
+      const st = $('.form__status', valForm);
+      if (n) { st.textContent = n === 1 ? 'One field needs fixing.' : `${n} fields need fixing.`; first.focus(); return; }
+      st.textContent = '';
+      $('[data-val-list]').innerHTML = [['Name', valForm.name.value], ['Suburb', valForm.suburb.value], ['Home', valForm.kind.value]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b.trim().replace(/</g, '&lt;')}</dd></div>`).join('');
+      $('[data-val-form-panel]').hidden = true;
+      const done = $('[data-val-done]');
+      done.hidden = false; done.focus();
     });
   }
 
