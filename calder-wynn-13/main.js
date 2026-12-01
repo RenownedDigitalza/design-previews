@@ -1181,10 +1181,17 @@
     mascot.addEventListener('click', () => { mascot.classList.remove('is-waving'); clearTimeout(waveT); });
   }
 
-  /* office map: a saved screenshot until the visitor taps it. The tap is their consent: the live Google map loads
-     (Google then gets their IP and may set cookies) and the choice is remembered until they turn it off below the map. */
-  const MAPS = 'cw-maps';
-  const mapsOk = () => { try { return localStorage.getItem(MAPS) === '1'; } catch { return false; } };
+  const CONSENT = 'cw-consent';
+  const readConsent = () => {
+    try {
+      const c = JSON.parse(localStorage.getItem(CONSENT));
+      return c && c.v === 1 && Date.now() - c.at < 365 * 864e5 ? c : null;
+    } catch { return null; }
+  };
+  let consent = readConsent();
+  let banner = null;
+  const mapBoxes = $$('[data-map-src]');
+
   const liveMap = (box, focus) => {
     const f = document.createElement('iframe');
     f.title = box.dataset.mapTitle;
@@ -1198,16 +1205,76 @@
       note.textContent = 'The live map is on, so some information is shared with Google. ';
       const off = document.createElement('button');
       off.type = 'button'; off.textContent = 'Turn it off';
-      off.addEventListener('click', () => { try { localStorage.setItem(MAPS, '0'); } catch { /* ignore */ } location.reload(); });
+      off.addEventListener('click', () => saveConsent(false));
       note.append(off);
     }
     if (focus) f.focus();
   };
-  $$('[data-map-src]').forEach((box) => {
-    if (mapsOk()) { liveMap(box, false); return; }
-    const btn = box.querySelector('[data-map-load]');
-    if (btn) btn.addEventListener('click', () => { try { localStorage.setItem(MAPS, '1'); } catch { /* private mode: loads this time only */ } liveMap(box, true); });
+  const showMaps = (focusBox) => mapBoxes.forEach((box) => { if (!box.querySelector('iframe')) liveMap(box, box === focusBox); });
+
+  const closeBanner = () => {
+    if (!banner) return;
+    const b = banner; banner = null;
+    b.classList.remove('is-on');
+    document.documentElement.classList.remove('cookie-ask');
+    setTimeout(() => b.remove(), reduced ? 0 : 450);
+  };
+  const saveConsent = (maps, focusBox) => {
+    const had = consent?.maps;
+    consent = { v: 1, at: Date.now(), maps };
+    try { localStorage.setItem(CONSENT, JSON.stringify(consent)); } catch { }
+    closeBanner();
+    if (maps) showMaps(focusBox);
+    else if (had || mapBoxes.some((box) => box.querySelector('iframe'))) location.reload();
+  };
+
+  const openSettings = () => {
+    const d = document.createElement('dialog');
+    d.className = 'ask cprefs';
+    d.setAttribute('aria-labelledby', 'cp-h');
+    d.innerHTML = `<h2 id="cp-h">Cookie settings</h2>
+      <p>Choose what this site may use. You can change it any time under Cookie settings at the bottom of every page.</p>
+      <div class="cprefs__item"><span class="cprefs__txt"><b>Essential</b><span>Remembers this choice, your saved homes and demo account, and whether you have seen the opening animation. It stays on this device and is never shared.</span></span><span class="cprefs__always">Always on</span></div>
+      <label class="cprefs__item"><span class="cprefs__txt"><b>Google Maps</b><span>Live maps of our office and each area. Google receives your IP address and may set its own cookies. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a></span></span><input type="checkbox" role="switch" class="cprefs__switch" data-c-maps aria-label="Google Maps"></label>
+      <div class="cprefs__row"><button type="button" class="btn btn--soft" data-c-all>Accept all</button><button type="button" class="btn btn--primary" data-c-save>Save choices</button></div>`;
+    const sw = d.querySelector('[data-c-maps]');
+    sw.checked = !!consent?.maps;
+    const done = () => { if (d.open) d.close(); d.remove(); };
+    d.querySelector('[data-c-save]').addEventListener('click', () => { done(); saveConsent(sw.checked); });
+    d.querySelector('[data-c-all]').addEventListener('click', () => { done(); saveConsent(true); });
+    d.addEventListener('click', (e) => { if (e.target === d) done(); });
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d); d.showModal();
+  };
+
+  const openBanner = () => {
+    banner = document.createElement('section');
+    banner.className = 'cookies';
+    banner.setAttribute('aria-label', 'Cookies');
+    banner.innerHTML = `<p><b>Cookies.</b> We only keep what the site needs. Google Maps sets its own, so it stays off until you allow it.</p>
+      <div class="cookies__row"><button type="button" class="btn btn--primary" data-c-all>Accept all</button><button type="button" class="btn btn--glass" data-c-none>Essential only</button><button type="button" class="cookies__more" data-cookie-settings>Settings</button></div>`;
+    banner.querySelector('[data-c-all]').addEventListener('click', () => saveConsent(true));
+    banner.querySelector('[data-c-none]').addEventListener('click', () => saveConsent(false));
+    document.body.append(banner);
+    document.documentElement.classList.add('cookie-ask');
+    requestAnimationFrame(() => requestAnimationFrame(() => banner?.classList.add('is-on')));
+  };
+
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); openSettings(); } });
+  mapBoxes.forEach((box) => {
+    if (consent?.maps) { liveMap(box, false); return; }
+    box.querySelector('[data-map-load]')?.addEventListener('click', () => saveConsent(true, box));
   });
+  if (!consent) {
+    const root = document.documentElement;
+    const intro = () => root.classList.contains('is-intro') || root.classList.contains('hero-film');
+    if (!intro()) setTimeout(openBanner, 600);
+    else {
+      const mo = new MutationObserver(() => { if (!intro()) { mo.disconnect(); setTimeout(openBanner, 900); } });
+      mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
   /* ---------- keyboard glide (28 Nov 2026) ----------
      The browser's own arrow-key scroll moves 40px and stops, so on a laptop the page steps along like a text
      document. Premium sites smooth this themselves (Lenis, the usual library, smooths only the wheel and touch and
