@@ -210,6 +210,9 @@
       prog.forEach((p) => { p.classList.remove('is-on'); p.classList.add('is-done'); });
       const done = $('[data-bk-done]');
       $('[data-bk-sum]', done).textContent = `${svcName()} on ${dayText} at ${time}.`;
+      const f = new FormData(book), order = book.dataset.kind === 'order';
+      const msg = [`Hi ${book.dataset.biz}, I'd like to ${order ? 'order' : 'book'}: ${svcName()}`, `${order ? 'Pickup' : 'When'}: ${dayText} at ${time}`, `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, f.get('email').trim() && `Email: ${f.get('email').trim()}`, f.get('note').trim() && `Note: ${f.get('note').trim()}`].filter(Boolean).join('\n');
+      $('[data-bk-wa]', done).href = `https://wa.me/${book.dataset.wa}?text=${encodeURIComponent(msg)}`;
       done.hidden = false; done.focus();
     });
   }
@@ -219,13 +222,21 @@
   if (fab && chat) {
     const bot = JSON.parse($('#bot').textContent);
     const log = $('[data-chat-log]', chat), chips = $('[data-chat-chips]', chat), form = $('[data-chat-form]', chat), input = $('#chat-in');
-    const FAB = 'chat-fab';
-    const place = (side, b) => {
-      fab.classList.toggle('is-left', side === 'left');
-      chat.classList.toggle('is-left', side === 'left');
-      if (b != null) fab.style.setProperty('--fab-b', `${Math.max(80, Math.min(innerHeight - 140, b))}px`);
+    const FAB = 'chat-fab-pos';
+    let pos = null;
+    const place = () => {
+      if (!pos) return;
+      const w = fab.offsetWidth, h = fab.offsetHeight;
+      const x = Math.max(4, Math.min(innerWidth - w - 4, pos.x * innerWidth));
+      const y = Math.max(70, Math.min(innerHeight - h - 4, pos.y * innerHeight));
+      fab.style.left = `${x}px`; fab.style.top = `${y}px`; fab.style.right = 'auto'; fab.style.bottom = 'auto';
+      const left = x + w / 2 < innerWidth / 2;
+      fab.classList.toggle('is-left', left);
+      chat.classList.toggle('is-left', left);
     };
-    try { const s = JSON.parse(localStorage.getItem(FAB)); if (s) place(s.side, s.b); } catch { }
+    try { pos = JSON.parse(localStorage.getItem(FAB)); } catch { }
+    place();
+    addEventListener('resize', place);
     let drag = null, moved = false;
     fab.addEventListener('pointerdown', (e) => {
       const r = fab.getBoundingClientRect();
@@ -246,12 +257,10 @@
       if (!drag) return;
       if (moved) {
         const r = fab.getBoundingClientRect();
-        const side = r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right';
-        const b = innerHeight - r.bottom;
-        fab.style.left = fab.style.top = fab.style.right = fab.style.bottom = '';
         fab.classList.remove('is-dragging');
-        place(side, b);
-        try { localStorage.setItem(FAB, JSON.stringify({ side, b: Math.round(b) })); } catch { }
+        pos = { x: +(r.left / innerWidth).toFixed(4), y: +(r.top / innerHeight).toFixed(4) };
+        place();
+        try { localStorage.setItem(FAB, JSON.stringify(pos)); } catch { }
       }
       drag = null;
     };
