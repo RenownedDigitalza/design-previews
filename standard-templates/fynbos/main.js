@@ -141,9 +141,14 @@
     const pre = new URLSearchParams(location.search).get('s');
     const preBox = pre && $(`input[name="service"][value="${CSS.escape(pre)}"]`, book);
     if (preBox) preBox.checked = true;
-    const svcName = () => $('input[name="service"]:checked', book)?.dataset.name;
+    const optText = () => $$('.bk__opt', book).map((f, i) => {
+      const v = $('input:checked', f).value.replace(/\s*\(.*\)/, ''), l = $('legend', f).textContent.toLowerCase();
+      return i === 0 || v.toLowerCase().includes(l) ? v : `${v} ${l}`;
+    }).join(', ');
+    const svcName = () => { const n = $('input[name="service"]:checked', book)?.dataset.name; const o = optText(); return o ? `${n} (${o})` : n; };
     sum('service', svcName());
-    book.addEventListener('change', (e) => { if (e.target.name === 'service') sum('service', svcName()); });
+    book.addEventListener('change', (e) => { if (e.target.name === 'service' || e.target.dataset.opt !== undefined) sum('service', svcName()); });
+    const slot = +book.dataset.slot || 1;
     const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
     let step = 1, day = null, dayText = '', time = null;
     const base = new Date(sa); base.setHours(12, 0, 0, 0);
@@ -163,7 +168,7 @@
         day = iso; dayText = long; time = null;
         sum('day', dayText); sum('time', '');
         timesBox.replaceChildren();
-        for (let h = open[0]; h < open[1]; h++) {
+        for (let h = open[0]; h < open[1]; h += slot) {
           const t = document.createElement('button');
           t.type = 'button'; t.className = 'bk__time'; t.textContent = hhmm(h); t.setAttribute('aria-pressed', 'false');
           t.disabled = hash(iso + h) % 4 === 0;
@@ -179,9 +184,8 @@
       steps.forEach((s) => { s.hidden = +s.dataset.step !== n; });
       prog.forEach((p) => { const k = +p.dataset.prog; p.classList.toggle('is-on', k === n); p.classList.toggle('is-done', k < n); });
       back.hidden = n === 1; err.hidden = true;
-      label.textContent = n === 3 ? 'Confirm booking' : 'Next';
-      const top = $('.bk__prog').getBoundingClientRect().top;
-      if (top < 70) scrollTo({ top: scrollY + top - 100, behavior: reduced ? 'auto' : 'smooth' });
+      label.textContent = n === 3 ? book.dataset.confirm : 'Next';
+      requestAnimationFrame(() => { const r = $('.bk__prog').getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight * 0.5) $('.bk__main').scrollIntoView({ block: 'start', behavior: 'instant' }); });
     };
     back.addEventListener('click', () => show(step - 1));
     book.addEventListener('submit', (e) => {
@@ -207,6 +211,141 @@
       const done = $('[data-bk-done]');
       $('[data-bk-sum]', done).textContent = `${svcName()} on ${dayText} at ${time}.`;
       done.hidden = false; done.focus();
+    });
+  }
+
+  const fab = $('[data-chat-open]');
+  const chat = $('#chat');
+  if (fab && chat) {
+    const bot = JSON.parse($('#bot').textContent);
+    const log = $('[data-chat-log]', chat), chips = $('[data-chat-chips]', chat), form = $('[data-chat-form]', chat), input = $('#chat-in');
+    const FAB = 'chat-fab';
+    const place = (side, b) => {
+      fab.classList.toggle('is-left', side === 'left');
+      chat.classList.toggle('is-left', side === 'left');
+      if (b != null) fab.style.setProperty('--fab-b', `${Math.max(80, Math.min(innerHeight - 140, b))}px`);
+    };
+    try { const s = JSON.parse(localStorage.getItem(FAB)); if (s) place(s.side, s.b); } catch { }
+    let drag = null, moved = false;
+    fab.addEventListener('pointerdown', (e) => {
+      const r = fab.getBoundingClientRect();
+      drag = { x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
+      moved = false;
+      fab.setPointerCapture(e.pointerId);
+    });
+    fab.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      if (!moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+      moved = true;
+      fab.classList.add('is-dragging');
+      fab.style.left = `${Math.max(4, Math.min(innerWidth - drag.w - 4, e.clientX - drag.dx))}px`;
+      fab.style.top = `${Math.max(70, Math.min(innerHeight - drag.h - 4, e.clientY - drag.dy))}px`;
+      fab.style.right = 'auto'; fab.style.bottom = 'auto';
+    });
+    const drop = (e) => {
+      if (!drag) return;
+      if (moved) {
+        const r = fab.getBoundingClientRect();
+        const side = r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right';
+        const b = innerHeight - r.bottom;
+        fab.style.left = fab.style.top = fab.style.right = fab.style.bottom = '';
+        fab.classList.remove('is-dragging');
+        place(side, b);
+        try { localStorage.setItem(FAB, JSON.stringify({ side, b: Math.round(b) })); } catch { }
+      }
+      drag = null;
+    };
+    fab.addEventListener('pointerup', drop);
+    fab.addEventListener('pointercancel', drop);
+
+    const scrollLog = () => { log.scrollTop = log.scrollHeight; };
+    const say = (text, who = 'bot', links = []) => {
+      const m = document.createElement('div');
+      m.className = `msg msg--${who}`;
+      m.textContent = text;
+      if (links.length) {
+        const row = document.createElement('div');
+        row.className = 'msg__links';
+        links.forEach(([label, href, main]) => {
+          const a = document.createElement('a');
+          a.textContent = label; a.href = href;
+          if (main) a.className = 'is-main';
+          if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+          row.append(a);
+        });
+        m.append(row);
+      }
+      log.append(m); scrollLog();
+    };
+    const offer = (list) => {
+      chips.replaceChildren();
+      list.forEach(([label, fn]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = label;
+        b.addEventListener('click', () => { say(label, 'me'); reply(fn); });
+        chips.append(b);
+      });
+    };
+    const reply = (fn) => {
+      chips.replaceChildren();
+      const t = document.createElement('div');
+      t.className = 'msg msg--bot msg--typing'; t.innerHTML = '<i></i><i></i><i></i>';
+      log.append(t); scrollLog();
+      setTimeout(() => { t.remove(); fn(); }, reduced ? 150 : 650);
+    };
+    const human = [['Talk to a person', () => {
+      say(`The team is happy to help. WhatsApp ${bot.whatsapp} or call ${bot.phone}.`, 'bot', [['WhatsApp us', `https://wa.me/${bot.wa}`, true], ['Call', `tel:${bot.tel}`]]);
+      offer(main());
+    }]];
+    const svcChips = () => bot.services.map((s) => [s.name, () => {
+      say(`${s.name}: ${s.line}\n${s.price}.`, 'bot', [[`${bot.book}: ${s.name}`, `book.html?s=${s.slug}`, true], ['More about it', `${s.slug}.html`]]);
+      offer(main());
+    }]);
+    const prices = () => {
+      const lines = [...bot.services, ...bot.menu].map((s) => `${s.name}: ${s.price}`);
+      say(`Here are our prices:\n${lines.join('\n')}`, 'bot', [[bot.book, 'book.html', true]]);
+      offer(main());
+    };
+    const hours = () => { say(`Our hours:\n${bot.hours.join('\n')}`); offer(main()); };
+    const book = () => { say(`Easy. Pick what you need and you'll choose a day and time on the next page.`, 'bot', bot.services.map((s, i) => [s.name, `book.html?s=${s.slug}`, i === 0])); offer(main()); };
+    const main = () => [...svcChips(), ['Prices', prices], ['Opening hours', hours], [bot.book, book], ...human];
+    const words = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3);
+    const answer = (text) => {
+      const q = text.toLowerCase();
+      const svc = bot.services.find((s) => words(s.name).some((w) => q.includes(w)));
+      if (/price|cost|how much|fee|charge|rand|\br\d/.test(q)) return prices();
+      if (/open|hour|close|time|weekend|sunday|saturday/.test(q) && !svc) return hours();
+      if (/book|appointment|order|slot|available|come out|visit/.test(q)) return svc ? say(`I can book ${svc.name.toLowerCase()} for you.`, 'bot', [[`${bot.book}: ${svc.name}`, `book.html?s=${svc.slug}`, true]]) || offer(main()) : book();
+      if (/person|human|call|whatsapp|speak|talk/.test(q)) return human[0][1]();
+      let best = null, score = 0;
+      const qw = new Set(words(q));
+      bot.faq.forEach((f) => { const s = words(f.q + ' ' + f.a).filter((w) => qw.has(w)).length; if (s > score) { score = s; best = f; } });
+      if (best && score >= 1) { say(best.a); return offer(main()); }
+      if (svc) return svcChips().find(([n]) => n === svc.name)[1]();
+      say(`I'm not sure about that one, but the team will know. WhatsApp ${bot.whatsapp} or call ${bot.phone}.`, 'bot', [['WhatsApp us', `https://wa.me/${bot.wa}`, true]]);
+      offer(main());
+    };
+    let started = false;
+    const open = () => {
+      chat.hidden = false; root.classList.add('chat-open');
+      if (!started) {
+        started = true;
+        say(`Hi, I'm the ${bot.name} assistant. I can tell you about prices and times, answer questions, or get you booked in.`);
+        offer(main());
+      }
+      setTimeout(() => input.focus({ preventScroll: true }), 50);
+    };
+    const close = () => { chat.hidden = true; root.classList.remove('chat-open'); fab.focus({ preventScroll: true }); };
+    fab.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } open(); });
+    $('[data-chat-close]', chat).addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !chat.hidden) close(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      say(text, 'me');
+      reply(() => answer(text));
     });
   }
 
