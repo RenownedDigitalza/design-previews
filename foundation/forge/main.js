@@ -108,8 +108,7 @@
   const book = $('[data-book]');
   if (book) {
     const steps = $$('[data-step]', book), prog = $$('[data-prog]'), err = $('[data-bk-err]');
-    const back = $('[data-bk-back]'), label = $('[data-bk-label]');
-    const daysBox = $('[data-days]'), timesBox = $('[data-times]'), timeQ = $('[data-time-q]');
+    const back = $('[data-bk-back]'), label = $('[data-bk-label]'), whenBox = $('#bk-when');
     const sum = (k, v) => { const d = $(`[data-sum="${k}"]`); if (d) d.textContent = v || '—'; };
     const pre = new URLSearchParams(location.search).get('s');
     const preBox = pre && $(`input[name="service"][value="${CSS.escape(pre)}"]`, book);
@@ -121,48 +120,16 @@
     const svcName = () => { const n = $('input[name="service"]:checked', book)?.dataset.name; const o = optText(); return o ? `${n} (${o})` : n; };
     sum('service', svcName());
     book.addEventListener('change', (e) => { if (e.target.name === 'service' || e.target.dataset.opt !== undefined) sum('service', svcName()); });
-    const slot = +book.dataset.slot || 1;
-    const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-    let step = 1, day = null, dayText = '', time = null;
-    const base = new Date(sa); base.setHours(12, 0, 0, 0);
     const order = book.dataset.kind === 'order';
-    const earliest = Math.ceil((now + 0.34) / slot) * slot;
-    const first = +book.dataset.min || 0;
-    for (let i = first; i <= first + 14; i++) {
-      const d = new Date(base); d.setDate(base.getDate() + i);
-      const iso = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-      const hrs = hours[d.getDay()];
-      const open = hrs && i === 0 ? (earliest < hrs[1] ? [Math.max(hrs[0], earliest), hrs[1]] : null) : hrs;
-      if (i === 0 && !open) continue;
-      const full = !order && open && hash(iso) % 6 === 0;
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'bk__day'; b.disabled = !open || full; b.setAttribute('aria-pressed', 'false');
-      const wd = d.toLocaleDateString('en-GB', { weekday: 'short' }), mo = d.toLocaleDateString('en-GB', { month: 'short' });
-      b.innerHTML = `<small>${i === 0 ? 'Today' : wd}</small><b>${d.getDate()}</b><span>${!open ? 'Closed' : full ? 'Full' : mo}</span>`;
-      const long = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-      b.setAttribute('aria-label', `${long}${!open ? ', closed' : full ? ', fully booked' : ''}`);
-      b.addEventListener('click', () => {
-        $$('.bk__day', daysBox).forEach((x) => x.setAttribute('aria-pressed', x === b));
-        day = iso; dayText = long; time = null;
-        sum('day', dayText); sum('time', '');
-        timesBox.replaceChildren();
-        for (let h = open[0]; h < open[1]; h += slot) {
-          const t = document.createElement('button');
-          t.type = 'button'; t.className = 'bk__time'; t.textContent = hhmm(h); t.setAttribute('aria-pressed', 'false');
-          t.disabled = !order && hash(iso + h) % 4 === 0;
-          t.addEventListener('click', () => { $$('.bk__time', timesBox).forEach((x) => x.setAttribute('aria-pressed', x === t)); time = hhmm(h); sum('time', time); err.hidden = true; });
-          timesBox.append(t);
-        }
-        timeQ.hidden = false;
-      });
-      daysBox.append(b);
-    }
+    const whenText = () => whenBox.value.trim();
+    whenBox.addEventListener('input', () => sum('when', whenText() || 'You’ll tell us'));
+    let step = 1;
     const show = (n) => {
       step = n;
       steps.forEach((s) => { s.hidden = +s.dataset.step !== n; });
       prog.forEach((p) => { const k = +p.dataset.prog; p.classList.toggle('is-on', k === n); p.classList.toggle('is-done', k < n); });
       back.hidden = n === 1; err.hidden = true;
-      label.textContent = n === 3 ? book.dataset.confirm : 'Next';
+      label.textContent = n === 2 ? book.dataset.confirm : 'Next';
       requestAnimationFrame(() => { const r = $('.bk__prog').getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight * 0.5) $('.bk__main').scrollIntoView({ block: 'start', behavior: 'instant' }); });
     };
     back.addEventListener('click', () => show(step - 1));
@@ -180,10 +147,6 @@
     book.addEventListener('submit', (e) => {
       e.preventDefault();
       if (step === 1) { show(2); return; }
-      if (step === 2) {
-        if (!day || !time) { err.hidden = false; err.textContent = day ? 'Pick a time that suits you.' : 'Pick a day, then a time.'; return; }
-        show(3); $('#bk-name').focus(); return;
-      }
       const bad = [];
       $$('[required]', book).forEach((f) => {
         const ok = f.dataset.phone !== undefined ? f.value.replace(/\D/g, '').length >= 10 : f.value.trim().length > 1;
@@ -198,11 +161,11 @@
       book.hidden = true;
       prog.forEach((p) => { p.classList.remove('is-on'); p.classList.add('is-done'); });
       const done = $('[data-bk-done]');
-      $('[data-bk-sum]', done).textContent = `${svcName()} on ${dayText} at ${time}.`;
-      const f = new FormData(book), order = book.dataset.kind === 'order', custom = book.dataset.custom === 'true';
+      $('[data-bk-sum]', done).textContent = whenText() ? `${svcName()}, ${whenText()}.` : `${svcName()}.`;
+      const f = new FormData(book), custom = book.dataset.custom === 'true';
       const hasPhoto = !!photo?.files[0];
       $('[data-bk-photo-note]', done).hidden = !hasPhoto;
-      const msg = [`Hi ${book.dataset.biz}, I'd like to ${order ? 'order' : 'book'}: ${svcName()}`, `${order ? 'Pickup' : 'When'}: ${dayText} at ${time}`, `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, f.get('email').trim() && `Email: ${f.get('email').trim()}`, f.get('note').trim() && `${custom ? 'Special request' : 'Note'}: ${f.get('note').trim()}`, hasPhoto && 'I’ll send a photo of what I have in mind in this chat.'].filter(Boolean).join('\n');
+      const msg = [`Hi ${book.dataset.biz}, I'd like to ${order ? 'order' : 'book'}: ${svcName()}`, `${order ? 'Pickup' : 'Day and time'}: ${whenText() || 'please suggest one'}`, `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, f.get('email').trim() && `Email: ${f.get('email').trim()}`, f.get('note').trim() && `${custom ? 'Special request' : 'Note'}: ${f.get('note').trim()}`, hasPhoto && 'I’ll send a photo of what I have in mind in this chat.'].filter(Boolean).join('\n');
       $('[data-bk-wa]', done).href = `https://wa.me/${book.dataset.wa}?text=${encodeURIComponent(msg)}`;
       done.hidden = false; done.focus();
     });
@@ -307,7 +270,7 @@
       offer(main());
     };
     const hours = () => { say(`Our hours:\n${bot.hours.join('\n')}`); offer(main()); };
-    const book = () => { say(`Easy. Pick what you need and you'll choose a day and time on the next page.`, 'bot', bot.services.map((s, i) => [s.name, `book.html?s=${s.slug}`, i === 0])); offer(main()); };
+    const book = () => { say(`Easy. Pick what you need, tell us when suits you, and we’ll confirm on WhatsApp.`, 'bot', bot.services.map((s, i) => [s.name, `book.html?s=${s.slug}`, i === 0])); offer(main()); };
     const soon = () => {
       const b = bot.booking;
       say(`${b.bold} ${b.text}${b.custom ? `\nWe take on: ${b.customWork.charAt(0).toLowerCase()}${b.customWork.slice(1)}` : ''}`, 'bot', [[bot.book, 'book.html', true]]);
