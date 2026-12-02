@@ -55,18 +55,14 @@
     rail.scrollBy({ left: b.dataset.prev ? -step : step, behavior: reduced ? 'auto' : 'smooth' });
   }));
 
-  $$('[data-cycle]').forEach((box) => {
-    const items = $$('.rv__one', box);
-    const count = $('.rv__count', box);
-    let i = 0;
-    const show = (n) => {
-      items[i].hidden = true;
-      i = (n + items.length) % items.length;
-      items[i].hidden = false;
-      count.textContent = `${i + 1} / ${items.length}`;
+  $$('[data-count]').forEach((count) => {
+    const rail = document.getElementById(count.dataset.count);
+    const n = rail.children.length;
+    const update = () => {
+      const w = rail.firstElementChild.getBoundingClientRect().width + 18;
+      count.textContent = `${Math.min(n, Math.round(rail.scrollLeft / w) + 1)} / ${n}`;
     };
-    $('[data-cycle-prev]', box).addEventListener('click', () => show(i - 1));
-    $('[data-cycle-next]', box).addEventListener('click', () => show(i + 1));
+    rail.addEventListener('scroll', update, { passive: true });
   });
 
   $$('[data-viewer]').forEach((box) => {
@@ -135,6 +131,84 @@
       done.focus();
     });
   });
+
+  const book = $('[data-book]');
+  if (book) {
+    const steps = $$('[data-step]', book), prog = $$('[data-prog]'), err = $('[data-bk-err]');
+    const back = $('[data-bk-back]'), label = $('[data-bk-label]');
+    const daysBox = $('[data-days]'), timesBox = $('[data-times]'), timeQ = $('[data-time-q]');
+    const sum = (k, v) => { const d = $(`[data-sum="${k}"]`); if (d) d.textContent = v || '—'; };
+    const pre = new URLSearchParams(location.search).get('s');
+    const preBox = pre && $(`input[name="service"][value="${CSS.escape(pre)}"]`, book);
+    if (preBox) preBox.checked = true;
+    const svcName = () => $('input[name="service"]:checked', book)?.dataset.name;
+    sum('service', svcName());
+    book.addEventListener('change', (e) => { if (e.target.name === 'service') sum('service', svcName()); });
+    const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+    let step = 1, day = null, dayText = '', time = null;
+    const base = new Date(sa); base.setHours(12, 0, 0, 0);
+    for (let i = 1; i <= 14; i++) {
+      const d = new Date(base); d.setDate(base.getDate() + i);
+      const iso = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+      const open = hours[d.getDay()];
+      const full = open && hash(iso) % 6 === 0;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'bk__day'; b.disabled = !open || full; b.setAttribute('aria-pressed', 'false');
+      const wd = d.toLocaleDateString('en-GB', { weekday: 'short' }), mo = d.toLocaleDateString('en-GB', { month: 'short' });
+      b.innerHTML = `<small>${wd}</small><b>${d.getDate()}</b><span>${!open ? 'Closed' : full ? 'Full' : mo}</span>`;
+      const long = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+      b.setAttribute('aria-label', `${long}${!open ? ', closed' : full ? ', fully booked' : ''}`);
+      b.addEventListener('click', () => {
+        $$('.bk__day', daysBox).forEach((x) => x.setAttribute('aria-pressed', x === b));
+        day = iso; dayText = long; time = null;
+        sum('day', dayText); sum('time', '');
+        timesBox.replaceChildren();
+        for (let h = open[0]; h < open[1]; h++) {
+          const t = document.createElement('button');
+          t.type = 'button'; t.className = 'bk__time'; t.textContent = hhmm(h); t.setAttribute('aria-pressed', 'false');
+          t.disabled = hash(iso + h) % 4 === 0;
+          t.addEventListener('click', () => { $$('.bk__time', timesBox).forEach((x) => x.setAttribute('aria-pressed', x === t)); time = hhmm(h); sum('time', time); err.hidden = true; });
+          timesBox.append(t);
+        }
+        timeQ.hidden = false;
+      });
+      daysBox.append(b);
+    }
+    const show = (n) => {
+      step = n;
+      steps.forEach((s) => { s.hidden = +s.dataset.step !== n; });
+      prog.forEach((p) => { const k = +p.dataset.prog; p.classList.toggle('is-on', k === n); p.classList.toggle('is-done', k < n); });
+      back.hidden = n === 1; err.hidden = true;
+      label.textContent = n === 3 ? 'Confirm booking' : 'Next';
+      const top = $('.bk__prog').getBoundingClientRect().top;
+      if (top < 70) scrollTo({ top: scrollY + top - 100, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    back.addEventListener('click', () => show(step - 1));
+    book.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (step === 1) { show(2); return; }
+      if (step === 2) {
+        if (!day || !time) { err.hidden = false; err.textContent = day ? 'Pick a time that suits you.' : 'Pick a day, then a time.'; return; }
+        show(3); $('#bk-name').focus(); return;
+      }
+      const bad = [];
+      $$('[required]', book).forEach((f) => {
+        const ok = f.dataset.phone !== undefined ? f.value.replace(/\D/g, '').length >= 10 : f.value.trim().length > 1;
+        f.setAttribute('aria-invalid', !ok);
+        if (!ok) bad.push(f);
+      });
+      if (bad.length) {
+        err.hidden = false;
+        err.textContent = bad.length > 1 ? 'Please add your name and a phone number we can call.' : bad[0].dataset.phone !== undefined ? 'Please check the phone number: 10 digits, like 082 555 0142.' : 'Please add your name.';
+        bad[0].focus(); return;
+      }
+      book.hidden = true;
+      prog.forEach((p) => { p.classList.remove('is-on'); p.classList.add('is-done'); });
+      const done = $('[data-bk-done]');
+      $('[data-bk-sum]', done).textContent = `${svcName()} on ${dayText} at ${time}.`;
+      done.hidden = false; done.focus();
+    });
+  }
 
   const CONSENT = 'site-consent';
   const readConsent = () => {
