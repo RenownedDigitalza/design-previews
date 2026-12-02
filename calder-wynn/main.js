@@ -537,9 +537,11 @@
       return [t, free];
     });
   };
+  const minDays = +document.body.dataset.minDays || 0;
   const dayState = (house, d) => {
     const max = today0(); max.setDate(max.getDate() + 70);
-    if (!SLOTS[d.getDay()] || d < today0() || d > max) return 'closed';
+    const min = today0(); min.setDate(min.getDate() + minDays);
+    if (!SLOTS[d.getDay()] || d < min || d > max) return 'closed';
     return freeTimes(house, d).some(([, f]) => f) ? 'free' : 'full';
   };
   const fmtDay = (d) => d.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -667,7 +669,7 @@
       if (n) { st.textContent = n === 1 ? 'One field needs fixing.' : `${n} fields need fixing.`; first.focus(); return; }
       if (!freeTimes(state.house, state.date).find(([t, f]) => t === state.time && f)) { st.textContent = 'Someone just took that time. Pick another one.'; show(2); drawCal(); drawTimes(); return; }
       const all = booked(); all.push({ house: state.house, date: key(state.date), time: state.time }); localStorage.setItem('cw-bookings', JSON.stringify(all));
-      $('[data-done-list]').innerHTML = [['House', state.name], ['Day', fmtDay(state.date)], ['Time', `${state.time}, one hour`], ['Name', form.name.value], ['People', (form.querySelector('input[name="people"]:checked') || {}).value || '2']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b.replace(/</g, '&lt;')}</dd></div>`).join('');
+      $('[data-done-list]').innerHTML = [['House', state.name], ['Day', fmtDay(state.date)], ['Time', `${state.time}, one hour`], ['Name', form.name.value], ['People', (form.querySelector('input[name="people"]:checked') || {}).value || '2'], ...(form.request?.value.trim() ? [['Request', form.request.value.trim()]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b.replace(/</g, '&lt;')}</dd></div>`).join('');
       st.textContent = '';
       show('done');
     });
@@ -705,7 +707,8 @@
 
   const replies = [
     [/pool|swim/i, () => `Plenty of our homes have one. Cavendish Close in Constantia is a favourite: a north-facing pool terrace with a covered braai and outdoor kitchen. ${cavendish}Want me to hold a viewing, or show you the others with pools?`],
-    [/sunday|saturday|friday|thursday|weekend|when|time|view/i, () => 'Viewings run Thursday to Sunday. You can see every free time live and book in three steps here: <a href="book.html">book a viewing</a>. Or tell me the house and day and I\'ll hold it for you.'],
+    [/after.?hours|evening|weekday|video|walk.?through|abroad|overseas|inspector|builder|special|request/i, () => 'We can arrange after-hours and weekday viewings, a video walk-through if you\'re abroad, and second viewings with your builder or inspector. Add it under "Special requests" when you <a href="book.html">book a viewing</a>, and we\'ll confirm your date.'],
+    [/sunday|saturday|friday|thursday|weekend|when|time|view|soon|today|tomorrow|ahead/i, () => 'Viewings run Thursday to Sunday. Please book at least 1 day ahead, so your agent can get the house ready for you. You can see every free time live and book in three steps here: <a href="book.html">book a viewing</a>. Or tell me the house and day and I\'ll hold it for you.'],
     [/negotia|offer|price|cheaper|discount/i, () => "I can't agree a price myself, but the sellers do consider offers. Tom handles offers in person after a viewing, usually within 48 hours. Shall I book you in first?"],
     [/person|human|agent|call|speak|talk/i, () => 'Of course. Tom from the office will message you here within the hour, or call 021 555 0142 now (Thu–Sun 09:00–18:00).'],
     [/bed|room|big|large|family/i, () => 'We have homes from 2 to 6 bedrooms, from Sea Point apartments to Bishopscourt family houses. You can filter by bedrooms here: <a href="listings.html">see the listings</a>. How many bedrooms do you need?'],
@@ -1106,10 +1109,17 @@
     mascot.addEventListener('click', () => { mascot.classList.remove('is-waving'); clearTimeout(waveT); });
   }
 
-  /* office map: a saved screenshot until the visitor taps it. The tap is their consent: the live Google map loads
-     (Google then gets their IP and may set cookies) and the choice is remembered until they turn it off below the map. */
-  const MAPS = 'cw-maps';
-  const mapsOk = () => { try { return localStorage.getItem(MAPS) === '1'; } catch { return false; } };
+  const CONSENT = 'cw-consent';
+  const readConsent = () => {
+    try {
+      const c = JSON.parse(localStorage.getItem(CONSENT));
+      return c && c.v === 1 && Date.now() - c.at < 365 * 864e5 ? c : null;
+    } catch { return null; }
+  };
+  let consent = readConsent();
+  let banner = null;
+  const mapBoxes = $$('[data-map-src]');
+
   const liveMap = (box, focus) => {
     const f = document.createElement('iframe');
     f.title = box.dataset.mapTitle;
@@ -1123,16 +1133,76 @@
       note.textContent = 'The live map is on, so some information is shared with Google. ';
       const off = document.createElement('button');
       off.type = 'button'; off.textContent = 'Turn it off';
-      off.addEventListener('click', () => { try { localStorage.setItem(MAPS, '0'); } catch { /* ignore */ } location.reload(); });
+      off.addEventListener('click', () => saveConsent(false));
       note.append(off);
     }
     if (focus) f.focus();
   };
-  $$('[data-map-src]').forEach((box) => {
-    if (mapsOk()) { liveMap(box, false); return; }
-    const btn = box.querySelector('[data-map-load]');
-    if (btn) btn.addEventListener('click', () => { try { localStorage.setItem(MAPS, '1'); } catch { /* private mode: loads this time only */ } liveMap(box, true); });
+  const showMaps = (focusBox) => mapBoxes.forEach((box) => { if (!box.querySelector('iframe')) liveMap(box, box === focusBox); });
+
+  const closeBanner = () => {
+    if (!banner) return;
+    const b = banner; banner = null;
+    b.classList.remove('is-on');
+    document.documentElement.classList.remove('cookie-ask');
+    setTimeout(() => b.remove(), reduced ? 0 : 450);
+  };
+  const saveConsent = (maps, focusBox) => {
+    const had = consent?.maps;
+    consent = { v: 1, at: Date.now(), maps };
+    try { localStorage.setItem(CONSENT, JSON.stringify(consent)); } catch { }
+    closeBanner();
+    if (maps) showMaps(focusBox);
+    else if (had || mapBoxes.some((box) => box.querySelector('iframe'))) location.reload();
+  };
+
+  const openSettings = () => {
+    const d = document.createElement('dialog');
+    d.className = 'ask cprefs';
+    d.setAttribute('aria-labelledby', 'cp-h');
+    d.innerHTML = `<h2 id="cp-h">Cookie settings</h2>
+      <p>Choose what this site may use. You can change it any time under Cookie settings at the bottom of every page.</p>
+      <div class="cprefs__item"><span class="cprefs__txt"><b>Essential</b><span>Remembers this choice, your saved homes and demo account, and whether you have seen the opening animation. It stays on this device and is never shared.</span></span><span class="cprefs__always">Always on</span></div>
+      <label class="cprefs__item"><span class="cprefs__txt"><b>Google Maps</b><span>Live maps of our office and each area. Google receives your IP address and may set its own cookies. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a></span></span><input type="checkbox" role="switch" class="cprefs__switch" data-c-maps aria-label="Google Maps"></label>
+      <div class="cprefs__row"><button type="button" class="btn btn--soft" data-c-all>Accept all</button><button type="button" class="btn btn--primary" data-c-save>Save choices</button></div>`;
+    const sw = d.querySelector('[data-c-maps]');
+    sw.checked = !!consent?.maps;
+    const done = () => { if (d.open) d.close(); d.remove(); };
+    d.querySelector('[data-c-save]').addEventListener('click', () => { done(); saveConsent(sw.checked); });
+    d.querySelector('[data-c-all]').addEventListener('click', () => { done(); saveConsent(true); });
+    d.addEventListener('click', (e) => { if (e.target === d) done(); });
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d); d.showModal();
+  };
+
+  const openBanner = () => {
+    banner = document.createElement('section');
+    banner.className = 'cookies';
+    banner.setAttribute('aria-label', 'Cookies');
+    banner.innerHTML = `<p><b>Cookies.</b> We only keep what the site needs. Google Maps sets its own, so it stays off until you allow it.</p>
+      <div class="cookies__row"><button type="button" class="btn btn--primary" data-c-all>Accept all</button><button type="button" class="btn btn--glass" data-c-none>Essential only</button><button type="button" class="cookies__more" data-cookie-settings>Settings</button></div>`;
+    banner.querySelector('[data-c-all]').addEventListener('click', () => saveConsent(true));
+    banner.querySelector('[data-c-none]').addEventListener('click', () => saveConsent(false));
+    document.body.append(banner);
+    document.documentElement.classList.add('cookie-ask');
+    requestAnimationFrame(() => requestAnimationFrame(() => banner?.classList.add('is-on')));
+  };
+
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); openSettings(); } });
+  mapBoxes.forEach((box) => {
+    if (consent?.maps) { liveMap(box, false); return; }
+    box.querySelector('[data-map-load]')?.addEventListener('click', () => saveConsent(true, box));
   });
+  if (!consent) {
+    const root = document.documentElement;
+    const intro = () => root.classList.contains('is-intro') || root.classList.contains('hero-film');
+    if (!intro()) setTimeout(openBanner, 600);
+    else {
+      const mo = new MutationObserver(() => { if (!intro()) { mo.disconnect(); setTimeout(openBanner, 900); } });
+      mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
   /* ---------- keyboard glide (28 Nov 2026) ----------
      The browser's own arrow-key scroll moves 40px and stops, so on a laptop the page steps along like a text
      document. Premium sites smooth this themselves (Lenis, the usual library, smooths only the wheel and touch and

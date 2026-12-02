@@ -127,7 +127,8 @@
     const base = new Date(sa); base.setHours(12, 0, 0, 0);
     const order = book.dataset.kind === 'order';
     const earliest = Math.ceil((now + 0.34) / slot) * slot;
-    for (let i = order ? 0 : 1; i <= 14; i++) {
+    const first = +book.dataset.min || 0;
+    for (let i = first; i <= first + 14; i++) {
       const d = new Date(base); d.setDate(base.getDate() + i);
       const iso = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
       const hrs = hours[d.getDay()];
@@ -165,6 +166,17 @@
       requestAnimationFrame(() => { const r = $('.bk__prog').getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight * 0.5) $('.bk__main').scrollIntoView({ block: 'start', behavior: 'instant' }); });
     };
     back.addEventListener('click', () => show(step - 1));
+    const photo = $('[data-bk-photo]', book);
+    if (photo) {
+      const thumb = $('[data-bk-thumb]', book), fileName = $('[data-bk-file]', book);
+      photo.addEventListener('change', () => {
+        const f = photo.files[0];
+        if (thumb.src) URL.revokeObjectURL(thumb.src);
+        thumb.hidden = !f;
+        if (f) thumb.src = URL.createObjectURL(f); else thumb.removeAttribute('src');
+        fileName.textContent = f ? f.name : 'Choose a photo';
+      });
+    }
     book.addEventListener('submit', (e) => {
       e.preventDefault();
       if (step === 1) { show(2); return; }
@@ -187,8 +199,10 @@
       prog.forEach((p) => { p.classList.remove('is-on'); p.classList.add('is-done'); });
       const done = $('[data-bk-done]');
       $('[data-bk-sum]', done).textContent = `${svcName()} on ${dayText} at ${time}.`;
-      const f = new FormData(book), order = book.dataset.kind === 'order';
-      const msg = [`Hi ${book.dataset.biz}, I'd like to ${order ? 'order' : 'book'}: ${svcName()}`, `${order ? 'Pickup' : 'When'}: ${dayText} at ${time}`, `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, f.get('email').trim() && `Email: ${f.get('email').trim()}`, f.get('note').trim() && `Note: ${f.get('note').trim()}`].filter(Boolean).join('\n');
+      const f = new FormData(book), order = book.dataset.kind === 'order', custom = book.dataset.custom === 'true';
+      const hasPhoto = !!photo?.files[0];
+      $('[data-bk-photo-note]', done).hidden = !hasPhoto;
+      const msg = [`Hi ${book.dataset.biz}, I'd like to ${order ? 'order' : 'book'}: ${svcName()}`, `${order ? 'Pickup' : 'When'}: ${dayText} at ${time}`, `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, f.get('email').trim() && `Email: ${f.get('email').trim()}`, f.get('note').trim() && `${custom ? 'Special request' : 'Note'}: ${f.get('note').trim()}`, hasPhoto && 'I’ll send a photo of what I have in mind in this chat.'].filter(Boolean).join('\n');
       $('[data-bk-wa]', done).href = `https://wa.me/${book.dataset.wa}?text=${encodeURIComponent(msg)}`;
       done.hidden = false; done.focus();
     });
@@ -294,12 +308,18 @@
     };
     const hours = () => { say(`Our hours:\n${bot.hours.join('\n')}`); offer(main()); };
     const book = () => { say(`Easy. Pick what you need and you'll choose a day and time on the next page.`, 'bot', bot.services.map((s, i) => [s.name, `book.html?s=${s.slug}`, i === 0])); offer(main()); };
-    const main = () => [...svcChips(), ['Prices', prices], ['Opening hours', hours], [bot.book, book], ...human];
+    const soon = () => {
+      const b = bot.booking;
+      say(`${b.bold} ${b.text}${b.custom ? `\nWe take on: ${b.customWork.charAt(0).toLowerCase()}${b.customWork.slice(1)}` : ''}`, 'bot', [[bot.book, 'book.html', true]]);
+      offer(main());
+    };
+    const main = () => [...svcChips(), ['Prices', prices], ['Opening hours', hours], ['How soon?', soon], [bot.book, book], ...human];
     const words = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3);
     const answer = (text) => {
       const q = text.toLowerCase();
       const svc = bot.services.find((s) => words(s.name).some((w) => q.includes(w)));
       if (/price|cost|how much|fee|charge|rand|\br\d/.test(q)) return prices();
+      if (/how (long|soon|fast|quick)|turnaround|ready|earliest|ahead|notice|same.?day|today|tomorrow|custom|special request|personali[sz]/.test(q)) return soon();
       if (/open|hour|close|time|weekend|sunday|saturday/.test(q) && !svc) return hours();
       if (/book|appointment|order|slot|available|come out|visit/.test(q)) {
         if (!svc) return book();
