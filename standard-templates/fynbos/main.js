@@ -152,15 +152,19 @@
     const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
     let step = 1, day = null, dayText = '', time = null;
     const base = new Date(sa); base.setHours(12, 0, 0, 0);
-    for (let i = 1; i <= 14; i++) {
+    const order = book.dataset.kind === 'order';
+    const earliest = Math.ceil((now + 0.34) / slot) * slot;
+    for (let i = order ? 0 : 1; i <= 14; i++) {
       const d = new Date(base); d.setDate(base.getDate() + i);
       const iso = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-      const open = hours[d.getDay()];
-      const full = open && hash(iso) % 6 === 0;
+      const hrs = hours[d.getDay()];
+      const open = hrs && i === 0 ? (earliest < hrs[1] ? [Math.max(hrs[0], earliest), hrs[1]] : null) : hrs;
+      if (i === 0 && !open) continue;
+      const full = !order && open && hash(iso) % 6 === 0;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'bk__day'; b.disabled = !open || full; b.setAttribute('aria-pressed', 'false');
       const wd = d.toLocaleDateString('en-GB', { weekday: 'short' }), mo = d.toLocaleDateString('en-GB', { month: 'short' });
-      b.innerHTML = `<small>${wd}</small><b>${d.getDate()}</b><span>${!open ? 'Closed' : full ? 'Full' : mo}</span>`;
+      b.innerHTML = `<small>${i === 0 ? 'Today' : wd}</small><b>${d.getDate()}</b><span>${!open ? 'Closed' : full ? 'Full' : mo}</span>`;
       const long = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
       b.setAttribute('aria-label', `${long}${!open ? ', closed' : full ? ', fully booked' : ''}`);
       b.addEventListener('click', () => {
@@ -171,7 +175,7 @@
         for (let h = open[0]; h < open[1]; h += slot) {
           const t = document.createElement('button');
           t.type = 'button'; t.className = 'bk__time'; t.textContent = hhmm(h); t.setAttribute('aria-pressed', 'false');
-          t.disabled = hash(iso + h) % 4 === 0;
+          t.disabled = !order && hash(iso + h) % 4 === 0;
           t.addEventListener('click', () => { $$('.bk__time', timesBox).forEach((x) => x.setAttribute('aria-pressed', x === t)); time = hhmm(h); sum('time', time); err.hidden = true; });
           timesBox.append(t);
         }
