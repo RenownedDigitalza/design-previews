@@ -18,6 +18,39 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  const show = $('[data-show]');
+  if (show && !reduced) {
+    const imgs = [...show.children];
+    const cap = $('.hero__cap');
+    let at = 0;
+    const next = () => {
+      if (document.hidden) return;
+      const n = (at + 1) % imgs.length;
+      imgs[n].decode().then(() => {
+        imgs[at].classList.remove('is-on'); imgs[n].classList.add('is-on'); at = n;
+        if (cap) cap.lastChild.textContent = imgs[n].alt;
+      }, () => {});
+    };
+    const start = () => {
+      imgs.forEach((im) => { if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; } });
+      setInterval(next, 6000);
+    };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  }
+
+  if (!reduced) {
+    const rv = $$('.sec > .wrap > *, .svl__item, .gal__item, .pcard, .mnu li');
+    rv.forEach((el) => el.classList.add('rv'));
+    root.classList.add('rv-on');
+    const io = new IntersectionObserver((es) => es.filter((en) => en.isIntersecting || en.boundingClientRect.top < 0).forEach((en, i) => {
+      en.target.style.setProperty('--rv', Math.min(i, 5));
+      en.target.classList.add('is-in');
+      io.unobserve(en.target);
+      setTimeout(() => en.target.classList.remove('rv', 'is-in'), 1400);
+    }), { rootMargin: '0px 0px -6% 0px' });
+    rv.forEach((el) => io.observe(el));
+  }
+
   const menuBtn = $('[data-menu]');
   const menu = $('#menu');
   const setMenu = (open) => {
