@@ -306,7 +306,7 @@
     const book = () => { say(`Easy. Pick what you need, tell us when suits you, and we’ll confirm on WhatsApp.`, 'bot', bot.services.map((s, i) => [s.name, `book.html?s=${s.slug}`, i === 0])); offer(main()); };
     const soon = () => {
       const b = bot.booking;
-      say(`${b.bold} ${b.text}${b.custom ? `\nWe take on: ${b.customWork.charAt(0).toLowerCase()}${b.customWork.slice(1)}` : ''}`, 'bot', [[bot.book, 'book.html', true]]);
+      say(`${b.text}${b.custom ? `\nWe take on: ${b.customWork.charAt(0).toLowerCase()}${b.customWork.slice(1)}` : ''}`, 'bot', [[bot.book, 'book.html', true]]);
       offer(main());
     };
     const main = () => [...svcChips(), ['Prices', prices], ['Opening hours', hours], ['How soon?', soon], [bot.book, book], ...human];

@@ -298,7 +298,7 @@
   const human = () => reply(`Happy to put you through. WhatsApp ${bot.whatsapp} or call ${bot.phone}, and the studio replies the same working day.`, [['WhatsApp us', `https://wa.me/${bot.wa}`, true], ['Call', `tel:${bot.tel}`]]);
   const what = () => reply(`We design and build:\n${bot.services.map((s) => `• ${s.name}: ${s.line}`).join('\n')}`, bot.services.map((s) => [s.name, `${s.slug}.html`]));
   const prices = () => reply(`Our starting prices:\n${bot.services.map((s) => `${s.name}: ${s.price}`).join('\n')}\nYou get one fixed price after the free site visit.`, [book1]);
-  const soon = () => { const b = bot.booking; reply(`${b.bold} ${b.text}${b.custom ? `\nWe also take on: ${b.customWork.charAt(0).toLowerCase()}${b.customWork.slice(1)}` : ''}\nHow long the work takes:\n${bot.services.map((s) => `${s.name}: ${s.time}`).join('\n')}`, [book1]); };
+  const soon = () => { const b = bot.booking; reply(`${b.text}${b.custom ? `\nWe also take on: ${b.customWork.charAt(0).toLowerCase()}${b.customWork.slice(1)}` : ''}\nHow long the work takes:\n${bot.services.map((s) => `${s.name}: ${s.time}`).join('\n')}`, [book1]); };
   const hoursMsg = () => reply(`Studio hours:\n${bot.hours.join('\n')}`);
   const bookMsg = () => reply('Easy. Pick what you need, tell us when suits you, and we’ll confirm the site visit on WhatsApp. It’s free, with no obligation.', bot.services.map((s, i) => [s.name, `book.html?s=${s.slug}`, i === 0]));
   const chips = [['What do you build?', what], ['Prices', prices], ['How soon can you start?', soon], ['Studio hours', hoursMsg], ['Book a site visit', bookMsg], ['Talk to a person', human]];
