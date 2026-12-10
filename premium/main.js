@@ -40,12 +40,10 @@
   if (hero) new IntersectionObserver(([x]) => { pastHero = !x.isIntersecting; setDock(); }, { threshold: 0.15 }).observe(hero);
   else addEventListener('scroll', () => { pastHero = scrollY > 420; setDock(); }, { passive: true });
 
-  let scrollT;
-  addEventListener('scroll', () => {
-    if (!scrollT) root.classList.add('is-scrolling');
-    clearTimeout(scrollT);
-    scrollT = setTimeout(() => { root.classList.remove('is-scrolling'); scrollT = 0; }, 180);
-  }, { passive: true });
+  if (matchMedia('(pointer: coarse)').matches) document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href^="https://wa.me/"]');
+    if (a) { ev.preventDefault(); location.href = a.href; }
+  });
 
   const sheet = $('#sheet');
   const openBtn = $('[data-menu-open]');
@@ -250,7 +248,7 @@
       const msg = [`Hi ${book.dataset.biz}, I'd like to book a free site visit: ${svc().dataset.name}`, `Day and time: ${when || 'please suggest one'}`, `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, f.get('email').trim() && `Email: ${f.get('email').trim()}`, f.get('note').trim() && `${photo ? 'Special request' : 'Note'}: ${f.get('note').trim()}`, hasPhoto && 'I’ll send a photo of the site in this chat.'].filter(Boolean).join('\n');
       $('[data-bk-wa]', done).href = `https://wa.me/${book.dataset.wa}?text=${encodeURIComponent(msg)}`;
       const list = $('[data-done-list]', done);
-      list.replaceChildren(...[['Service', svc().dataset.name], ['When', when || 'We’ll suggest a time'], ['Name', f.get('name').trim()], ['Phone', f.get('phone').trim()]].map(([k, v]) => {
+      list.replaceChildren(...[[$('[data-sum-service]').previousElementSibling.textContent, svc().dataset.name], ['When', when || 'We’ll suggest a time'], ['Name', f.get('name').trim()], ['Phone', f.get('phone').trim()]].map(([k, v]) => {
         const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
         dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d;
       }));
@@ -325,7 +323,7 @@
     bot.faq.forEach((f) => { const s = words(f.q + ' ' + f.a).filter((w) => qw.has(w)).length; if (s > score) { score = s; best = f; } });
     if (best && score >= 1) return reply(best.a);
     if (svc) return reply(`${svc.name}: ${svc.line}\n${svc.price}, ${svc.time}.`, [[`Book: ${svc.name}`, `book.html?s=${svc.slug}`, true], ['More about it', `${svc.slug}.html`]]);
-    if (/^(hi|hello|hey|morning|afternoon|howzit)\b/.test(q)) return reply('Hi! Ask me about our services, prices or how soon we can start, or book a free site visit.');
+    if (/^(hi|hello|hey|morning|afternoon|howzit)\b/.test(q)) return reply(`Hi! Ask me about ${bot.menu}, prices or how soon we can start, or book a free site visit.`);
     if (/thank|great|perfect|cool|sharp/.test(q)) return reply('You’re welcome! Anything else, just ask.');
     reply(`I’m not sure about that one, but the team will know. WhatsApp ${bot.whatsapp} or call ${bot.phone}.`, [['WhatsApp us', `https://wa.me/${bot.wa}`, true]]);
   };
@@ -333,7 +331,7 @@
   const setChat = (open) => {
     wa.classList.toggle('is-open', open);
     fab.setAttribute('aria-expanded', String(open));
-    if (open && !started) { started = true; reply(`Hi, I’m the ${bot.name} assistant. I can tell you about our services and prices, answer questions, or book you a free site visit.`); }
+    if (open && !started) { started = true; reply(`Hi, I’m the ${bot.name} assistant. I can tell you about ${bot.menu} and prices, answer questions, or book you a free site visit.`); }
     if (open && matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => input.focus({ preventScroll: true }), 300);
   };
   $('[data-wa-close]', wa).addEventListener('click', () => { setChat(false); fab.focus(); });
@@ -480,28 +478,18 @@
     orig.forEach((el, i) => { if (getComputedStyle(el).display === 'none') copy[i].remove(); });
     clone.removeAttribute('href'); clone.removeAttribute('aria-label'); clone.tabIndex = -1;
     clone.classList.add('intro__logo');
-    const split = (el, start, rate) => {
-      if (!el) return start;
-      let t = start;
-      [...el.childNodes].forEach((node) => {
-        if (node.nodeType !== 3) return;
-        const frag = document.createDocumentFragment();
-        [...node.textContent].forEach((ch) => {
-          if (ch === ' ') { frag.append(' '); t += rate * 0.6; return; }
-          const s = document.createElement('span');
-          s.className = 'intro__ch'; s.textContent = ch; s.style.setProperty('--d', `${t.toFixed(3)}s`);
-          frag.append(s); t += rate;
-        });
-        node.replaceWith(frag);
-      });
-      return t;
+    const rib = (el, d, t) => {
+      if (!el) return d;
+      const s = document.createElement('i');
+      s.className = 'intro__rib'; s.append(...el.childNodes); el.append(s);
+      s.style.setProperty('--d', `${d}s`); s.style.setProperty('--t', `${t}s`);
+      return d + t;
     };
     const mark = $('.logo__mark', clone);
-    const ini = document.createElement('span'); ini.className = 'intro__ini'; ini.textContent = mark.textContent; mark.replaceChildren(ini);
-    split(ini, 0.85, 0.12);
+    rib(mark, 0.85, 0.6);
     mark.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" pathLength="1"/></svg><i class="intro__pen"></i>');
-    let end = split($('.logo__name b', clone), 1.35, 0.085);
-    end = split($('.logo__name small', clone), end + 0.15, 0.04);
+    let end = rib($('.logo__name b', clone), 1.3, 1.1);
+    end = rib($('.logo__name small', clone), end - 0.3, 0.7);
     intro.append(clone);
     const timers = [];
     let flying = false, finished = false;

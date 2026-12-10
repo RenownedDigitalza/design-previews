@@ -40,12 +40,10 @@
   if (hero) new IntersectionObserver(([x]) => { pastHero = !x.isIntersecting; setDock(); }, { threshold: 0.15 }).observe(hero);
   else addEventListener('scroll', () => { pastHero = scrollY > 420; setDock(); }, { passive: true });
 
-  let scrollT;
-  addEventListener('scroll', () => {
-    if (!scrollT) root.classList.add('is-scrolling');
-    clearTimeout(scrollT);
-    scrollT = setTimeout(() => { root.classList.remove('is-scrolling'); scrollT = 0; }, 180);
-  }, { passive: true });
+  if (matchMedia('(pointer: coarse)').matches) document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href^="https://wa.me/"]');
+    if (a) { ev.preventDefault(); location.href = a.href; }
+  });
 
   const sheet = $('#sheet');
   const openBtn = $('[data-menu-open]');
