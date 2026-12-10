@@ -44,6 +44,23 @@
     const a = ev.target.closest('a[href^="https://wa.me/"]');
     if (a) { ev.preventDefault(); location.href = a.href; }
   });
+  if (matchMedia('(pointer: coarse)').matches) {
+    const typing = (el) => el?.matches?.('input:not([type="checkbox"]):not([type="radio"]), textarea, select') && !el.closest('#wa-chat');
+    addEventListener('focusin', (ev) => {
+      if (!typing(ev.target)) return;
+      root.classList.add('is-typing');
+      let done = false;
+      const centre = () => {
+        if (done || document.activeElement !== ev.target) return;
+        done = true;
+        const r = ev.target.getBoundingClientRect(), vv = visualViewport;
+        scrollBy({ top: r.top + r.height / 2 - (vv.offsetTop + vv.height / 2), behavior: 'smooth' });
+      };
+      visualViewport.addEventListener('resize', centre, { once: true });
+      setTimeout(centre, 400);
+    });
+    addEventListener('focusout', () => setTimeout(() => { if (!typing(document.activeElement)) root.classList.remove('is-typing'); }, 50));
+  }
 
   const sheet = $('#sheet');
   const openBtn = $('[data-menu-open]');
