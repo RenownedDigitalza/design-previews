@@ -194,17 +194,6 @@
     else setTimeout(begin, 1500);
   }
 
-  $$('[data-prev], [data-next]').forEach((b) => {
-    const rail = $(`#${b.dataset.prev || b.dataset.next}`);
-    b.addEventListener('click', () => {
-      const card = rail.firstElementChild;
-      const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 16) : rail.clientWidth;
-      rail.scrollBy({ left: b.dataset.prev ? -step : step, behavior: reduced ? 'auto' : 'smooth' });
-    });
-  });
-  const pagers = $$('.pager');
-  const fitPagers = () => pagers.forEach((p) => { const rail = $(`#${$('[data-next]', p).dataset.next}`); p.hidden = rail.scrollWidth <= rail.clientWidth + 4; });
-  fitPagers(); addEventListener('resize', fitPagers); addEventListener('load', fitPagers);
 
   const book = $('[data-book]');
   if (book) {
@@ -217,7 +206,7 @@
     const sumSvc = () => { const s = svc(); $('[data-sum-service]').textContent = s.dataset.name; sumImg.src = s.dataset.img; };
     sumSvc();
     book.addEventListener('change', (x) => { if (x.target.name === 'service') sumSvc(); });
-    whenBox.addEventListener('input', () => { $('[data-sum-when]').textContent = whenBox.value.trim() || 'You’ll tell us'; });
+    whenBox.addEventListener('input', () => { $('[data-sum-when]').textContent = whenBox.value.trim() || 'Add a date'; });
     let step = 1;
     const show = (n) => {
       step = n;
@@ -228,33 +217,25 @@
     };
     $('[data-bk-next]', book).addEventListener('click', () => show(2));
     $('[data-bk-back]', book).addEventListener('click', () => show(1));
-    const photo = $('[data-bk-photo]', book);
-    if (photo) {
-      const thumb = $('[data-bk-thumb]', book), fileName = $('[data-bk-file]', book);
-      photo.addEventListener('change', () => {
-        const f = photo.files[0];
-        if (thumb.src) URL.revokeObjectURL(thumb.src);
-        thumb.hidden = !f;
-        if (f) thumb.src = URL.createObjectURL(f); else thumb.removeAttribute('src');
-        fileName.textContent = f ? f.name : 'Choose a photo';
-      });
-    }
     book.addEventListener('submit', (x) => {
       x.preventDefault();
       if (step === 1) { show(2); return; }
       const name = $('#d-name'), phone = $('#d-phone');
+      const okWhen = whenBox.value.trim().length > 1;
+      whenBox.setAttribute('aria-invalid', String(!okWhen)); $('#d-when-err').hidden = okWhen;
+      if (!okWhen) { whenBox.focus(); return; }
       const okName = name.value.trim().length > 1, okPhone = phone.value.replace(/\D/g, '').length >= 10;
       [[name, okName], [phone, okPhone]].forEach(([f, ok]) => { f.setAttribute('aria-invalid', String(!ok)); $(`#${f.id}-err`).hidden = ok; });
       if (!okName || !okPhone) { (okName ? phone : name).focus(); return; }
-      const f = new FormData(book), when = whenBox.value.trim(), hasPhoto = !!photo?.files[0];
-      const msg = [`Hi ${book.dataset.biz}, I'd like to order a cake: ${svc().dataset.name}`, `Needed for: ${when || 'please suggest one'}`, `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, f.get('email').trim() && `Email: ${f.get('email').trim()}`, f.get('note').trim() && `${photo ? 'Special request' : 'Note'}: ${f.get('note').trim()}`, hasPhoto && 'I’ll send a photo of the site in this chat.'].filter(Boolean).join('\n');
+      const f = new FormData(book), when = whenBox.value.trim();
+      const note = f.get('note').trim(), email = f.get('email').trim();
+      const msg = [`Hi ${book.dataset.biz}! I'd like to order ${svc().dataset.order}.`, '', `Date needed: ${when}`, note ? `Details: ${note}` : null, '', `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, email ? `Email: ${email}` : null, '', 'Please let me know the price and if you can do it. Thanks!'].filter((l) => l !== null).join('\n');
       $('[data-bk-wa]', done).href = `https://wa.me/${book.dataset.wa}?text=${encodeURIComponent(msg)}`;
       const list = $('[data-done-list]', done);
-      list.replaceChildren(...[['Service', svc().dataset.name], ['When', when || 'We’ll suggest a time'], ['Name', f.get('name').trim()], ['Phone', f.get('phone').trim()]].map(([k, v]) => {
+      list.replaceChildren(...[['Cake', svc().dataset.name], ['Needed', when], ['Name', f.get('name').trim()], ['Phone', f.get('phone').trim()]].map(([k, v]) => {
         const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
         dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d;
       }));
-      $('[data-bk-photo-note]', done).hidden = !hasPhoto;
       book.hidden = true;
       stepper.forEach((li) => { li.classList.remove('is-now'); li.classList.add('is-done'); });
       done.hidden = false;
