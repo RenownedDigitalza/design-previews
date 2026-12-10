@@ -232,7 +232,7 @@
       const msg = [`Hi ${book.dataset.biz}! I'd like to order ${svc().dataset.order}.`, '', `Date needed: ${when}`, note ? `Details: ${note}` : null, '', `Name: ${f.get('name').trim()}`, `Phone: ${f.get('phone').trim()}`, email ? `Email: ${email}` : null, '', 'Please let me know the price and if you can do it. Thanks!'].filter((l) => l !== null).join('\n');
       $('[data-bk-wa]', done).href = `https://wa.me/${book.dataset.wa}?text=${encodeURIComponent(msg)}`;
       const list = $('[data-done-list]', done);
-      list.replaceChildren(...[['Cake', svc().dataset.name], ['Needed', when], ['Name', f.get('name').trim()], ['Phone', f.get('phone').trim()]].map(([k, v]) => {
+      list.replaceChildren(...[[$('[data-sum-service]').previousElementSibling.textContent, svc().dataset.name], ['Needed', when], ['Name', f.get('name').trim()], ['Phone', f.get('phone').trim()]].map(([k, v]) => {
         const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
         dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d;
       }));
@@ -306,7 +306,7 @@
     bot.faq.forEach((f) => { const s = words(f.q + ' ' + f.a).filter((w) => qw.has(w)).length; if (s > score) { score = s; best = f; } });
     if (best && score >= 1) return reply(best.a);
     if (svc) return reply(`${svc.name}: ${svc.line}\n${svc.price}, ${svc.time}.`, [[`Book: ${svc.name}`, `book.html?s=${svc.slug}`, true], ['More about it', `${svc.slug}.html`]]);
-    if (/^(hi|hello|hey|morning|afternoon|howzit)\b/.test(q)) return reply('Hi! Ask me about our services, prices or how soon we can start, or order a cake.');
+    if (/^(hi|hello|hey|morning|afternoon|howzit)\b/.test(q)) return reply(`Hi! Ask me about ${bot.menu}, prices or how soon you can get one, or order a cake.`);
     if (/thank|great|perfect|cool|sharp/.test(q)) return reply('You’re welcome! Anything else, just ask.');
     reply(`I’m not sure about that one, but the team will know. WhatsApp ${bot.whatsapp} or call ${bot.phone}.`, [['WhatsApp us', `https://wa.me/${bot.wa}`, true]]);
   };
@@ -314,7 +314,7 @@
   const setChat = (open) => {
     wa.classList.toggle('is-open', open);
     fab.setAttribute('aria-expanded', String(open));
-    if (open && !started) { started = true; reply(`Hi, I’m the ${bot.name} assistant. I can tell you about our services and prices, answer questions, or book you a cake.`); }
+    if (open && !started) { started = true; reply(`Hi, I’m the ${bot.name} assistant. I can tell you about ${bot.menu} and prices, answer questions, or book you a cake.`); }
     if (open && matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => input.focus({ preventScroll: true }), 300);
   };
   $('[data-wa-close]', wa).addEventListener('click', () => { setChat(false); fab.focus(); });
