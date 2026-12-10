@@ -271,7 +271,7 @@
       const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
       status.textContent = 'typing…'; body.append(t); scrollDown();
       await new Promise((r) => setTimeout(r, reduced ? 150 : 700));
-      t.remove(); status.textContent = 'AI assistant · replies instantly';
+      t.remove(); status.textContent = 'Quick answers · replies instantly';
       say('in', text, links);
     });
   };

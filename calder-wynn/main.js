@@ -696,7 +696,7 @@
       const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
       status.textContent = 'typing…'; body.appendChild(t); scrollDown();
       await wait(think);
-      t.remove(); status.textContent = 'AI assistant · online';
+      t.remove(); status.textContent = 'Quick answers · online';
       say('in', html);
     });
     return queue;

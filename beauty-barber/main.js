@@ -1,5 +1,5 @@
 // Beauty Foundation template (copied from the real-estate demo in demo/calder-wynn-13): nav, menu, dock, strips, open hours, the hero
-// slideshow, the gallery row, the booking steps, the demo AI chat, the map and the logo intro.
+// slideshow, the gallery row, the booking steps, the demo chat, the map and the logo intro.
 // Nothing here is business-specific: the hours, services, barbers and chat script come from business.mjs, which
 // build.mjs writes into every page as <script id="biz-data">.
 (() => {
@@ -502,7 +502,7 @@
     });
   }
 
-  /* ---------- the demo AI chat (the script comes from business.mjs: chat) ---------- */
+  /* ---------- the demo chat (the script comes from business.mjs: chat) ---------- */
   const wa = $('#wa-chat');
   const fab = $('.wa-fab');
   const C = D.chat || { demo: [], replies: [], quick: [] };
@@ -519,7 +519,7 @@
       const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
       status.textContent = 'typing…'; body.appendChild(t); scrollDown();
       await wait(think);
-      t.remove(); status.textContent = 'AI assistant · online';
+      t.remove(); status.textContent = 'Quick answers · online';
       say('in', linkBook(html));
     });
     return queue;
