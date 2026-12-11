@@ -87,27 +87,6 @@
   }
   if (pill && text) { pill.hidden = false; pill.classList.toggle('is-open', open); pill.lastElementChild.textContent = text; }
 
-  $$('[data-prev], [data-next]').forEach((b) => b.addEventListener('click', () => {
-    const rail = document.getElementById(b.dataset.prev || b.dataset.next);
-    const step = rail.firstElementChild.getBoundingClientRect().width + 18;
-    rail.scrollBy({ left: b.dataset.prev ? -step : step, behavior: reduced ? 'auto' : 'smooth' });
-  }));
-  const pagers = $$('.rail-wrap > .pager');
-  const fitPagers = () => pagers.forEach((p) => { const rail = p.parentElement.querySelector('.rail'); p.hidden = rail.scrollWidth <= rail.clientWidth + 2; });
-  fitPagers();
-  addEventListener('resize', fitPagers);
-  addEventListener('load', fitPagers);
-
-  $$('[data-count]').forEach((count) => {
-    const rail = document.getElementById(count.dataset.count);
-    const n = rail.children.length;
-    const update = () => {
-      const w = rail.firstElementChild.getBoundingClientRect().width + 18;
-      count.textContent = `${Math.min(n, Math.round(rail.scrollLeft / w) + 1)} / ${n}`;
-    };
-    rail.addEventListener('scroll', update, { passive: true });
-  });
-
   const steps = $$('[data-proc]');
   if (steps.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((en) => en.target.classList.toggle('is-on', en.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
@@ -345,9 +324,21 @@
         say(`Hi, I'm the ${bot.name} assistant. I can tell you about prices and times, answer questions, or get you booked in.`);
         offer(main());
       }
-      setTimeout(() => input.focus({ preventScroll: true }), 50);
+      if (matchMedia('(hover: hover)').matches) setTimeout(() => input.focus({ preventScroll: true }), 50);
+      fit();
     };
-    const close = () => { chat.hidden = true; root.classList.remove('chat-open'); fab.focus({ preventScroll: true }); };
+    const vv = visualViewport;
+    const fit = () => {
+      if (chat.hidden) return;
+      const kb = innerHeight - vv.height - vv.offsetTop > 80;
+      chat.classList.toggle('is-kb', kb);
+      chat.style.top = kb ? `${vv.offsetTop + 8}px` : '';
+      chat.style.height = kb ? `${vv.height - 16}px` : '';
+      scrollLog();
+    };
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    const close = () => { chat.hidden = true; root.classList.remove('chat-open'); chat.classList.remove('is-kb'); chat.style.top = chat.style.height = ''; fab.focus({ preventScroll: true }); };
     fab.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } open(); });
     $('[data-chat-close]', chat).addEventListener('click', close);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !chat.hidden) close(); });

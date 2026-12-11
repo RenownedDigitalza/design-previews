@@ -209,18 +209,6 @@
     else setTimeout(begin, 1500);
   }
 
-  $$('[data-prev], [data-next]').forEach((b) => {
-    const rail = $(`#${b.dataset.prev || b.dataset.next}`);
-    b.addEventListener('click', () => {
-      const card = rail.firstElementChild;
-      const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 16) : rail.clientWidth;
-      rail.scrollBy({ left: b.dataset.prev ? -step : step, behavior: reduced ? 'auto' : 'smooth' });
-    });
-  });
-  const pagers = $$('.pager');
-  const fitPagers = () => pagers.forEach((p) => { const rail = $(`#${$('[data-next]', p).dataset.next}`); p.hidden = rail.scrollWidth <= rail.clientWidth + 4; });
-  fitPagers(); addEventListener('resize', fitPagers); addEventListener('load', fitPagers);
-
   const book = $('[data-book]');
   if (book) {
     const panels = $$('[data-step]', book), stepper = $$('[data-stepper] li'), done = $('[data-step="done"]');
@@ -348,9 +336,19 @@
   const setChat = (open) => {
     wa.classList.toggle('is-open', open);
     fab.setAttribute('aria-expanded', String(open));
+    fit();
     if (open && !started) { started = true; reply(`Hi, I’m the ${bot.name} assistant. I can tell you about ${bot.menu} and prices, answer questions, or book you a free site visit.`); }
     if (open && matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => input.focus({ preventScroll: true }), 300);
   };
+  const fit = () => {
+    const kb = wa.classList.contains('is-open') && innerHeight - visualViewport.height - visualViewport.offsetTop > 80;
+    wa.classList.toggle('is-kb', kb);
+    wa.style.top = kb ? `${visualViewport.offsetTop + 8}px` : '';
+    wa.style.height = kb ? `${visualViewport.height - 16}px` : '';
+    if (kb) body.scrollTop = body.scrollHeight;
+  };
+  visualViewport.addEventListener('resize', fit);
+  visualViewport.addEventListener('scroll', fit);
   $('[data-wa-close]', wa).addEventListener('click', () => { setChat(false); fab.focus(); });
   document.addEventListener('keydown', (x) => { if (x.key === 'Escape' && wa.classList.contains('is-open')) setChat(false); });
   $('[data-wa-form]', wa).addEventListener('submit', (x) => { x.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ''; say('out', t); answer(t); });
