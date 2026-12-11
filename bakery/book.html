@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.min.css?v=d444e5e3">
 <script>(function(){var v='d444e5e3';if(!window.fetch||/[?&]fresh=/.test(location.search))return;fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():v}).then(function(n){n=n.trim();if(n&&n!==v&&/^[0-9a-f]{8}$/.test(n)){location.replace(location.pathname+'?fresh='+n+location.hash)}}).catch(function(){})})();</script>
-<script>(function(){try{var d=location.pathname.replace(/[^/]*$/,'');if(document.referrer.indexOf(location.origin+d)===0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.documentElement;h.classList.add('is-intro','intro-hold');window.__introT=setTimeout(function(){h.classList.remove('is-intro','intro-hold')},6000)}catch(e){}})();</script>
+<script>(function(){try{var d=location.pathname.replace(/[^/]*$/,'');if(document.referrer.indexOf(location.origin+d)===0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var k='intro:'+d;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var h=document.documentElement;h.classList.add('is-intro','intro-hold');window.__introT=setTimeout(function(){h.classList.remove('is-intro','intro-hold')},6000)}catch(e){}})();</script>
 </head>
 <body class="listing booking-page">
 <div class="intro" aria-hidden="true"><div class="intro__bg"></div></div>

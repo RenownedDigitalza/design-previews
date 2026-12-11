@@ -526,7 +526,7 @@
     });
     document.fonts.ready.then(tick);
     if (document.readyState === 'complete') tick(); else addEventListener('load', tick, { once: true });
-    setTimeout(() => { loaded = true; check(); }, 12000);
+    setTimeout(() => { loaded = true; check(); }, 5000);
     const start = () => {
       const r = navLogo.getBoundingClientRect();
       clone.style.left = `${r.left}px`; clone.style.top = `${r.top}px`;
