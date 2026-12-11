@@ -483,7 +483,7 @@
 
   const intro = $('.intro');
   const navLogo = $('.nav .logo');
-  const introDone = () => { root.classList.remove('is-intro', 'intro-hold'); intro?.remove(); dispatchEvent(new Event('intro:done')); setTimeout(() => dispatchEvent(new Event('resize')), 300); };
+  const introDone = () => { try { sessionStorage.setItem('intro:' + location.pathname.replace(/[^/]*$/, ''), '1'); } catch { } root.classList.remove('is-intro', 'intro-hold'); intro?.remove(); dispatchEvent(new Event('intro:done')); setTimeout(() => dispatchEvent(new Event('resize')), 300); };
   if (intro && root.classList.contains('is-intro')) {
     clearTimeout(window.__introT);
     const bg = $('.intro__bg', intro);
