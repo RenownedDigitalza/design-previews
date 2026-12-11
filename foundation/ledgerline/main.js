@@ -6,6 +6,11 @@
 
   $$('.btn--glow').forEach((b) => b.insertAdjacentHTML('afterbegin', '<span class="glow-run" aria-hidden="true"></span>'));
   $$('[data-year]').forEach((y) => { y.textContent = new Date().getFullYear(); });
+  const galF = $$('[data-gal-f]');
+  galF.forEach((b) => b.addEventListener('click', () => {
+    galF.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $$('.gal > li').forEach((li) => { li.hidden = !!b.dataset.galF && li.dataset.cat !== b.dataset.galF; });
+  }));
 
   const nav = $('#nav');
   const hero = $('.hero, .sp__hero, .sp__top');
@@ -35,7 +40,8 @@
       imgs.forEach((im) => { if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; } });
       setInterval(next, 6000);
     };
-    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+    const go = () => { if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true }); };
+    if (root.classList.contains('is-intro')) addEventListener('intro:done', go, { once: true }); else go();
   }
 
   if (!reduced) {
@@ -439,5 +445,74 @@
     if (consent?.maps) { liveMap(box, false); return; }
     box.querySelector('[data-map-load]')?.addEventListener('click', () => saveConsent(true, box));
   });
-  if (!consent) setTimeout(openBanner, 900);
+  if (!consent) {
+    if (root.classList.contains('is-intro')) addEventListener('intro:done', () => setTimeout(openBanner, 900), { once: true });
+    else setTimeout(openBanner, 900);
+  }
+
+  const intro = $('.intro');
+  const navLogo = $('.nav .logo');
+  const introDone = () => { root.classList.remove('is-intro', 'intro-hold'); intro?.remove(); dispatchEvent(new Event('intro:done')); setTimeout(() => dispatchEvent(new Event('resize')), 300); };
+  if (intro && navLogo && root.classList.contains('is-intro')) {
+    clearTimeout(window.__introT);
+    const bg = $('.intro__bg', intro);
+    const clone = navLogo.cloneNode(true);
+    const orig = [navLogo, ...navLogo.querySelectorAll('*')];
+    const copy = [clone, ...clone.querySelectorAll('*')];
+    orig.forEach((el, i) => { if (getComputedStyle(el).display === 'none') copy[i].remove(); });
+    clone.removeAttribute('href'); clone.removeAttribute('aria-label'); clone.tabIndex = -1;
+    clone.classList.add('intro__logo');
+    const rib = (el, d, t) => {
+      if (!el) return d;
+      const s = document.createElement('i');
+      s.className = 'intro__rib'; s.append(...el.childNodes); el.append(s);
+      s.style.setProperty('--d', `${d}s`); s.style.setProperty('--t', `${t}s`);
+      return d + t;
+    };
+    const mark = $('.logo__mark', clone);
+    rib(mark, 0.3, 0.6);
+    let end = rib($('.logo__txt b', clone), 0.6, 1.1);
+    end = rib($('.logo__txt > span', clone), end - 0.3, 0.7);
+    intro.append(clone);
+    const timers = [];
+    let flying = false, finished = false;
+    const finish = () => { if (finished) return; finished = true; introDone(); };
+    const fly = () => {
+      if (flying || !intro.classList.contains('is-drawing')) return;
+      flying = true; timers.forEach(clearTimeout);
+      root.classList.remove('intro-hold');
+      intro.classList.add('is-flying');
+      clone.style.setProperty('--ink-c', getComputedStyle(navLogo).color);
+      const move = clone.animate([{ transform: clone.style.transform }, { transform: 'none' }], { duration: 1600, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'forwards' });
+      const fade = bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 2000, delay: 250, easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'forwards' });
+      Promise.all([move.finished, fade.finished]).then(finish, finish);
+      setTimeout(finish, 3000);
+    };
+    const bar = document.createElement('i'); bar.className = 'intro__load'; intro.append(bar);
+    let written = false, loaded = false, count = 0;
+    const assets = $$('img:not([loading="lazy"])').filter((im) => im.getAttribute('src'));
+    const total = assets.length + 2;
+    const check = () => { if (written && loaded) fly(); };
+    const tick = () => { count++; bar.style.setProperty('--p', Math.min(1, count / total).toFixed(3)); if (count >= total) { loaded = true; check(); } };
+    assets.forEach((im) => {
+      if (im.complete) { tick(); return; }
+      let once = false; const f = () => { if (!once) { once = true; tick(); } };
+      im.addEventListener('load', f); im.addEventListener('error', f);
+    });
+    document.fonts.ready.then(tick);
+    if (document.readyState === 'complete') tick(); else addEventListener('load', tick, { once: true });
+    setTimeout(() => { loaded = true; check(); }, 12000);
+    const start = () => {
+      const r = navLogo.getBoundingClientRect();
+      clone.style.left = `${r.left}px`; clone.style.top = `${r.top}px`;
+      const w = clone.getBoundingClientRect().width || r.width, h = r.height;
+      const k = Math.min(innerWidth < 640 ? 2 : 2.7, (innerWidth * 0.84) / w);
+      clone.style.transform = `translate(${(innerWidth - w * k) / 2 - r.left}px, ${(innerHeight - h * k) / 2 - innerHeight * 0.05 - r.top}px) scale(${k})`;
+      intro.classList.add('is-drawing');
+      timers.push(setTimeout(() => { written = true; check(); }, (end + 0.9) * 1000));
+    };
+    intro.addEventListener('pointerdown', fly);
+    addEventListener('keydown', fly, { once: true });
+    Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(() => requestAnimationFrame(start));
+  } else intro?.remove();
 })();
