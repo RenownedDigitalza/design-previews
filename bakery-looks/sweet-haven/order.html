@@ -6,7 +6,7 @@
 <title>Order · Sweet Haven Bakery</title>
 <meta name="description" content="Order a cake or treat in two quick steps, and see how far ahead to order it.">
 <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=5676ec76">
+<link rel="stylesheet" href="site.css?v=2c0102fe">
 </head>
 <body>
 <nav class="nav" aria-label="Main">
@@ -36,7 +36,7 @@
             <div class="actions"><a class="btn btn--soft" href="menu.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Our menu</a><button class="btn" type="button" data-picked>Next <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
           </div>
           <div data-choices hidden>
-            <h2 id="choice-h" tabindex="-1">Choose your size and flavour</h2>
+            <h2 id="choice-h" tabindex="-1">Describe your order</h2>
             <div data-items></div>
             <button class="btn btn--line add" type="button" data-add>Add another item</button>
             <div class="actions"><a class="btn btn--soft" href="menu.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Our menu</a><button class="btn" type="button" data-next>Next <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -50,7 +50,6 @@
             <div class="field field--full"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" enterkeyhint="next" required><p class="err" id="f-name-err" hidden>Please add your name.</p></div>
             <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="082 000 0000" enterkeyhint="next" required><p class="err" id="f-phone-err" hidden>Please check the number: 10 digits, like 082 555 0142.</p></div>
             <div class="field"><label for="f-email">Email <small>(optional)</small></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" enterkeyhint="next"></div>
-            <div class="field field--full"><label for="f-note">Special request <small>(optional)</small></label><textarea id="f-note" name="note" rows="3" placeholder="Colours, theme, or the message on top."></textarea></div>
           </div>
           <div class="actions"><button class="btn btn--soft" type="button" data-back><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn" type="submit">Confirm order <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
         </section>
@@ -66,7 +65,7 @@
     </div>
     <aside class="summary" aria-label="Your order so far" hidden>
       <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=680&h=425&q=70&auto=format&fit=crop" alt="" data-sum-img>
-      <div><b>Your order</b><ul data-sum-items></ul><dl><div><dt>Notice</dt><dd data-sum-notice></dd></div><div><dt>Needed</dt><dd data-sum-when>Add a date</dd></div><div><dt>Total</dt><dd data-sum-price></dd></div></dl></div>
+      <div><b>Your order</b><ul data-sum-items></ul><dl><div><dt>Notice</dt><dd data-sum-notice></dd></div><div><dt>Needed</dt><dd data-sum-when>Add a date</dd></div><div><dt>Price</dt><dd data-sum-price></dd></div></dl></div>
     </aside>
   </div>
 </main>
@@ -80,6 +79,6 @@
     <div class="small"><span>© 2026 Sweet Haven Bakery. A made-up business for a demo. Photographs via Unsplash.</span><span>Developed by Renowned Digital</span></div>
   </div>
 </footer>
-<script src="order.js?v=c22f9e42"></script>
+<script src="order.js?v=2f59a874"></script>
 </body>
 </html>
