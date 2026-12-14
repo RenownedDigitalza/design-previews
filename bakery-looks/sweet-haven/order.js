@@ -1,46 +1,59 @@
-const book = document.querySelector('[data-book]'), done = document.querySelector('[data-done]'), steps = document.querySelectorAll('[data-stepper] li');
-const when = book.querySelector('#f-when'), name = book.querySelector('#f-name'), phone = book.querySelector('#f-phone');
-const earliest = new Date();
-earliest.setDate(earliest.getDate() + Number(book.dataset.days));
-if (earliest.getDay() === 0) earliest.setDate(earliest.getDate() + 1);
-const earliestText = earliest.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' });
-document.querySelectorAll('[data-earliest]').forEach((el) => { el.textContent = earliestText; });
-when.placeholder = 'e.g. ' + earliest.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' }) + ', 10am';
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const book = $('[data-book]'), done = $('[data-done]'), stepper = $('[data-stepper]');
+const when = $('#f-when'), name = $('#f-name'), phone = $('#f-phone');
+const item = () => book.querySelector('input[name="item"]:checked');
+const wanted = book.querySelector('input[name="item"][value="' + CSS.escape(new URLSearchParams(location.search).get('item') ?? '') + '"]');
+if (wanted) { wanted.checked = true; $('[data-pick]').prepend(wanted.closest('label')); }
+const date = (d, style) => d.toLocaleDateString('en-ZA', { weekday: style, day: 'numeric', month: style });
+const choose = () => {
+  const d = item().dataset, earliest = new Date();
+  earliest.setDate(earliest.getDate() + Number(d.days));
+  if (earliest.getDay() === 0) earliest.setDate(earliest.getDate() + 1);
+  $('[data-sum-img]').src = d.img;
+  $('[data-sum-item]').textContent = d.name;
+  $('[data-sum-notice]').textContent = d.ahead;
+  $('[data-sum-price]').textContent = d.from;
+  $('[data-need]').textContent = d.name + ' need at least ' + d.notice + ' notice.';
+  $('[data-earliest]').textContent = date(earliest, 'long');
+  when.placeholder = 'e.g. ' + date(earliest, 'short') + ', 10am';
+};
+choose();
+book.addEventListener('change', (x) => { if (x.target.name === 'item') choose(); });
+when.addEventListener('input', () => { $('[data-sum-when]').textContent = when.value.trim() || 'Add a date'; });
 let step = 1;
 const show = (n) => {
   step = n;
-  book.querySelectorAll('[data-step]').forEach((p) => { p.hidden = +p.dataset.step !== n; });
-  steps.forEach((li, k) => { li.className = k + 1 === n ? 'is-now' : k + 1 < n ? 'is-done' : ''; li.setAttribute('aria-current', k + 1 === n ? 'step' : 'false'); });
-  document.querySelector('.panel').scrollIntoView({ block: 'start', behavior: 'instant' });
-  book.querySelector('[data-step="' + n + '"]').focus({ preventScroll: true });
+  $$('[data-step]').forEach((p) => { p.hidden = +p.dataset.step !== n; });
+  [...stepper.children].forEach((li, k) => { li.className = k + 1 === n ? 'is-now' : k + 1 < n ? 'is-done' : ''; li.setAttribute('aria-current', k + 1 === n ? 'step' : 'false'); });
+  stepper.scrollIntoView({ block: 'start', behavior: 'instant' });
+  $('[data-step="' + n + '"] h2').focus({ preventScroll: true });
 };
-const picked = (f) => book.querySelector('input[name="' + f + '"]:checked').value;
 const valid = { 'f-when': (v) => v.length > 1, 'f-name': (v) => v.length > 1, 'f-phone': (v) => v.replace(/\D/g, '').length >= 10 };
 const check = (f) => {
-  const ok = valid[f.id](f.value.trim()), err = document.getElementById(f.id + '-err');
+  const ok = valid[f.id](f.value.trim()), err = $('#' + f.id + '-err');
   f.setAttribute('aria-invalid', String(!ok));
   err.hidden = ok;
   f.setAttribute('aria-describedby', [f.dataset.hint, ok ? '' : err.id].filter(Boolean).join(' '));
   return ok;
 };
 [when, name, phone].forEach((f) => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
-book.querySelector('[data-next]').addEventListener('click', () => show(2));
-book.querySelector('[data-back]').addEventListener('click', () => show(1));
+$('[data-next]').addEventListener('click', () => show(2));
+$('[data-back]').addEventListener('click', () => show(1));
 book.addEventListener('submit', (x) => {
   x.preventDefault();
   if (step === 1) { show(2); return; }
   const wrong = [when, name, phone].filter((f) => !check(f));
   if (wrong.length) { wrong[0].focus(); return; }
-  const f = new FormData(book), note = f.get('note').trim();
-  const rows = [['Order', book.dataset.name], ['Size', picked('size')], ['Flavour', picked('flavour')], ['Needed', when.value.trim()], ['Name', name.value.trim()], ['Phone', phone.value.trim()]];
-  const msg = ["Hi Sweet Haven Bakery! I'd like to order " + book.dataset.order + '.', '', ...rows.slice(1, 4).map(([k, v]) => k + ': ' + v), ...(note ? ['Details: ' + note] : []), '', ...rows.slice(4).map(([k, v]) => k + ': ' + v), '', 'Please confirm the price and if you can do this date. Thanks!'].join('\n');
-  done.querySelector('[data-wa]').href = 'https://wa.me/27754016697?text=' + encodeURIComponent(msg);
-  done.querySelector('[data-list]').replaceChildren(...rows.map(([k, v]) => {
-    const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-    dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d;
+  const v = (id) => $(id).value.trim(), note = v('#f-note'), email = v('#f-email'), d = item().dataset;
+  const msg = ["Hi Sweet Haven Bakery! I'd like to order " + d.order + '.', '', 'Date needed: ' + v('#f-when'), ...(note ? ['Details: ' + note] : []), '', 'Name: ' + v('#f-name'), 'Phone: ' + v('#f-phone'), ...(email ? ['Email: ' + email] : []), '', 'Please let me know the price and if you can do it. Thanks!'].join('\n');
+  $('[data-wa]').href = 'https://wa.me/27754016697?text=' + encodeURIComponent(msg);
+  $('[data-list]').replaceChildren(...[['Order', d.name], ['Needed', v('#f-when')], ['Name', v('#f-name')], ['Phone', v('#f-phone')]].map(([k, text]) => {
+    const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = text; row.append(dt, dd); return row;
   }));
-  document.querySelector('[data-form]').hidden = true;
+  book.hidden = true;
+  [...stepper.children].forEach((li) => { li.className = 'is-done'; li.setAttribute('aria-current', 'false'); });
   done.hidden = false;
-  document.querySelector('.panel').scrollIntoView({ block: 'start', behavior: 'instant' });
+  stepper.scrollIntoView({ block: 'start', behavior: 'instant' });
   done.focus({ preventScroll: true });
 });
