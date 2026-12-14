@@ -169,11 +169,14 @@ footer.site { background: var(--dark); color: var(--dark-ink); padding: 56px 0 3
 .card { background: var(--paper); border: 1px solid var(--line); }
 footer.site .logo svg { color: #f08ba2; }
 .hero h1 { max-width: 11em; font-size: clamp(40px, 5vw, 64px); }
-.baker { padding: 0; background: var(--tint); }
-.baker .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
-.baker figure { height: 560px; margin-left: calc((100vw - min(var(--wrap), 100vw - 40px)) / -2); }
-.baker .copy { padding: 56px 0; }
-.baker p { color: var(--soft); font-size: 18px; max-width: 27em; margin: 18px 0 30px; }
+.team { background: var(--tint); }
+.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.person { border-radius: var(--card-r); overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+.person img { aspect-ratio: 4 / 5; height: auto; }
+.person div { padding: 16px 18px 18px; }
+.person h3 { font-size: 20px; }
+.person p { margin-top: 6px; font-size: 15px; color: var(--soft); }
+.people:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .band li + li { border-color: rgba(255, 241, 243, .28); }
 .more { display: flex; justify-content: center; margin-top: 36px; }
 .page { padding: clamp(28px, 4vw, 56px) 0 clamp(64px, 9vw, 112px); }
@@ -275,9 +278,9 @@ footer.site .logo svg { color: #f08ba2; }
   .list .price { margin-top: 2px; font-size: 16px; }
   .product, .booking { grid-template-columns: minmax(0, 1fr); }
   .track { aspect-ratio: 4 / 3.6; }
-  .baker .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .baker figure { height: auto; aspect-ratio: 4 / 3.7; margin-inline: -20px; }
-  .baker .copy { padding: 36px 0 52px; }
+  .people { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  .people::-webkit-scrollbar { display: none; }
+  .person { flex: 0 0 min(260px, 70vw); scroll-snap-align: start; }
   .summary { position: static; display: grid; grid-template-columns: 110px 1fr; }
   .summary img { aspect-ratio: auto; height: 100%; }
   .summary > div { padding: 14px; }
