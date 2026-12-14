@@ -55,7 +55,7 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 .perks svg { width: 32px; height: 32px; }
 
 .title { display: flex; align-items: center; gap: 28px; justify-content: center; margin-bottom: 48px; text-align: center; }
-.title::before, .title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.title::before, .title::after { content: ""; flex: 1; min-width: 20px; height: 1px; background: var(--line); }
 .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .card { border-radius: var(--card-r); overflow: hidden; background: transparent; display: flex; flex-direction: column; color: inherit; }
 .card figure { aspect-ratio: 1 / .9; overflow: hidden; border-radius: var(--card-r); }
@@ -73,7 +73,7 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 
 .band { padding: 44px 0; background: var(--dark); color: var(--dark-ink); }
 .band ul { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; }
-.band li { display: grid; justify-items: center; gap: 12px; font-size: 15px; font-weight: 500; text-align: center; }
+.band li { display: grid; align-content: start; justify-items: center; padding: 0 10px; gap: 12px; font-size: 15px; font-weight: 500; text-align: center; }
 .band li + li { border-left: 1px solid color-mix(in srgb, var(--dark-ink) 18%, transparent); }
 .band svg { width: 34px; height: 34px; }
 
@@ -162,7 +162,7 @@ footer.site { background: var(--dark); color: var(--dark-ink); padding: 56px 0 3
   .hero .wrap { padding: 8px 0 48px; }
   .hero p { font-size: 17px; margin: 14px 0 26px; }
   .hero .btn { width: 100%; }
-  .title { gap: 16px; margin-bottom: 32px; }
+  .title { gap: 14px; margin-bottom: 32px; font-size: 27px; }
   .menu { gap: 12px; }
   .card div { padding: 12px 10px 14px; }
   .card h3 { font-size: 15px; }
@@ -191,7 +191,6 @@ footer.site { background: var(--dark); color: var(--dark-ink); padding: 56px 0 3
       <a class="btn" href="#menu">Explore our collection <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
-  
   <section id="menu">
     <div class="wrap">
       <h2 class="title">Our creations</h2>
@@ -204,7 +203,6 @@ footer.site { background: var(--dark); color: var(--dark-ink); padding: 56px 0 3
   </section>
   <section class="story" id="about"><div class="grid"><figure><img src="https://images.unsplash.com/photo-1732565649629-eb4932a1ec09?w=1100&h=900&q=70&auto=format&fit=crop" alt="A pâtissier dusting flour onto a work table" loading="lazy"></figure><div class="copy"><h2>Crafted with care</h2><p>At Le Petit Pâtisserie we believe in the art of fine baking, using French butter, Belgian chocolate and only the best ingredients.</p><a class="btn" href="#order">Order a box <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
   <section class="band" aria-label="Why customers choose us"><div class="wrap"><ul><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11l3.5 5-9 10-9-10ZM3 9.5h18M9.5 4.5 12 19.5l2.5-15"/></svg>Premium quality</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5c-.5-8.5 5-14.5 15-14.5.3 10.3-5.8 15.5-14 14.8M5 19.5l7.5-7.5"/></svg>Fresh ingredients</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/></svg>Made with passion</li></ul></div></section>
-  
   <section class="reviews" aria-labelledby="rev-h">
     <div class="wrap">
       <h2 class="title" id="rev-h">What our customers say</h2>
