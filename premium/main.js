@@ -192,22 +192,6 @@
     loop();
   };
   $$('[data-show]').forEach((band) => runShow(band, $$('.show__img', band), $$('.show__bar i', band), $('[data-show-cap]', band), 3500));
-  const heroShow = $('[data-hero-show]');
-  if (heroShow && !reduced) {
-    const bar = $('[data-hero-bar]');
-    let begun = false;
-    const begin = () => {
-      if (begun) return; begun = true;
-      const imgs = $$('.hero__slide', heroShow);
-      ready(imgs[0]).then(() => {
-        imgs[0].classList.add('is-on');
-        bar.classList.add('is-on');
-        runShow(hero, imgs, $$('i', bar), null, 6000);
-      });
-    };
-    if (root.classList.contains('is-intro')) addEventListener('intro:done', () => setTimeout(begin, 1200), { once: true });
-    else setTimeout(begin, 1500);
-  }
 
   const book = $('[data-book]');
   if (book) {
@@ -483,7 +467,7 @@
 
   const intro = $('.intro');
   const navLogo = $('.nav .logo');
-  const introDone = () => { try { sessionStorage.setItem('intro:' + location.pathname.replace(/[^/]*$/, ''), '1'); } catch { } root.classList.remove('is-intro', 'intro-hold'); intro?.remove(); dispatchEvent(new Event('intro:done')); setTimeout(() => dispatchEvent(new Event('resize')), 300); };
+  const introDone = () => { root.classList.remove('is-intro', 'intro-hold'); intro?.remove(); dispatchEvent(new Event('intro:done')); setTimeout(() => dispatchEvent(new Event('resize')), 300); };
   if (intro && root.classList.contains('is-intro')) {
     clearTimeout(window.__introT);
     const bg = $('.intro__bg', intro);
@@ -533,7 +517,7 @@
     });
     document.fonts.ready.then(tick);
     if (document.readyState === 'complete') tick(); else addEventListener('load', tick, { once: true });
-    setTimeout(() => { loaded = true; check(); }, 5000);
+    setTimeout(() => { loaded = true; check(); }, 12000);
     const start = () => {
       const r = navLogo.getBoundingClientRect();
       clone.style.left = `${r.left}px`; clone.style.top = `${r.top}px`;
