@@ -361,6 +361,7 @@ footer.site .logo svg { color: #f08ba2; }
 .booking .actions { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20; flex-wrap: nowrap; margin-inline: -8px; padding: 8px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 14px 34px -14px rgba(59, 42, 46, .35); }
 .field input, .field textarea { scroll-margin: 110px 0 100px; }
 .field textarea { max-height: 220px; }
+.field textarea:placeholder-shown { resize: none; }
 .booking .done { text-align: left; }
 .booking .done .tick { margin: 0 0 18px; }
 .booking .done p { margin: 8px 0 0; }

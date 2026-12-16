@@ -24,6 +24,7 @@ const itemCard = (slug) => {
   text.id = 'about-' + slug;
   text.rows = 3;
   text.placeholder = 'Size, flavour, colours or a message on top.';
+  text.addEventListener('input', () => { if (!text.value) text.style.height = ''; });
   label.htmlFor = text.id;
   label.append(el('small', '(optional)'));
   field.append(label, text);
