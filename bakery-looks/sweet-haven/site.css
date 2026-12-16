@@ -196,29 +196,6 @@ footer.site .logo svg { color: #f08ba2; }
 .why h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .why p { max-width: 36em; margin: 16px auto 0; color: var(--soft); font-size: 17px; }
 .team { background: var(--tint); }
-.hero--3d { background: radial-gradient(circle at 72% 58%, #fdf0f2 0, #f8d3d9 62%); }
-.hero--3d::after { display: none; }
-.stage { position: absolute; inset: 0 0 0 auto; width: 58%; touch-action: pan-y; cursor: grab; user-select: none; }
-.stage:active { cursor: grabbing; }
-.stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.stage canvas { opacity: 0; transition: opacity .5s; }
-.stage.is-live canvas { opacity: 1; }
-.stage.is-live img { opacity: 0; transition: opacity .5s; }
-.hero--3d .wrap { pointer-events: none; }
-.hero--3d .wrap > * { pointer-events: auto; }
-.float { position: fixed; left: 0; top: 0; z-index: 15; pointer-events: none; will-change: transform, opacity; }
-.float canvas { display: block; width: 100%; height: 100%; }
-.thumbs:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
-.thumbs button { position: relative; }
-.thumbs b { position: absolute; right: 6px; bottom: 6px; padding: 2px 7px; border-radius: 6px; background: #8a2342; color: #fff; font-size: 12px; line-height: 1.5; }
-.view3d { position: relative; touch-action: pan-y; cursor: grab; user-select: none; background: radial-gradient(circle at 50% 55%, #fff 0, var(--tint) 72%); }
-.view3d:active { cursor: grabbing; }
-.view3d img, .view3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.view3d canvas { opacity: 0; transition: opacity .5s; }
-.view3d.is-live canvas { opacity: 1; }
-.view3d.is-live img { opacity: 0; transition: opacity .5s; }
-.view3d .tag { position: absolute; left: 14px; top: 14px; z-index: 1; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .88); font-size: 13px; font-weight: 600; }
-.view3d .tip { position: absolute; left: 50%; bottom: 14px; z-index: 1; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: rgba(59, 42, 46, .78); color: #fff; font-size: 12px; white-space: nowrap; pointer-events: none; }
 .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .person { border-radius: var(--card-r); overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
 .person img { aspect-ratio: 4 / 5; height: auto; }
@@ -343,7 +320,6 @@ footer.site .logo svg { color: #f08ba2; }
   .summary dl div { font-size: 14px; padding-bottom: 6px; }
 }
 @media (max-width: 600px) {
-  .stage { position: relative; width: 100%; height: 340px; }
   .product .buy { display: none; }
   .buybar { display: flex; position: fixed; inset: auto 0 0; z-index: 30; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
   .buybar span { font-family: var(--head); font-size: 19px; line-height: 1.2; }

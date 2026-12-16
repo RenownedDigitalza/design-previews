@@ -12,5 +12,3 @@ track.addEventListener('scroll', () => {
   });
 }, { passive: true });
 track.addEventListener('pointerdown', () => { wanted = null; });
-const view = document.querySelector('[data-view3d]');
-if (view) new IntersectionObserver(([x], o) => { if (!x.isIntersecting) return; o.disconnect(); import('./cake-view.js'); }, { root: track, threshold: 0.5 }).observe(view);
