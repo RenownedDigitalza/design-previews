@@ -6,7 +6,9 @@
 <title>Sweet Haven Bakery: cakes and cupcakes in Durbanville, Cape Town</title>
 <meta name="description" content="Celebration cakes, cupcakes and treats, baked to order in Durbanville, Cape Town.">
 <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=464dac00">
+<link rel="stylesheet" href="site.css?v=ea1fdeca">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
+<script type="module" src="cake-hero.js?v=f1791b85"></script>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
@@ -17,8 +19,8 @@
   </div>
 </nav>
 <main>
-  <section class="hero">
-    <img src="https://images.unsplash.com/photo-1778919019274-c3cae936e671?w=1800&h=1100&q=70&auto=format&fit=crop" alt="Vanilla cupcakes with pink buttercream and sprinkles" fetchpriority="high">
+  <section class="hero hero--3d">
+    <div class="stage" data-stage><img src="media/cake-poster.webp" alt="A chocolate cake with glossy ganache drips and piped chocolate rosettes on a white plate" width="1200" height="1200" fetchpriority="high"></div>
     <div class="wrap">
       <h1>Custom cakes,<br>baked in Durbanville</h1>
       <p>Birthday cakes, cupcakes and treats, made by hand for your big day.</p>
@@ -28,7 +30,7 @@
   <section class="perks" aria-label="What we offer"><div class="wrap"><ul><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5.5 20v-7.5h13V20M5.5 16c2.2 1.3 4.3 1.3 6.5 0s4.3-1.3 6.5 0M12 12.5V9M12 6.8c-.9 0-1.4-.7-1.4-1.4S12 3.5 12 3.5s1.4 1.2 1.4 1.9-.5 1.4-1.4 1.4Z"/></svg>Custom cakes</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/></svg>Freshly baked</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 10h4.2l3 3.2V16h-7.2"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>Local delivery</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z"/></svg>Happy customers</li></ul></div></section>
   <section>
     <div class="wrap">
-      <h2 class="title">Our menu</h2>
+      <h2 class="title" id="menu-h">Our menu</h2>
       <div class="menu">
         <a class="card" href="products/birthday-cakes.html"><figure><img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=700&h=620&q=70&auto=format&fit=crop" alt="A chocolate drip cake with buttercream roses and Happy Birthday piped on top" loading="lazy"></figure><div><h3>Birthday cakes</h3><span>From R590</span></div></a>
         <a class="card" href="products/heart-cakes.html"><figure><img src="https://images.unsplash.com/photo-1664589076780-295c86106e93?w=700&h=620&q=70&auto=format&fit=crop" alt="A pink heart-shaped cake with red piped edges and the word Love" loading="lazy"></figure><div><h3>Heart cakes</h3><span>From R690</span></div></a>
@@ -93,7 +95,7 @@
       <div><h4>Contact</h4><ul><li><a href="tel:+27754016697">075 401 6697</a></li><li><a href="https://wa.me/27754016697" target="_blank" rel="noopener">WhatsApp us</a></li><li>Durbanville, Cape Town</li></ul></div>
       <div><h4>Hours</h4><ul><li>Mon – Fri · 08:00 – 17:00</li><li>Saturday · 08:00 – 14:00</li><li>Sunday · Closed</li></ul></div>
     </div>
-    <div class="small"><span>© 2026 Sweet Haven Bakery. A made-up business for a demo. Photographs via Unsplash.</span><span>Developed by Renowned Digital</span></div>
+    <div class="small"><span>© 2026 Sweet Haven Bakery. A made-up business for a demo. Photographs via Unsplash. 3D cake: <a href="https://skfb.ly/pBquV" target="_blank" rel="noopener">“Ganache Veil Cake”</a> by Brian Trepanier, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span><span>Developed by Renowned Digital</span></div>
   </div>
 </footer>
 <script src="map.js?v=6142bb3c"></script>
