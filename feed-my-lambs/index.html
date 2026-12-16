@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feed My Lambs Nursery School · Die Heuwel, Emalahleni</title>
+<meta name="description" content="A loving, Christian nursery school in Die Heuwel, Emalahleni, for children from 0 to 6. Book a visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1614690431089-afb0de81d184?w=1400&q=75&auto=format&fit=crop">
+<style>
+:root {
+  --yellow: #f8c930; --yellow-soft: #fff4cf; --cream: #fffaf0; --navy: #1d2b4f; --ink: #2b2f3a; --muted: #5d6272;
+  --green: #1f3b2e; --sage: #eef4e4; --pink: #f2789f; --teal: #37b3c4; --lilac: #b583cf; --peach: #fdeee0;
+  --r: 22px; --shadow: 0 10px 30px rgba(29, 43, 79, .08);
+  --head: 'Fredoka', system-ui, sans-serif; --body: 'Nunito', system-ui, sans-serif; --script: 'Caveat', cursive;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--body); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--head); color: var(--navy); line-height: 1.1; margin: 0 0 .4em; }
+h2 { font-size: clamp(28px, 4vw, 38px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 1em; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 99px; font: 600 16px var(--head); text-decoration: none; border: 2px solid transparent; transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29, 43, 79, .15); }
+.btn svg { width: 18px; height: 18px; }
+.btn--yellow { background: var(--yellow); color: var(--navy); }
+.btn--navy { background: var(--navy); color: #fff; }
+.btn--line { border-color: var(--navy); color: var(--navy); background: #fff; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 8px 14px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+.topbar { background: var(--yellow); color: var(--navy); font-size: 14px; font-weight: 700; }
+.topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; flex-wrap: wrap; }
+.topbar span, .topbar a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.topbar .info { display: flex; gap: 22px; flex-wrap: wrap; }
+.topbar svg { width: 15px; height: 15px; flex: none; }
+
+header.site { position: sticky; top: 0; z-index: 20; background: rgba(255, 250, 240, .96); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(29, 43, 79, .06); }
+header.site .wrap { display: flex; align-items: center; gap: 20px; padding: 10px 0; }
+.logo { display: flex; flex-direction: column; align-items: center; text-decoration: none; flex: none; }
+.logo img { width: 112px; margin-bottom: -10px; position: relative; z-index: 1; }
+.logo span { background: var(--yellow); border: 3px solid #fff; box-shadow: 0 3px 0 #e2ad12; border-radius: 16px; padding: 4px 14px 5px; text-align: center; font: 700 19px/1 var(--head); color: var(--navy); transform: rotate(-3deg); }
+.logo small { display: block; font: 600 12px var(--head); margin-top: 2px; }
+nav.main { margin-left: auto; display: flex; gap: 4px; }
+nav.main a { padding: 8px 14px; border-radius: 12px; text-decoration: none; font: 600 15px var(--head); color: var(--navy); }
+nav.main a:hover, nav.main a[aria-current] { background: var(--yellow); }
+.menu-btn { display: none; margin-left: auto; width: 46px; height: 46px; border: 0; border-radius: 14px; background: var(--yellow); color: var(--navy); }
+.menu-btn svg { width: 24px; height: 24px; }
+
+.hero { position: relative; background: var(--cream); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 28px; padding: 34px 0 90px; }
+.hero h1 { font-size: clamp(44px, 6.6vw, 82px); font-weight: 700; letter-spacing: -.01em; transform: rotate(-2deg); }
+.hero h1 em { font-style: normal; background: linear-gradient(transparent 70%, var(--yellow) 70% 92%, transparent 92%); }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 26em; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.hero__pic { position: relative; }
+.hero__pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 48% 52% 44% 56% / 40% 38% 62% 60%; box-shadow: var(--shadow); }
+.hero__pic .heart { position: absolute; right: 2%; top: -2%; width: 64px; color: var(--yellow); }
+.hero .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; color: var(--yellow-soft); }
+.notice { background: var(--yellow-soft); }
+.notice .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 0 18px; font-weight: 700; color: var(--navy); text-align: center; }
+.notice b { background: var(--pink); color: #fff; font: 600 13px var(--head); padding: 3px 10px; border-radius: 99px; }
+
+.facts { background: var(--yellow-soft); padding-bottom: 46px; }
+.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.facts li { background: #fff; border-radius: 18px; padding: 16px; text-align: center; box-shadow: var(--shadow); }
+.facts strong { display: block; font: 600 20px var(--head); color: var(--navy); }
+.facts span { font-size: 14px; color: var(--muted); }
+
+section { padding: 72px 0; }
+.eyebrow { font: 600 26px var(--script); color: var(--pink); margin: 0 0 4px; }
+.programmes { background: var(--yellow-soft); padding-top: 10px; }
+.prog { display: grid; grid-template-columns: 1fr repeat(3, minmax(0, 1.1fr)) .8fr; gap: 16px; align-items: stretch; }
+.prog__intro { background: var(--peach); border-radius: var(--r); padding: 24px; }
+.prog__intro h2 { font-size: 32px; }
+.card { background: #fff; border-radius: var(--r); padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.card .ico { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.card .ico svg { width: 32px; height: 32px; }
+.card h3 { margin-bottom: 4px; }
+.card p { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+.card .fee { font: 600 15px var(--head); color: var(--navy); }
+.prog__lamb { align-self: end; justify-self: center; width: 150px; }
+
+.trio { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 20px; align-items: stretch; }
+.photo-card { position: relative; border-radius: var(--r); overflow: hidden; min-height: 300px; }
+.photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-card span { position: absolute; right: 22px; bottom: 26px; font: 700 34px/1.05 var(--head); color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); transform: rotate(-6deg); text-align: right; }
+.panel { background: #fff; border-radius: var(--r); padding: 28px; box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.panel .ico { width: 44px; height: 44px; color: var(--yellow); margin-bottom: 10px; }
+.panel p { color: var(--muted); font-size: 16px; }
+.panel .btn { margin-top: auto; }
+.polaroids { position: relative; height: 170px; margin: 6px 0 18px; width: 100%; }
+.polaroids img { position: absolute; width: 42%; max-width: 150px; aspect-ratio: 1; object-fit: cover; border: 8px solid #fff; border-bottom-width: 22px; box-shadow: var(--shadow); }
+.polaroids img:first-child { left: 10%; top: 0; transform: rotate(-6deg); }
+.polaroids img:last-child { right: 10%; top: 10px; transform: rotate(5deg); }
+
+.safe { background: var(--sage); }
+.safe .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.tile { background: #fff; border-radius: var(--r); padding: 22px; box-shadow: var(--shadow); }
+.tile .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--yellow-soft); color: var(--navy); margin-bottom: 12px; }
+.tile .ico svg { width: 26px; height: 26px; }
+.tile p { color: var(--muted); font-size: 15px; margin: 0; }
+.head-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.head-row p { max-width: 34em; color: var(--muted); margin: 0; }
+
+.day ol { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; counter-reset: step; position: relative; }
+.day ol::before { content: ""; position: absolute; left: 4%; right: 4%; top: 25px; border-top: 3px dashed #e8d9a8; }
+.day li { position: relative; text-align: center; }
+.day time { position: relative; display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); font: 600 14px var(--head); color: var(--navy); border: 4px solid var(--cream); }
+.day li:nth-child(even) time { background: var(--teal); color: #fff; }
+.day h3 { font-size: 18px; margin: 10px 0 4px; }
+.day p { font-size: 14px; color: var(--muted); margin: 0; }
+
+.enrol { background: var(--yellow-soft); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; counter-reset: s; }
+.step { background: #fff; border-radius: var(--r); padding: 24px; box-shadow: var(--shadow); counter-increment: s; }
+.step::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font: 600 18px var(--head); margin-bottom: 12px; }
+.step p { color: var(--muted); font-size: 15px; margin: 0; }
+
+.bottom3 { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 20px; }
+.why { background: var(--sage); border-radius: var(--r); padding: 28px; position: relative; overflow: hidden; }
+.why ul { list-style: none; margin: 0; padding: 0 0 70px; position: relative; z-index: 1; }
+.why li { display: flex; gap: 10px; align-items: center; margin: 9px 0; font-weight: 600; }
+.why li svg { flex: none; width: 24px; height: 24px; color: #fff; background: #5aa65a; border-radius: 50%; padding: 4px; }
+.why .lamb { position: absolute; right: -6px; bottom: -14px; width: 96px; }
+.quote { background: var(--peach); border-radius: var(--r); padding: 28px; display: flex; gap: 22px; align-items: center; }
+.quote img { flex: none; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: var(--shadow); }
+.quote blockquote { margin: 0; }
+.quote p { font-size: 15px; color: var(--muted); }
+.quote cite { font: 600 15px var(--head); font-style: normal; color: var(--navy); }
+.join { background: var(--yellow); border-radius: var(--r); padding: 28px; position: relative; overflow: hidden; }
+.join p { color: var(--navy); max-width: 15em; }
+.join .lamb { position: absolute; right: -6px; bottom: -10px; width: 120px; }
+
+.faq { max-width: 860px; }
+.faq details { background: #fff; border-radius: 16px; box-shadow: var(--shadow); margin-top: 12px; }
+.faq details[open] { padding-bottom: 6px; }
+.faq summary { cursor: pointer; padding: 18px 22px; font: 600 18px var(--head); color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::after { content: "+"; font-size: 24px; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 22px; color: var(--muted); margin-bottom: 12px; }
+
+.visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.visit .box { background: #fff; border-radius: var(--r); padding: 30px; box-shadow: var(--shadow); }
+.visit dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 18px 0 24px; }
+.visit dt { font: 600 16px var(--head); color: var(--navy); }
+.visit dd { margin: 0; color: var(--muted); }
+.visit .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.visit .lambs { width: 100%; max-width: 460px; justify-self: center; }
+
+footer { background: var(--green); color: #dfe8df; position: relative; margin-top: 60px; }
+footer .wave { position: absolute; left: 0; top: -38px; width: 100%; height: 40px; color: var(--green); }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1.3fr 1fr; gap: 28px; padding: 50px 0 34px; }
+footer h3 { color: #fff; font-size: 18px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin: 6px 0; }
+footer a { text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .logo span { transform: rotate(-3deg); }
+.legal { border-top: 1px solid rgba(255, 255, 255, .12); }
+.legal .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; grid-template-columns: none; font-size: 14px; flex-wrap: wrap; }
+.legal em { font: 600 26px var(--script); color: var(--yellow); font-style: normal; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.bob { animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+
+@media (max-width: 1080px) {
+  .prog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prog__lamb { display: none; }
+  .facts ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trio, .bottom3 { grid-template-columns: 1fr 1fr; }
+  .photo-card, .join { grid-column: 1 / -1; }
+  .day ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; }
+  .day ol::before { display: none; }
+  .safe .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  nav.main { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--cream); padding: 12px 20px 20px; box-shadow: var(--shadow); }
+  nav.main.open { display: flex; }
+  .menu-btn { display: grid; place-items: center; }
+  header.site .btn { display: none; }
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 18px; }
+  .hero__pic { order: -1; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .topbar .verse, .topbar .info > span { display: none; }
+  .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts li:last-child { grid-column: 1 / -1; }
+  .prog, .trio, .bottom3, .steps, .safe .grid, .visit .wrap, footer .wrap { grid-template-columns: 1fr; }
+  .day ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quote { flex-direction: column; text-align: center; }
+  .quote img { width: 120px; height: 120px; }
+  .why .lamb, .join .lamb { width: 84px; }
+  section { padding: 54px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .bob { animation: none; }
+  .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="verse"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2h3v6h6v3h-6v11h-3V11h-6V8h6z"/></svg>“Let the little children come to me…” Mark 10:14</span>
+    <span class="info">
+      <a href="tel:+27786200878"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>078 620 0878</a>
+      <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>2 Sering Street, Die Heuwel, Emalahleni</span>
+    </span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Feed My Lambs Nursery School, home">
+      <img src="media/lambs.svg" alt="" width="960" height="440">
+      <span>Feed My Lambs<small>Nursery School</small></span>
+    </a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#safe">Safety &amp; care</a>
+      <a href="#day">A day with us</a>
+      <a href="#enrol">Admissions</a>
+      <a href="#faq">Parents</a>
+      <a href="#visit">Contact</a>
+    </nav>
+    <a class="btn btn--navy" href="#visit">Book a visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>A place to <em>learn</em>, play &amp; grow!</h1>
+      <p class="lead">A loving, Christian nursery school in Die Heuwel, Emalahleni, where every child is known, safe and valued.</p>
+      <div class="ctas">
+        <a class="btn btn--yellow" href="#visit">Book a school visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--line" href="#programmes">See our classes</a>
+      </div>
+    </div>
+    <div class="hero__pic">
+      <img src="https://images.unsplash.com/photo-1614690431089-afb0de81d184?w=1400&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1614690431089-afb0de81d184?w=700&q=75&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1614690431089-afb0de81d184?w=1400&q=75&auto=format&fit=crop 1400w" sizes="(max-width: 900px) 100vw, 640px" alt="Three young children resting on the lawn" width="1400" height="933" fetchpriority="high">
+      <svg class="heart bob" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z"/></svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c240-40 480-40 720-6s480 34 720-4v40H0z"/></svg>
+</section>
+
+<div class="notice" role="status">
+  <div class="wrap"><b>Notice</b> 2027 enrolments are open. Spaces are limited per class, so book a visit soon.</div>
+</div>
+
+<div class="facts">
+  <div class="wrap">
+    <ul>
+      <li><strong>0 – 6 years</strong><span>Babies to Grade R</span></li>
+      <li><strong>06:30 – 17:30</strong><span>Monday to Friday</span></li>
+      <li><strong>Die Heuwel</strong><span>Emalahleni (Witbank)</span></li>
+      <li><strong>Registered</strong><span>Early childhood centre</span></li>
+      <li><strong>Meals included</strong><span>Breakfast, lunch &amp; snacks</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="programmes" id="programmes">
+  <div class="wrap prog">
+    <div class="prog__intro reveal">
+      <h2>Our classes</h2>
+      <p>Nurturing young minds at every stage.</p>
+    </div>
+    <article class="card reveal">
+      <span class="ico" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7z"/></svg></span>
+      <div><h3>0 – 2 years</h3><p>Caring beginnings: cuddles, routines and first words in a safe, calm room.</p><span class="fee">From R0,000 a month</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></span>
+      <div><h3>2 – 4 years</h3><p>Play-based learning: colours, counting, songs, potty training and making friends.</p><span class="fee">From R0,000 a month</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="ico" style="background:var(--lilac)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9z"/><path d="M5 13.2v3.6L12 21l7-4.2v-3.6L12 17z"/></svg></span>
+      <div><h3>Grade R</h3><p>A strong start for big school: early reading, numbers and confidence.</p><span class="fee">From R0,000 a month</span></div>
+    </article>
+    <img class="prog__lamb bob" src="media/lamb-pink.svg" alt="" width="400" height="480" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <div class="wrap trio">
+    <div class="photo-card reveal">
+      <img src="https://images.unsplash.com/photo-1769720204621-40b4b891dab3?w=900&q=75&auto=format&fit=crop" alt="A young girl painting at a table" width="900" height="600" loading="lazy">
+      <span>Play. Explore.<br>Discover.</span>
+    </div>
+    <div class="panel reveal">
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2h3v6h6v3h-6v11h-3V11h-6V8h6z"/></svg>
+      <h3>Our Christian values</h3>
+      <p>We teach with love, kindness and faith, helping each child grow in God’s love and become the best they can be.</p>
+      <a class="btn btn--navy" href="#faq">Our faith</a>
+    </div>
+    <div class="panel reveal">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <h3>A day at Feed My Lambs</h3>
+      <p>From creative play to quiet story time, every day has a gentle rhythm.</p>
+      <div class="polaroids" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1553377750-fc02eddc1dbe?w=360&h=360&q=70&auto=format&fit=crop" alt="" width="360" height="360" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1760992004036-1dba2d4511fb?w=360&h=360&q=70&auto=format&fit=crop" alt="" width="360" height="360" loading="lazy">
+      </div>
+      <a class="btn btn--navy" href="#day">See the day</a>
+    </div>
+  </div>
+</section>
+
+<section class="safe" id="safe">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">Peace of mind</p><h2>Safe hands, every day</h2></div>
+      <p>The first thing every parent asks, so here it is up front.</p>
+    </div>
+    <div class="grid">
+      <div class="tile reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><h3>Registered</h3><p>A registered early childhood centre with the Department of Basic Education.</p></div>
+      <div class="tile reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M12 11v5M9.5 13.5h5"/></svg></span><h3>First-aid trained</h3><p>Every teacher is first-aid trained and police-cleared.</p></div>
+      <div class="tile reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Secure gate</h3><p>Children are only handed to adults on your approved list.</p></div>
+      <div class="tile reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4"/></svg></span><h3>Healthy meals</h3><p>Fresh meals and snacks, with allergies noted for every child.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap">
+    <p class="eyebrow">A gentle rhythm</p>
+    <h2>A day with us</h2>
+    <ol>
+      <li class="reveal"><time>06:30</time><h3>Hello &amp; breakfast</h3><p>A warm welcome and a good start.</p></li>
+      <li class="reveal"><time>08:30</time><h3>Morning ring</h3><p>Prayer, songs and the day’s theme.</p></li>
+      <li class="reveal"><time>09:30</time><h3>Learn &amp; create</h3><p>Art, numbers, letters and puzzles.</p></li>
+      <li class="reveal"><time>11:00</time><h3>Outdoor play</h3><p>Running, climbing and fresh air.</p></li>
+      <li class="reveal"><time>12:00</time><h3>Lunch &amp; nap</h3><p>A hot meal, then quiet rest.</p></li>
+      <li class="reveal"><time>14:30</time><h3>Stories &amp; home</h3><p>Story time, snack and pick-up.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="enrol" id="enrol">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">Admissions</p><h2>Joining is easy</h2></div>
+      <p>Fees are shown on each class above. A once-off registration fee holds your child’s place.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Book a visit</h3><p>Pick a morning that suits you and see the classrooms while the children are busy.</p></div>
+      <div class="step reveal"><h3>Fill in the form</h3><p>We send you the enrolment form and a list of what to bring after your visit.</p></div>
+      <div class="step reveal"><h3>Settle in</h3><p>Short first days help your little one feel at home before full days begin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap bottom3">
+    <div class="why reveal">
+      <h2 style="font-size:30px">Why choose us?</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Safe &amp; nurturing</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Qualified, caring teachers</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Play-based learning</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>A strong Christian foundation</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>A warm, family feel</li>
+      </ul>
+      <img class="lamb" src="media/lamb-yellow.svg" alt="" width="400" height="480" loading="lazy">
+    </div>
+    <div class="quote reveal">
+      <img src="https://images.unsplash.com/photo-1679108853755-10a20562ec61?w=320&h=320&q=70&auto=format&fit=crop&crop=faces" alt="A mother holding her young child" width="320" height="320" loading="lazy">
+      <blockquote>
+        <h2 style="font-size:28px">What parents say</h2>
+        <p>“Feed My Lambs has been such a blessing to our family. My child is happy, confident and always excited to go to school!”</p>
+        <cite>A Feed My Lambs parent</cite>
+      </blockquote>
+    </div>
+    <div class="join reveal">
+      <h2 style="font-size:30px">Ready to join our lamb family?</h2>
+      <p>Come and see us. We’d love to show you around.</p>
+      <a class="btn btn--navy" href="#visit">Book a visit</a>
+      <img class="lamb bob" src="media/lamb-blue.svg" alt="" width="400" height="480" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap faq">
+    <p class="eyebrow">For parents</p>
+    <h2>Questions parents ask</h2>
+    <details open><summary>What should my child bring?</summary><p>A labelled bag with a change of clothes, nappies or spare underwear, wipes, a water bottle and a blanket for nap time.</p></details>
+    <details><summary>What if my child is sick?</summary><p>Please keep children with a fever, vomiting or a runny tummy at home for 24 hours. We call you straight away if your child becomes ill at school.</p></details>
+    <details><summary>Do you help with potty training?</summary><p>Yes. We work with you, gently and at your child’s pace, so home and school do the same thing.</p></details>
+    <details><summary>Are you open during school holidays?</summary><p>We are open most of the year and close over Christmas and New Year. The yearly calendar is shared with parents in January.</p></details>
+    <details><summary>Is the school Christian?</summary><p>Yes. We pray, sing and share Bible stories every day, and every family is warmly welcome.</p></details>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="box reveal">
+      <p class="eyebrow">Come and say hello</p>
+      <h2>Book a school visit</h2>
+      <p>Send us a WhatsApp with your child’s age and a morning that suits you, and we’ll confirm your visit.</p>
+      <dl>
+        <dt>Address</dt><dd>2 Sering Street, Die Heuwel, Emalahleni</dd>
+        <dt>Hours</dt><dd>Monday to Friday, 06:30 – 17:30</dd>
+        <dt>Phone</dt><dd><a href="tel:+27786200878">078 620 0878</a></dd>
+        <dt>Email</dt><dd><a href="mailto:feedmylambs@gmail.com">feedmylambs@gmail.com</a></dd>
+      </dl>
+      <div class="ctas">
+        <a class="btn btn--yellow" href="https://wa.me/27786200878?text=Hi%2C%20I%27d%20like%20to%20book%20a%20visit%20to%20Feed%20My%20Lambs." target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=2%20Sering%20Street%2C%20Die%20Heuwel%2C%20Emalahleni" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+    <img class="lambs bob" src="media/lambs.svg" alt="Three cartoon lambs: yellow, pink and blue" width="960" height="440" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 20c240-26 480-26 720 0s480 26 720 0v20H0z"/></svg>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Feed My Lambs Nursery School, back to top">
+      <img src="media/lambs.svg" alt="" width="960" height="440" loading="lazy">
+      <span>Feed My Lambs<small>Nursery School</small></span>
+    </a>
+    <div>
+      <h3>Quick links</h3>
+      <ul><li><a href="#programmes">Our classes</a></li><li><a href="#safe">Safety &amp; care</a></li><li><a href="#enrol">Admissions</a></li><li><a href="#faq">Parents</a></li></ul>
+    </div>
+    <div>
+      <h3>Contact us</h3>
+      <ul><li><a href="tel:+27786200878">078 620 0878</a></li><li>2 Sering Street, Die Heuwel, Emalahleni</li><li><a href="mailto:feedmylambs@gmail.com">feedmylambs@gmail.com</a></li></ul>
+    </div>
+    <div>
+      <h3>Follow our journey</h3>
+      <ul><li><a href="#" rel="noopener">Facebook: updates and events</a></li></ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© 2026 Feed My Lambs Nursery School. Photos: Unsplash stand-ins (Vitolda Klein, Jonathan Borba, Andrei Panfiloiu, Alba Calbetó, Andrew A).</span>
+      <em>Growing in God’s love ♡</em>
+    </div>
+  </div>
+</footer>
+
+<script>
+const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+btn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+});
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+const io = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
