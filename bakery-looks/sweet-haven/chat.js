@@ -161,3 +161,12 @@ fab.addEventListener('click', (x) => {
   if (moved) { x.preventDefault(); moved = false; return; }
   setChat(!box.classList.contains('is-open'));
 });
+document.addEventListener('pointerdown', (x) => {
+  if (x.pointerType === 'mouse') return;
+  const el = x.target.closest('[data-i], .social a');
+  if (!el) return;
+  el.classList.remove('is-pop');
+  void el.offsetWidth;
+  el.classList.add('is-pop');
+});
+document.addEventListener('animationend', (x) => x.target.closest?.('.is-pop')?.classList.remove('is-pop'));
