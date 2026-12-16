@@ -65,28 +65,54 @@ const ordering = () => reply('Easy. Pick what you’d like, tell us the date, an
 });
 
 const history = [];
-const ask = (text) => {
-  history.push({ role: 'user', content: text.slice(0, 400) });
-  queue = queue.then(async () => {
-    const t = document.createElement('div');
-    t.className = 'typing';
-    t.innerHTML = '<i></i><i></i><i></i>';
-    status.textContent = 'typing…';
-    body.append(t);
-    down();
-    const res = await fetch(bot.ai, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-5) }) })
-      .then((r) => (r.ok ? r.json() : null), () => null);
-    t.remove();
-    status.textContent = STATUS;
-    if (!res?.reply) {
-      history.pop();
-      say('in', `Sorry, I can’t answer that right now. WhatsApp us on ${bot.phone} and the team will help.`, [wa]);
-      return;
-    }
+const LIMITS = {
+  busy: 'You’re sending messages a bit fast. Give it a minute, or WhatsApp us.',
+  daily: `That’s today’s chat limit for your device. WhatsApp us on ${bot.phone} and the team will help.`,
+};
+const same = (a, b) => a.toLowerCase().replace(/\W+/g, ' ').trim() === b?.toLowerCase().replace(/\W+/g, ' ').trim();
+let batch = [];
+let busy = false;
+let typing = null;
+const next = async () => {
+  if (busy || !batch.length) return;
+  busy = true;
+  const sent = batch.length;
+  history.push({ role: 'user', content: batch.join('\n').slice(-450) });
+  typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.innerHTML = '<i></i><i></i><i></i>';
+  status.textContent = 'typing…';
+  body.append(typing);
+  down();
+  const res = await fetch(bot.ai, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-5) }) })
+    .then((r) => r.json()).catch(() => null);
+  typing.remove();
+  status.textContent = STATUS;
+  if (batch.length > sent) {
+    history.pop();
+  } else if (!res?.reply) {
+    batch = [];
+    history.pop();
+    say('in', LIMITS[res?.error] || `Sorry, I can’t answer that right now. WhatsApp us on ${bot.phone} and the team will help.`, [wa]);
+  } else {
+    batch = [];
     history.push({ role: 'assistant', content: res.reply });
     const item = bot.items.find((s) => res.reply.toLowerCase().includes(s.name.toLowerCase()));
     say('in', res.reply, item ? [[`Order ${item.name.toLowerCase()}`, link(`order.html?item=${item.slug}`), true]] : []);
-  });
+  }
+  await new Promise((r) => setTimeout(r, 1500));
+  busy = false;
+  next();
+};
+const ask = (text) => {
+  if (batch.some((b) => same(b, text))) return;
+  if (!batch.length && same(text, history.findLast((m) => m.role === 'user')?.content)) {
+    reply('You asked that just now: my answer is just above. Anything else?');
+    return;
+  }
+  batch.push(text);
+  if (busy && typing?.isConnected) body.append(typing);
+  next();
 };
 
 const fit = () => {
