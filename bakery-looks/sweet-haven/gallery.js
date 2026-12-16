@@ -12,11 +12,20 @@ track.addEventListener('scroll', () => {
   });
 }, { passive: true });
 track.addEventListener('pointerdown', () => { wanted = null; });
-const view = document.querySelector('[data-view3d]'), ar = document.querySelector('[data-ar]');
+const view = document.querySelector('[data-view3d]'), ar = document.querySelector('[data-ar]'), note = document.querySelector('[data-ar-note]');
 if (view) new IntersectionObserver(([x], o) => { if (!x.isIntersecting) return; o.disconnect(); import('./cake-view.js'); }, { root: track, threshold: 0.5 }).observe(view);
 if (ar) {
   const abs = (p) => new URL(p, location.href).href;
   if (ar.relList.supports('ar')) { ar.rel = 'ar'; ar.href = abs('../media/cake-ar.usdz'); ar.hidden = false; }
-  else if (/android/i.test(navigator.userAgent)) { ar.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(abs('../media/cake-ar.glb')) + '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent('Chocolate ganache drip cake') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end;'; ar.hidden = false; }
-  else document.querySelector('[data-ar-note]').hidden = false;
+  else if (/android/i.test(navigator.userAgent)) {
+    const page = location.href.split('#')[0];
+    ar.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(abs('../media/cake-ar.glb')) + '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent('Chocolate ganache drip cake') + '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(page + '#no-ar') + ';end;';
+    ar.hidden = false;
+    if (location.hash === '#no-ar') {
+      note.textContent = 'To place the cake on your table, this phone needs Google Play Services for AR. If your phone supports it, it’s a free download from the Play Store.';
+      note.hidden = false;
+      history.replaceState(null, '', page);
+    }
+  }
+  else note.hidden = false;
 }
