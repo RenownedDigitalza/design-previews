@@ -18,14 +18,17 @@ if (ar) {
   const abs = (p) => new URL(p, location.href).href;
   if (ar.relList.supports('ar')) { ar.rel = 'ar'; ar.href = abs('../media/cake-ar.usdz'); ar.hidden = false; }
   else if (/android/i.test(navigator.userAgent)) {
-    const page = location.href.split('#')[0];
-    ar.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(abs('../media/cake-ar.glb')) + '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent('Chocolate ganache drip cake') + '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(page + '#no-ar') + ';end;';
-    ar.hidden = false;
-    if (location.hash === '#no-ar') {
-      note.textContent = 'To place the cake on your table, this phone needs Google Play Services for AR. If your phone supports it, it’s a free download from the Play Store.';
-      note.hidden = false;
-      history.replaceState(null, '', page);
-    }
+    const page = location.href.split('#')[0], failed = location.hash === '#no-ar';
+    if (failed) history.replaceState(null, '', page);
+    (navigator.xr ? navigator.xr.isSessionSupported('immersive-ar') : Promise.resolve(false)).catch(() => false).then((ok) => {
+      if (!ok || failed) {
+        note.textContent = 'This phone or browser can’t place 3D models on a table. You can still turn the 3D cake above.';
+        note.hidden = false;
+        return;
+      }
+      ar.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(abs('../media/cake-ar.glb')) + '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent('Chocolate ganache drip cake') + '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(page + '#no-ar') + ';end;';
+      ar.hidden = false;
+    });
   }
   else note.hidden = false;
 }
