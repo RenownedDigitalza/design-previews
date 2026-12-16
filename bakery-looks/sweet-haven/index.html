@@ -6,7 +6,17 @@
 <title>Sweet Haven Bakery: cakes and cupcakes in Durbanville, Cape Town</title>
 <meta name="description" content="Celebration cakes, cupcakes and treats, baked to order in Durbanville, Cape Town.">
 <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=3a6b9fb7">
+<link rel="stylesheet" href="site.css?v=df7c7fbc">
+<script type="speculationrules">{ "prerender": [{ "where": { "selector_matches": "a[href*='products/']" }, "eagerness": "moderate" }] }</script>
+<script>let picked;
+addEventListener('click', (e) => { picked = e.target.closest('a'); }, true);
+const warm = (e) => { const a = e.target.closest?.('a[data-photo]'); if (a && !a.dataset.warm) { a.dataset.warm = 1; new Image().src = a.dataset.photo; } };
+addEventListener('pointerover', warm, true);
+addEventListener('pointerdown', warm, true);
+const photo = (a) => a && a.querySelector('figure');
+const tag = async (el, t) => { if (!el) return; el.style.viewTransitionName = 'cake-photo'; await t.finished; el.style.viewTransitionName = ''; };
+addEventListener('pageswap', (e) => { if (!e.viewTransition) return; const card = photo(picked); tag(card && (!e.activation || e.activation.entry.url === picked.href) ? card : document.getElementById('photo'), e.viewTransition); });
+addEventListener('pagereveal', (e) => { const from = e.viewTransition && window.navigation?.activation?.from; if (!from) return; tag(document.getElementById('photo') || photo(picked?.href === from.url ? picked : [...document.querySelectorAll('a')].find((a) => a.href === from.url && photo(a))), e.viewTransition); });</script>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
@@ -30,10 +40,10 @@
     <div class="wrap">
       <h2 class="title">Our menu</h2>
       <div class="menu">
-        <a class="card" href="products/birthday-cakes.html"><figure><img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=700&h=620&q=70&auto=format&fit=crop" alt="A chocolate drip cake with buttercream roses and Happy Birthday piped on top" loading="lazy"></figure><div><h3>Birthday cakes</h3><span>From R590</span></div></a>
-        <a class="card" href="products/heart-cakes.html"><figure><img src="https://images.unsplash.com/photo-1664589076780-295c86106e93?w=700&h=620&q=70&auto=format&fit=crop" alt="A pink heart-shaped cake with red piped edges and the word Love" loading="lazy"></figure><div><h3>Heart cakes</h3><span>From R690</span></div></a>
-        <a class="card" href="products/cupcakes.html"><figure><img src="https://images.unsplash.com/photo-1778904912387-f9d856a8526a?w=700&h=620&q=70&auto=format&fit=crop" alt="Cupcakes with pink and white buttercream swirls and sprinkles" loading="lazy"></figure><div><h3>Cupcakes</h3><span>From R260</span></div></a>
-        <a class="card" href="products/dessert-cups.html"><figure><img src="https://images.unsplash.com/photo-1622814651041-b9a3c54d60ab?w=700&h=620&q=70&auto=format&fit=crop" alt="Layered cream and fruit desserts in glasses, topped with raspberries" loading="lazy"></figure><div><h3>Dessert cups</h3><span>From R270</span></div></a>
+        <a class="card" href="products/birthday-cakes.html" data-photo="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=700&h=620&q=70&auto=format&fit=crop" alt="A chocolate drip cake with buttercream roses and Happy Birthday piped on top" loading="lazy"></figure><div><h3>Birthday cakes</h3><span>From R590</span></div></a>
+        <a class="card" href="products/heart-cakes.html" data-photo="https://images.unsplash.com/photo-1664589076780-295c86106e93?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1664589076780-295c86106e93?w=700&h=620&q=70&auto=format&fit=crop" alt="A pink heart-shaped cake with red piped edges and the word Love" loading="lazy"></figure><div><h3>Heart cakes</h3><span>From R690</span></div></a>
+        <a class="card" href="products/cupcakes.html" data-photo="https://images.unsplash.com/photo-1778904912387-f9d856a8526a?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1778904912387-f9d856a8526a?w=700&h=620&q=70&auto=format&fit=crop" alt="Cupcakes with pink and white buttercream swirls and sprinkles" loading="lazy"></figure><div><h3>Cupcakes</h3><span>From R260</span></div></a>
+        <a class="card" href="products/dessert-cups.html" data-photo="https://images.unsplash.com/photo-1622814651041-b9a3c54d60ab?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1622814651041-b9a3c54d60ab?w=700&h=620&q=70&auto=format&fit=crop" alt="Layered cream and fruit desserts in glasses, topped with raspberries" loading="lazy"></figure><div><h3>Dessert cups</h3><span>From R270</span></div></a>
       </div>
       <div class="more"><a class="btn btn--line" href="menu.html">See the full menu <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
@@ -43,10 +53,10 @@
     <div class="wrap">
       <h2 class="title" id="gallery-h">Recent orders</h2>
       <ul class="recent">
-        <li><a href="products/themed-cakes.html"><figure><img src="https://images.unsplash.com/photo-1618451615316-5d492a2323a2?w=600&h=750&q=70&auto=format&fit=crop" alt="A two-tier pink cake with a bunny, a moon and gold stars" width="600" height="750" loading="lazy"></figure><b>Moon and bunny cake</b><small>First birthday, Aurora</small></a></li>
-        <li><a href="products/tiered-cakes.html"><figure><img src="https://images.unsplash.com/photo-1623428454614-abaf00244e52?w=600&h=750&q=70&auto=format&fit=crop" alt="A three-tier wedding cake with strawberries and pink flowers" width="600" height="750" loading="lazy"></figure><b>Three-tier wedding cake</b><small>Wedding for 70, Vierlanden</small></a></li>
-        <li><a href="products/milestone-cakes.html"><figure><img src="https://images.unsplash.com/photo-1634837248818-27b6c3f2b683?w=600&h=750&q=70&auto=format&fit=crop" alt="A blue and white first birthday cake with a number 1" width="600" height="750" loading="lazy"></figure><b>Number one cake</b><small>First birthday, Kenridge</small></a></li>
-        <li><a href="products/cupcake-bouquets.html"><figure><img src="https://images.unsplash.com/photo-1600002415506-dd06090d3480?w=600&h=750&q=70&auto=format&fit=crop" alt="Cupcakes piped with pink and white flowers" width="600" height="750" loading="lazy"></figure><b>Cupcake bouquet</b><small>Mother’s Day, Pinehurst</small></a></li>
+        <li><a href="products/themed-cakes.html" data-photo="https://images.unsplash.com/photo-1741969494234-7d4bcd1002ab?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1618451615316-5d492a2323a2?w=600&h=750&q=70&auto=format&fit=crop" alt="A two-tier pink cake with a bunny, a moon and gold stars" width="600" height="750" loading="lazy"></figure><b>Moon and bunny cake</b><small>First birthday, Aurora</small></a></li>
+        <li><a href="products/tiered-cakes.html" data-photo="https://images.unsplash.com/photo-1604702433171-33756f3f3825?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1623428454614-abaf00244e52?w=600&h=750&q=70&auto=format&fit=crop" alt="A three-tier wedding cake with strawberries and pink flowers" width="600" height="750" loading="lazy"></figure><b>Three-tier wedding cake</b><small>Wedding for 70, Vierlanden</small></a></li>
+        <li><a href="products/milestone-cakes.html" data-photo="https://images.unsplash.com/photo-1487022171932-100463e54b29?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1634837248818-27b6c3f2b683?w=600&h=750&q=70&auto=format&fit=crop" alt="A blue and white first birthday cake with a number 1" width="600" height="750" loading="lazy"></figure><b>Number one cake</b><small>First birthday, Kenridge</small></a></li>
+        <li><a href="products/cupcake-bouquets.html" data-photo="https://images.unsplash.com/photo-1596737025163-f1f8d103850c?w=1000&h=1050&q=70&auto=format&fit=crop"><figure><img src="https://images.unsplash.com/photo-1600002415506-dd06090d3480?w=600&h=750&q=70&auto=format&fit=crop" alt="Cupcakes piped with pink and white flowers" width="600" height="750" loading="lazy"></figure><b>Cupcake bouquet</b><small>Mother’s Day, Pinehurst</small></a></li>
       </ul>
       <div class="more"><a class="btn btn--line" href="gallery.html">See the gallery <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>

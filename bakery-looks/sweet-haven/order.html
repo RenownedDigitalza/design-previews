@@ -6,7 +6,17 @@
 <title>Order · Sweet Haven Bakery</title>
 <meta name="description" content="Order a cake or treat in two quick steps, and see how far ahead to order it.">
 <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=3a6b9fb7">
+<link rel="stylesheet" href="site.css?v=df7c7fbc">
+<script type="speculationrules">{ "prerender": [{ "where": { "selector_matches": "a[href*='products/']" }, "eagerness": "moderate" }] }</script>
+<script>let picked;
+addEventListener('click', (e) => { picked = e.target.closest('a'); }, true);
+const warm = (e) => { const a = e.target.closest?.('a[data-photo]'); if (a && !a.dataset.warm) { a.dataset.warm = 1; new Image().src = a.dataset.photo; } };
+addEventListener('pointerover', warm, true);
+addEventListener('pointerdown', warm, true);
+const photo = (a) => a && a.querySelector('figure');
+const tag = async (el, t) => { if (!el) return; el.style.viewTransitionName = 'cake-photo'; await t.finished; el.style.viewTransitionName = ''; };
+addEventListener('pageswap', (e) => { if (!e.viewTransition) return; const card = photo(picked); tag(card && (!e.activation || e.activation.entry.url === picked.href) ? card : document.getElementById('photo'), e.viewTransition); });
+addEventListener('pagereveal', (e) => { const from = e.viewTransition && window.navigation?.activation?.from; if (!from) return; tag(document.getElementById('photo') || photo(picked?.href === from.url ? picked : [...document.querySelectorAll('a')].find((a) => a.href === from.url && photo(a))), e.viewTransition); });</script>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
