@@ -224,6 +224,7 @@ footer.site { background: var(--dark); color: var(--dark-ink); padding: 56px 0 3
 .typing i:nth-child(2) { animation-delay: .2s; }
 .typing i:nth-child(3) { animation-delay: .4s; }
 @keyframes blink { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+.chat__note { flex: none; margin: 0; padding: 0 12px 10px; background: var(--card, #fff); font-size: 11px; line-height: 1.35; color: var(--muted, #8a7a80); text-align: center; }
 .chat__quick { display: flex; flex: none; gap: 6px; overflow-x: auto; padding: 8px 10px 0; background: var(--tint); scrollbar-width: none; }
 .chat__quick button { flex: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: 500 13px var(--body); cursor: pointer; }
 .chat__foot { display: flex; flex: none; gap: 8px; padding: 10px; background: var(--tint); }

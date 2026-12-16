@@ -64,28 +64,29 @@ const ordering = () => reply('Easy. Pick what you’d like, tell us the date, an
   quick.append(b);
 });
 
-const words = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3);
-const stop = new Set([...bot.items.flatMap((s) => words(s.name)), 'have', 'your', 'with', 'what', 'does', 'that', 'this', 'there', 'about', 'want', 'would', 'like', 'make', 'cake']);
-const answer = (text) => {
-  const q = text.toLowerCase();
-  const hits = (s) => words(s.name).filter((w) => !/^cakes?$/.test(w) && q.includes(w.replace(/s$/, ''))).length;
-  const item = bot.items.reduce((top, s) => (hits(s) > (top ? hits(top) : 0) ? s : top), null);
-  if (/\bpay|deposit|\beft\b|card|cash/.test(q)) return reply(bot.faq.find(([fq]) => /pay/i.test(fq))[1]);
-  if (/keep|fresh|store|fridge|leftover/.test(q)) return reply(bot.faq.find(([fq]) => /keep/i.test(fq))[1]);
-  if (/price|cost|how much|charge|rand|budget|\br\d/.test(q)) return item ? reply(`${item.name}: ${item.price}. ${item.ahead}.`, [[`Order ${item.name.toLowerCase()}`, link(`order.html?item=${item.slug}`), true]]) : prices();
-  if (/how (long|soon|fast|quick)|ready|earliest|ahead|notice|today|tomorrow|last.?minute/.test(q)) return item ? reply(`${item.name}: ${item.ahead}. Need it sooner? Ask us, we often have space.`, [[`Order ${item.name.toLowerCase()}`, link(`order.html?item=${item.slug}`), true]]) : soon();
-  if (/open|hour|close|weekend|sunday|saturday/.test(q) && !item) return hours();
-  if (/order|book|buy/.test(q)) return item ? reply(`Lovely. You can order ${item.name.toLowerCase()} here.`, [[`Order ${item.name.toLowerCase()}`, link(`order.html?item=${item.slug}`), true]]) : ordering();
-  if (/person|human|call|whatsapp|speak|talk|phone/.test(q)) return human();
-  if (/what do you|menu|offer|sell|bake\b/.test(q) && !item) return what();
-  let best = null, score = 0;
-  const qw = new Set(words(q).filter((w) => !stop.has(w)));
-  bot.faq.forEach(([fq, fa]) => { const s = words(fq + ' ' + fa).filter((w) => qw.has(w)).length; if (s > score) { score = s; best = fa; } });
-  if (best) return reply(best);
-  if (item) return reply(`${item.name}: ${item.line}\n${item.price}. ${item.ahead}.`, [[`Order ${item.name.toLowerCase()}`, link(`order.html?item=${item.slug}`), true], ['See photos', link(`products/${item.slug}.html`)]]);
-  if (/^(hi|hello|hey|morning|afternoon|howzit)\b/.test(q)) return reply('Hi! Ask me about our cakes, prices or how soon you can get one.');
-  if (/thank|great|perfect|cool|sharp/.test(q)) return reply('You’re welcome! Anything else, just ask.');
-  reply(`I’m not sure about that one, but the team will know. WhatsApp us on ${bot.phone}.`, [wa]);
+const history = [];
+const ask = (text) => {
+  history.push({ role: 'user', content: text.slice(0, 400) });
+  queue = queue.then(async () => {
+    const t = document.createElement('div');
+    t.className = 'typing';
+    t.innerHTML = '<i></i><i></i><i></i>';
+    status.textContent = 'typing…';
+    body.append(t);
+    down();
+    const res = await fetch(bot.ai, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-5) }) })
+      .then((r) => (r.ok ? r.json() : null), () => null);
+    t.remove();
+    status.textContent = STATUS;
+    if (!res?.reply) {
+      history.pop();
+      say('in', `Sorry, I can’t answer that right now. WhatsApp us on ${bot.phone} and the team will help.`, [wa]);
+      return;
+    }
+    history.push({ role: 'assistant', content: res.reply });
+    const item = bot.items.find((s) => res.reply.toLowerCase().includes(s.name.toLowerCase()));
+    say('in', res.reply, item ? [[`Order ${item.name.toLowerCase()}`, link(`order.html?item=${item.slug}`), true]] : []);
+  });
 };
 
 const fit = () => {
@@ -114,7 +115,7 @@ box.querySelector('form').addEventListener('submit', (x) => {
   if (!t) return;
   input.value = '';
   say('out', t);
-  answer(t);
+  ask(t);
 });
 
 const SPOT = 'sweet-haven-chat-spot';
