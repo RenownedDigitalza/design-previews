@@ -196,6 +196,16 @@ footer.site .logo svg { color: #f08ba2; }
 .why h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .why p { max-width: 36em; margin: 16px auto 0; color: var(--soft); font-size: 17px; }
 .team { background: var(--tint); }
+.hero--3d { background: radial-gradient(circle at 72% 58%, #fdf0f2 0, #f8d3d9 62%); }
+.hero--3d::after { display: none; }
+.stage { position: absolute; inset: 0 0 0 auto; width: 58%; touch-action: pan-y; cursor: grab; user-select: none; }
+.stage:active { cursor: grabbing; }
+.stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage canvas { opacity: 0; transition: opacity .5s; }
+.stage.is-live canvas { opacity: 1; }
+.stage.is-live img { opacity: 0; transition: opacity .5s; }
+.hero--3d .wrap { pointer-events: none; }
+.hero--3d .wrap > * { pointer-events: auto; }
 .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .person { border-radius: var(--card-r); overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
 .person img { aspect-ratio: 4 / 5; height: auto; }
@@ -320,6 +330,7 @@ footer.site .logo svg { color: #f08ba2; }
   .summary dl div { font-size: 14px; padding-bottom: 6px; }
 }
 @media (max-width: 600px) {
+  .stage { position: relative; width: 100%; height: 340px; }
   .product .buy { display: none; }
   .buybar { display: flex; position: fixed; inset: auto 0 0; z-index: 30; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
   .buybar span { font-family: var(--head); font-size: 19px; line-height: 1.2; }
