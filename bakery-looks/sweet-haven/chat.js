@@ -2,7 +2,7 @@ const bot = JSON.parse(document.getElementById('bot').textContent);
 const box = document.getElementById('chat'), fab = document.querySelector('[data-chat-open]');
 const body = box.querySelector('[data-chat-body]'), status = box.querySelector('[data-chat-status]'), quick = box.querySelector('[data-chat-quick]'), input = box.querySelector('input');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STATUS = 'AI assistant · replies in seconds';
+const STATUS = 'AI assistant';
 const link = (path) => bot.root + path;
 const time = () => new Date().toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
 const down = () => { body.scrollTop = body.scrollHeight; };
