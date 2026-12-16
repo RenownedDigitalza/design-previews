@@ -7,7 +7,7 @@
 <meta name="description" content="Cakes and treats we baked for recent birthdays, weddings and parties around Durbanville.">
 <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=3d725d4e">
-<script type="speculationrules">{ "prerender": [{ "where": { "selector_matches": "a[href*='products/']" }, "eagerness": "moderate" }] }</script>
+<script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": "a[href*='products/']" }, "eagerness": "immediate" }], "prerender": [{ "where": { "selector_matches": "a[href*='products/']" }, "eagerness": "moderate" }] }</script>
 <script>let picked;
 addEventListener('click', (e) => { picked = e.target.closest('a'); }, true);
 const warm = (e) => { const a = e.target.closest?.('a[data-photo]'); if (a && !a.dataset.warm) { a.dataset.warm = 1; new Image().src = a.dataset.photo; } };
