@@ -171,8 +171,9 @@ footer.site { background: var(--dark); color: var(--dark-ink); padding: 56px 0 3
 ::view-transition-group(root) { animation-duration: .3s; }
 ::view-transition-group(cake-photo) { animation-duration: .5s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); border-radius: 22px; overflow: clip; }
 ::view-transition-old(cake-photo), ::view-transition-new(cake-photo) { height: 100%; object-fit: cover; }
-::view-transition-old(cake-photo) { animation: none; }
-::view-transition-new(cake-photo) { animation: photo-in .2s .3s both; }
+::view-transition-old(cake-photo) { animation: photo-out .25s .2s both; }
+::view-transition-new(cake-photo) { animation: photo-in .25s .1s both; }
+@keyframes photo-out { to { opacity: 0; } }
 @keyframes photo-in { from { opacity: 0; } }
 .band { padding: 24px 0; background: #8a2342; color: #fff1f3; }
 .band li { gap: 8px; }
