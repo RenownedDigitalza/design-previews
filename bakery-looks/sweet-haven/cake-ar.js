@@ -7,6 +7,7 @@ const at = (p) => new URL(p, import.meta.url).href;
 const $ = (s) => document.querySelector(s);
 const canvas = $('#camerafeed'), hint = $('[data-hint]'), start = $('[data-start]');
 const say = (text) => { hint.textContent = text; hint.hidden = false; };
+const PHONE_HEIGHT = 0.5;
 
 const draco = new DRACOLoader().setDecoderPath(at('./vendor/three/addons/libs/draco/gltf/'));
 const loading = new GLTFLoader().setDRACOLoader(draco).loadAsync(at('./media/cake.glb'));
@@ -23,13 +24,34 @@ const shadowTexture = () => {
   return new THREE.CanvasTexture(c);
 };
 
-const fit = () => {
-  canvas.width = Math.round(innerWidth * devicePixelRatio);
-  canvas.height = Math.round(innerHeight * devicePixelRatio);
+const fillScreen = () => {
+  const video = { w: 0, h: 0 };
+  const fit = () => {
+    const ww = innerWidth * devicePixelRatio, wh = innerHeight * devicePixelRatio;
+    const ph = Math.max(ww, wh), pw = Math.min(ww, wh), pa = ph / pw;
+    const vh = Math.max(video.w, video.h), vw = Math.min(video.w, video.h);
+    let ch = vh, cw = Math.round(vh / pa);
+    if (cw > vw) { cw = vw; ch = Math.round(vw * pa); }
+    if (cw > pw || ch > ph) { cw = pw; ch = ph; }
+    if (ww > wh) [cw, ch] = [ch, cw];
+    Object.assign(canvas.style, { width: '100%', height: '100%' });
+    canvas.width = cw;
+    canvas.height = ch;
+  };
+  const size = ({ videoWidth, videoHeight }) => { video.w = videoWidth; video.h = videoHeight; fit(); };
+  return {
+    name: 'sweet-haven-fill',
+    onAttach: size,
+    onVideoSizeChange: size,
+    onCameraStatusChange: ({ status, video: v }) => { if (status === 'hasVideo') size(v); },
+    onDeviceOrientationChange: fit,
+    onCanvasSizeChange: fit,
+  };
 };
 
 const cakeModule = (model) => {
-  const cake = new THREE.Group(), ring = new THREE.Mesh(new THREE.RingGeometry(0.13, 0.15, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+  const cake = new THREE.Group(), ray = new THREE.Raycaster(), tap = new THREE.Vector2();
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(100, 100).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ visible: false }));
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3());
   model.scale.setScalar(0.3 / Math.max(size.x, size.z));
@@ -38,22 +60,26 @@ const cakeModule = (model) => {
   shadow.position.y = 0.002;
   cake.add(model, shadow);
   cake.visible = false;
-  ring.visible = false;
-  let aim = null, x0 = 0, moved = 0;
+  let x0 = 0, moved = 0;
 
-  const place = () => {
-    if (!aim) return;
-    cake.position.copy(aim);
+  const place = (e) => {
+    const { camera } = XR8.Threejs.xrScene();
+    tap.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(tap, camera);
+    const [hit] = ray.intersectObject(table);
+    if (!hit) return;
+    cake.position.set(hit.point.x, 0, hit.point.z);
+    if (!cake.visible) cake.rotation.y = Math.atan2(camera.position.x - hit.point.x, camera.position.z - hit.point.z);
     cake.visible = true;
-    say('Drag to turn the cake. Tap somewhere else to move it.');
+    say('Drag to turn the cake. Tap another spot to move it.');
   };
 
   return {
     name: 'sweet-haven-cake',
     onStart: () => {
       const { scene, camera } = XR8.Threejs.xrScene();
-      scene.add(cake, ring);
-      camera.position.set(0, 1.2, 0);
+      scene.add(table, cake);
+      camera.position.set(0, PHONE_HEIGHT, 0);
       XR8.XrController.updateCameraProjectionMatrix({ origin: camera.position, facing: camera.quaternion });
       canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
       canvas.addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = 0; });
@@ -64,20 +90,8 @@ const cakeModule = (model) => {
         moved += Math.abs(dx);
         if (cake.visible) cake.rotation.y += dx * 0.012;
       });
-      canvas.addEventListener('pointerup', () => { if (moved < 8) place(); });
-      say('Point your phone at the table and move it slowly from side to side.');
-    },
-    onUpdate: () => {
-      const hits = XR8.XrController.hitTest(0.5, 0.5, ['FEATURE_POINT']);
-      if (!hits.length) { ring.visible = false; return; }
-      const { position } = hits[0];
-      aim = new THREE.Vector3(position.x, position.y, position.z);
-      ring.position.copy(aim);
-      ring.visible = true;
-      if (!cake.visible && hint.dataset.step !== 'aim') {
-        hint.dataset.step = 'aim';
-        say('Tap to put the cake where the ring is.');
-      }
+      canvas.addEventListener('pointerup', (e) => { if (moved < 8) place(e); });
+      say('Tap the spot on your table where you want the cake.');
     },
     onCameraStatusChange: ({ status }) => {
       if (status === 'requesting') say('Allow the camera so we can show the cake on your table.');
@@ -88,13 +102,10 @@ const cakeModule = (model) => {
 };
 
 const go = async () => {
-  document.querySelector('[data-start-box]').hidden = true;
+  $('[data-start-box]').hidden = true;
   say('Loading the cake…');
   const [{ scene: model }] = await Promise.all([loading, window.XR8 ? Promise.resolve() : new Promise((r) => addEventListener('xrloaded', r, { once: true }))]);
-  fit();
-  addEventListener('resize', fit);
-  XR8.XrController.configure({ scale: 'absolute' });
-  XR8.addCameraPipelineModules([XR8.GlTextureRenderer.pipelineModule(), XR8.Threejs.pipelineModule(), XR8.XrController.pipelineModule(), cakeModule(model)]);
+  XR8.addCameraPipelineModules([XR8.GlTextureRenderer.pipelineModule(), XR8.Threejs.pipelineModule(), XR8.XrController.pipelineModule(), fillScreen(), cakeModule(model)]);
   XR8.run({ canvas });
 };
 
