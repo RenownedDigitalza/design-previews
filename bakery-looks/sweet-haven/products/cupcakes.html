@@ -6,7 +6,7 @@
 <title>Cupcakes · Sweet Haven Bakery</title>
 <meta name="description" content="By the dozen, iced in your colours. From R260. Order 3 days ahead.">
 <link rel="preload" href="../../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3d725d4e">
+<link rel="stylesheet" href="../site.css?v=2e1653a7">
 <link rel="expect" href="#photo" blocking="render">
 <script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": "a[href*='products/']" }, "eagerness": "immediate" }], "prerender": [{ "where": { "selector_matches": "a[href*='products/']" }, "eagerness": "moderate" }] }</script>
 <script>let picked;
@@ -15,9 +15,11 @@ const warm = (e) => { const a = e.target.closest?.('a[data-photo]'); if (a && !a
 addEventListener('pointerover', warm, true);
 addEventListener('pointerdown', warm, true);
 const photo = (a) => a && a.querySelector('figure');
-const tag = async (el, t) => { if (!el) return; el.style.viewTransitionName = 'cake-photo'; await t.finished; el.style.viewTransitionName = ''; };
+let live;
+['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((type) => addEventListener(type, () => live?.skipTransition(), { capture: true, passive: true }));
+const tag = async (el, t) => { live = t; t.finished.then(() => { if (live === t) live = null; }); if (!el) return; el.style.viewTransitionName = 'cake-photo'; await t.finished; el.style.viewTransitionName = ''; };
 addEventListener('pageswap', (e) => { if (!e.viewTransition) return; const card = photo(picked); tag(card && (!e.activation || e.activation.entry.url === picked.href) ? card : document.getElementById('photo'), e.viewTransition); });
-addEventListener('pagereveal', (e) => { const from = e.viewTransition && window.navigation?.activation?.from; if (!from) return; tag(document.getElementById('photo') || photo(picked?.href === from.url ? picked : [...document.querySelectorAll('a')].find((a) => a.href === from.url && photo(a))), e.viewTransition); });</script>
+addEventListener('pagereveal', (e) => { if (!e.viewTransition) return; const from = window.navigation?.activation?.from; if (!from) { tag(null, e.viewTransition); return; } tag(document.getElementById('photo') || photo(picked?.href === from.url ? picked : [...document.querySelectorAll('a')].find((a) => a.href === from.url && photo(a))), e.viewTransition); });</script>
 </head>
 <body class="has-buybar">
 <nav class="nav" aria-label="Main">
