@@ -4,6 +4,8 @@ const book = $('[data-book]'), done = $('[data-done]'), stepper = $('[data-stepp
 const when = $('#f-when'), name = $('#f-name'), phone = $('#f-phone');
 const picker = $('[data-picker]'), choices = $('[data-choices]');
 const chosen = new Map();
+let step = 1;
+const mark = () => { const n = step === 2 ? 3 : choices.hidden ? 1 : 2; [...stepper.children].forEach((li, k) => { li.className = k + 1 === n ? 'is-now' : k + 1 < n ? 'is-done' : ''; li.setAttribute('aria-current', k + 1 === n ? 'step' : 'false'); }); };
 const described = (slug) => chosen.get(slug).querySelector('textarea').value.trim();
 const rand = (n) => 'R' + String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 const price = () => 'From ' + rand([...chosen.keys()].reduce((n, s) => n + menu[s].price, 0));
@@ -55,8 +57,8 @@ const toggle = (slug) => {
   summarise();
 };
 const goTo = (heading) => { stepper.scrollIntoView({ block: 'start', behavior: 'instant' }); heading.focus({ preventScroll: true }); };
-const openPicker = () => { picker.hidden = false; choices.hidden = true; goTo($('#pick-h')); };
-const openChoices = () => { picker.hidden = true; choices.hidden = false; };
+const openPicker = () => { picker.hidden = false; choices.hidden = true; mark(); goTo($('#pick-h')); };
+const openChoices = () => { picker.hidden = true; choices.hidden = false; mark(); };
 const toChoices = () => {
   $('#pick-err').hidden = chosen.size > 0;
   if (!chosen.size) { $('#pick-err').scrollIntoView({ block: 'center' }); return; }
@@ -70,11 +72,10 @@ const linked = new URLSearchParams(location.search).get('item');
 if (Object.hasOwn(menu, linked)) { toggle(linked); openChoices(); }
 $('[data-items]').addEventListener('input', summarise);
 when.addEventListener('input', () => { $('[data-sum-when]').textContent = when.value.trim() || 'Add a date'; });
-let step = 1;
 const show = (n) => {
   step = n;
   $$('[data-step]').forEach((p) => { p.hidden = +p.dataset.step !== n; });
-  [...stepper.children].forEach((li, k) => { li.className = k + 1 === n ? 'is-now' : k + 1 < n ? 'is-done' : ''; li.setAttribute('aria-current', k + 1 === n ? 'step' : 'false'); });
+  mark();
   stepper.scrollIntoView({ block: 'start', behavior: 'instant' });
   $('[data-step="' + n + '"] h2').focus({ preventScroll: true });
 };
