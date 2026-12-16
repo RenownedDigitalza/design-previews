@@ -12,11 +12,5 @@ track.addEventListener('scroll', () => {
   });
 }, { passive: true });
 track.addEventListener('pointerdown', () => { wanted = null; });
-const view = document.querySelector('[data-view3d]'), ar = document.querySelector('[data-ar]'), note = document.querySelector('[data-ar-note]');
+const view = document.querySelector('[data-view3d]');
 if (view) new IntersectionObserver(([x], o) => { if (!x.isIntersecting) return; o.disconnect(); import('./cake-view.js'); }, { root: track, threshold: 0.5 }).observe(view);
-if (ar) {
-  const abs = (p) => new URL(p, location.href).href;
-  if (ar.relList.supports('ar')) { ar.rel = 'ar'; ar.href = abs('../media/cake-ar.usdz'); ar.hidden = false; }
-  else if (/android/i.test(navigator.userAgent)) { ar.href = '../ar.html'; ar.hidden = false; }
-  else note.hidden = false;
-}

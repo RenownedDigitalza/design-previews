@@ -219,9 +219,6 @@ footer.site .logo svg { color: #f08ba2; }
 .view3d.is-live img { opacity: 0; transition: opacity .5s; }
 .view3d .tag { position: absolute; left: 14px; top: 14px; z-index: 1; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .88); font-size: 13px; font-weight: 600; }
 .view3d .tip { position: absolute; left: 50%; bottom: 14px; z-index: 1; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: rgba(59, 42, 46, .78); color: #fff; font-size: 12px; white-space: nowrap; pointer-events: none; }
-.ar { width: 100%; margin-top: 12px; }
-.ar img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
-.ar-note { margin-top: 12px; text-align: center; }
 .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .person { border-radius: var(--card-r); overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
 .person img { aspect-ratio: 4 / 5; height: auto; }
