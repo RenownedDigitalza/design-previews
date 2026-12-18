@@ -505,7 +505,7 @@ footer.site .logo small { display: block; font: 500 12px/1.4 var(--body); letter
 @media (max-width: 900px) { .fstory .wrap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) {
   .hero > img.rose--hero { display: block; }
-  .hero .acts .btn { flex: 1; width: auto; padding-inline: 14px; }
+  .hero .acts .btn { flex: 1 1 auto; width: auto; padding-inline: 18px; white-space: nowrap; font-size: 15px; }
   .list a { padding: 6px; }
   .list figure { aspect-ratio: 1; }
   .list h3 { font-size: 18px; }
