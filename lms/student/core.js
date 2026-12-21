@@ -54,6 +54,15 @@ pin:"M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5
 gift:"M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z",
 award:"M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",
 star:"M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z",
+bag:"M5 7h14l-1 14H6zM9 7V6a3 3 0 0 1 6 0v1",
+coffee:"M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3",
+shirt:"M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0",
+image:"M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5L5 21",
+form:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5",
+bus:"M5 4h14v13H5zM5 11h14M7 20v-3M17 20v-3M8 14.5h.01M16 14.5h.01",
+receipt:"M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6",
+card:"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M7 15h4",
+mappin:"M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
 gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
 logo:"M12 2.5 4 7v10l8 4.5 8-4.5V7zM12 2.5v19M4 7l8 4.5L20 7"
 };
@@ -91,7 +100,7 @@ const navHtml=items=>items.map(n=>n.sep?`<div class="navlab">${esc(n.sep)}</div>
 $('#side').innerHTML=`<div class="brand"><div class="mark">${ic('logo')}</div><div><b>${esc(c.brand)}</b><span>${esc(c.sub)}</span></div></div>${navHtml(this.nav)}<div class="foot">${c.foot||''}</div>`;
 const un=c.unread&&c.unread();
 $('#top').innerHTML=`<button class="ask" data-act="ask" data-g="ask">${ic('compass')}<span class="lbl">${esc(c.askLabel||'Where is…?')}</span><kbd>/</kbd></button><div class="who">${c.topExtra?c.topExtra():''}<button class="iconbtn ${un?'ringing':''}" data-act="notifs" aria-label="${un?'New notifications':'Notifications'}" data-g="bell">${ic('bell')}${un?'<span class="dot"></span>':''}</button><button class="iconbtn" data-act="me" aria-label="Account" data-g="me"><span class="av">${esc(c.initials())}</span></button></div>`;
-$('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id);return `<button class="${this.isOn(n)?'on':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}">${ic(n.icon)}<span>${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+`<button data-act="more" data-g="tab-more">${ic('more')}<span>More</span></button>`;
+$('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id),on=this.isOn(n);return `<button class="${on?'on':''} ${id==='home'?'hub':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}" ${on?'aria-current="page"':''}><span class="tico">${ic(n.icon)}</span><span class="tl">${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+`<button data-act="more" data-g="tab-more"><span class="tico">${ic('more')}</span><span class="tl">More</span></button>`;
 },
 isOn(n){if(!n||n.sep)return false;const b=(this.cur||'home');return n.hash===this.curHash||(n.match||[n.hash]).includes(b)},
 render(){
