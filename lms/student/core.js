@@ -113,7 +113,7 @@ $('#page').innerHTML=fn(arg);
 this.chrome();
 document.title=(this.title||this.cfg.brand)+' · '+this.cfg.titleSuffix;
 scrollTo({top:0});
-if(this.after[this.cur])this.after[this.cur](arg);
+const ab=this.routes[base]?base:'home';if(this.after[ab])this.after[ab](arg);
 Guide.refresh();
 },
 go(h){if(location.hash.slice(1)===h)this.render();else location.hash=h}
