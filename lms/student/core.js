@@ -52,6 +52,9 @@ refresh:"M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5",
 pen:"M4 20h4L19 9l-4-4L4 16zM14 6l4 4",
 pin:"M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
 gift:"M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z",
+award:"M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",
+star:"M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z",
+gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
 logo:"M12 2.5 4 7v10l8 4.5 8-4.5V7zM12 2.5v19M4 7l8 4.5L20 7"
 };
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]||ICONS.more}"/></svg>`;
@@ -86,7 +89,8 @@ chrome(){
 const c=this.cfg,cur=this.cur||'home';
 const navHtml=items=>items.map(n=>n.sep?`<div class="navlab">${esc(n.sep)}</div>`:`<a class="nav ${this.isOn(n)?'on':''}" href="#${n.hash}" data-g="nav-${n.id}">${ic(n.icon)}<span>${esc(n.label)}</span>${n.badge?`<span class="pill ${n.badgeCls||''}">${n.badge}</span>`:''}</a>`).join('');
 $('#side').innerHTML=`<div class="brand"><div class="mark">${ic('logo')}</div><div><b>${esc(c.brand)}</b><span>${esc(c.sub)}</span></div></div>${navHtml(this.nav)}<div class="foot">${c.foot||''}</div>`;
-$('#top').innerHTML=`<button class="iconbtn mobile-only" data-act="menu" aria-label="Menu" data-g="nav-menu">${ic('menu')}</button><button class="ask" data-act="ask" data-g="ask">${ic('compass')}<span class="lbl">${esc(c.askLabel||'Where is…?')}</span><kbd>/</kbd></button><div class="who">${c.topExtra?c.topExtra():''}<button class="iconbtn" data-act="notifs" aria-label="Notifications" data-g="bell">${ic('bell')}${c.unread&&c.unread()?'<span class="dot"></span>':''}</button><button class="iconbtn" data-act="me" aria-label="Account" data-g="me"><span class="av">${esc(c.initials())}</span></button></div>`;
+const un=c.unread&&c.unread();
+$('#top').innerHTML=`<button class="ask" data-act="ask" data-g="ask">${ic('compass')}<span class="lbl">${esc(c.askLabel||'Where is…?')}</span><kbd>/</kbd></button><div class="who">${c.topExtra?c.topExtra():''}<button class="iconbtn ${un?'ringing':''}" data-act="notifs" aria-label="${un?'New notifications':'Notifications'}" data-g="bell">${ic('bell')}${un?'<span class="dot"></span>':''}</button><button class="iconbtn" data-act="me" aria-label="Account" data-g="me"><span class="av">${esc(c.initials())}</span></button></div>`;
 $('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id);return `<button class="${this.isOn(n)?'on':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}">${ic(n.icon)}<span>${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+`<button data-act="more" data-g="tab-more">${ic('more')}<span>More</span></button>`;
 },
 isOn(n){if(!n||n.sep)return false;const b=(this.cur||'home');return n.hash===this.curHash||(n.match||[n.hash]).includes(b)},
@@ -109,7 +113,6 @@ App.acts.go=a=>App.go(a.dataset.h);
 App.acts.ask=()=>Guide.ask();
 App.acts.close=()=>closeLayer();
 App.acts.more=()=>{const items=App.nav.filter(n=>!n.sep&&!App.tabs.includes(n.id));sheet(`<div class="list">${items.map(n=>`<button class="row" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}"><span class="tile">${ic(n.icon)}</span><span class="grow t">${esc(n.label)}</span>${n.badge?`<span class="pill ${n.badgeCls||''}">${n.badge}</span>`:''}${ic('right','sm')}</button>`).join('')}</div>`)};
-App.acts.menu=App.acts.more;
 
 function toast(m,icn='check'){const t=document.createElement('div');t.className='toast';t.innerHTML=ic(icn,'sm')+`<span>${esc(m)}</span>`;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
 function announce(m){const l=$('#live');if(l){l.textContent='';setTimeout(()=>l.textContent=m,30)}}
@@ -144,7 +147,7 @@ const res=this.dests.map(d=>{let best=0;for(const p of d.phrases){const pt=norm(
 return{res,ctx}},
 ask(prefill){
 const ex=this.examples;
-const el=modal(`${dlgHead('Where is…?','Ask in your own words. Gold lights the way.')}<form class="askbox" id="askf">${ic('compass')}<input id="askq" autocomplete="off" placeholder="e.g. where can I find my assignment mark" value="${esc(prefill||'')}" autofocus enterkeyhint="search"><button class="btn sm gold" type="submit">Ask</button></form><div id="askout"></div><div class="sugg" id="asksugg"><p class="xs faint" style="padding:0 8px 4px">Try asking</p>${ex.map(x=>`<button type="button" data-ex="${esc(x)}">${ic('search','sm')}<span>${esc(x)}</span></button>`).join('')}</div>`);
+const el=modal(`${dlgHead('Where is…?')}<form class="askbox" id="askf">${ic('compass')}<input id="askq" autocomplete="off" placeholder="e.g. where can I find my assignment mark" value="${esc(prefill||'')}" autofocus enterkeyhint="search"><button class="btn sm gold" type="submit">Ask</button></form><div id="askout"></div><div class="sugg" id="asksugg"><p class="xs faint" style="padding:0 8px 4px">Try asking</p>${ex.map(x=>`<button type="button" data-ex="${esc(x)}">${ic('search','sm')}<span>${esc(x)}</span></button>`).join('')}</div>`);
 el.querySelector('#askf').addEventListener('submit',e=>{e.preventDefault();this.answer(el.querySelector('#askq').value)});
 el.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{el.querySelector('#askq').value=b.dataset.ex;this.answer(b.dataset.ex)}));
 if(prefill)this.answer(prefill)},
@@ -157,15 +160,14 @@ if(res.length&&res[0].sc>=0.55){this.show(res[0].d,ctx,res.slice(1,3).map(r=>r.d
 if(AI){out.innerHTML=`<div class="ans"><p class="muted">${ic('spark','sm')} Reading your question…</p></div>`;
 try{const v=await AI.json(`You route questions inside a learning platform. Pick the ONE destination that answers the question, from this list only. Reply as JSON {"id": string|null, "context": string|null}. Use null id if nothing fits. context is one of the course ids if the question names a course, else null.\nDestinations:\n${this.dests.map(d=>`${d.id}: ${d.title}`).join('\n')}\nCourse ids: ${this.ctx.map(c=>c.id+' ('+c.names.join(', ')+')').join('; ')}\nQuestion: ${q}`,{modelTier:'quick'});
 const d=v&&this.dests.find(x=>x.id===v.id);if(d){this.show(d,v.context||ctx,[],true);return}}catch(e){}}
-out.innerHTML=`<div class="ans"><p><b>I couldn't match that one.</b></p><p class="muted small">In the full product the AI reads questions the phrase list can't match, then picks from the real places in the app. These are closest:</p><div class="sugg" style="margin:0">${(res.length?res.slice(0,3).map(r=>r.d):this.dests.slice(0,3)).map(d=>`<button type="button" data-dest="${d.id}">${ic('compass','sm')}<span>${esc(d.title)}</span></button>`).join('')}</div></div>`;
+out.innerHTML=`<div class="ans"><p><b>No exact match. Closest:</b></p><div class="sugg" style="margin:0">${(res.length?res.slice(0,3).map(r=>r.d):this.dests.slice(0,3)).map(d=>`<button type="button" data-dest="${d.id}">${ic('compass','sm')}<span>${esc(d.title)}</span></button>`).join('')}</div></div>`;
 out.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>this.show(this.dests.find(d=>d.id===b.dataset.dest),ctx)))},
 show(d,ctx,alts=[],viaAI){
 const out=$('#askout');if(!out)return;
 const c=d.needs?(ctx||d.defaultCtx&&d.defaultCtx()):null;
 const steps=d.steps(c);
-out.innerHTML=`<div class="ans"><div><p class="xs faint">${viaAI?ic('spark','sm')+' Matched by AI':'Found it'}</p><h3 style="margin-top:2px">${esc(d.title)}</h3>${d.note?`<p class="muted small" style="margin-top:4px">${esc(d.note(c))}</p>`:''}</div><div class="route">${steps.map((s,i)=>`${i?ic('right','sm'):''}<span>${esc(s.name)}</span>`).join('')}</div>${d.needs?`<div class="chips">${this.ctx.filter(x=>!x.hide).map(x=>`<button type="button" class="chip ${x.id===c?'on':''}" data-c="${x.id}">${esc(x.short)}</button>`).join('')}</div>`:''}<div class="btnrow"><button class="btn gold" type="button" id="gp-show">${ic('compass','sm')} Show me the way</button><button class="btn" type="button" id="gp-take">Take me there</button></div></div>${alts.length?`<p class="xs faint" style="margin-top:12px">Or did you mean</p><div class="sugg" style="margin-top:2px">${alts.map(a=>`<button type="button" data-dest="${a.id}">${ic('compass','sm')}<span>${esc(a.title)}</span></button>`).join('')}</div>`:''}`;
+out.innerHTML=`<div class="ans"><div><p class="xs faint">${viaAI?ic('spark','sm')+' Matched by AI':'Found it'}</p><h3 style="margin-top:2px">${esc(d.title)}</h3>${d.note?`<p class="muted small" style="margin-top:4px">${esc(d.note(c))}</p>`:''}</div><div class="route">${steps.map((s,i)=>`${i?ic('right','sm'):''}<span>${esc(s.name)}</span>`).join('')}</div>${d.needs?`<div class="chips">${this.ctx.filter(x=>!x.hide).map(x=>`<button type="button" class="chip ${x.id===c?'on':''}" data-c="${x.id}">${esc(x.short)}</button>`).join('')}</div>`:''}<div class="btnrow"><button class="btn gold" type="button" id="gp-show">${ic('compass','sm')} Show me the way</button></div></div>${alts.length?`<p class="xs faint" style="margin-top:12px">Or did you mean</p><div class="sugg" style="margin-top:2px">${alts.map(a=>`<button type="button" data-dest="${a.id}">${ic('compass','sm')}<span>${esc(a.title)}</span></button>`).join('')}</div>`:''}`;
 out.querySelector('#gp-show').addEventListener('click',()=>{closeLayer(true);this.run(d,c)});
-out.querySelector('#gp-take').addEventListener('click',()=>{closeLayer(true);const g=d.go(c);App.go(g.split('|')[0]);setTimeout(()=>this.spot(steps[steps.length-1]),250)});
 out.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>this.show(d,b.dataset.c,alts,viaAI)));
 out.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>this.show(this.dests.find(x=>x.id===b.dataset.dest),ctx)))},
 run(d,c){
@@ -208,11 +210,10 @@ let left=Math.max(12,Math.min(r.left+r.width/2-tw/2,innerWidth-tw-12));
 this.tip.style.top=top+'px';this.tip.style.left=left+'px'}
 else if(el&&!el.isConnected){this.el=null;if(this.i>=this.steps.length-1)this.stop();else this.refresh()}
 requestAnimationFrame(()=>this.loop())},
-spot(s){
-if(!s)return;let n=0;const t=()=>{const el=this.find(s.g);if(!el){if(n++<20)setTimeout(t,80);return}el.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});el.classList.add('gp-glow');setTimeout(()=>el.classList.remove('gp-glow'),4000)};t()},
 stop(){this.on=false;this.el=null;clearTimeout(this.et);if(this.ring){this.ring.style.display='none';this.tip.style.display='none'}$$('.gp-glow').forEach(e=>e.classList.remove('gp-glow'))}
 };
 
-const cover=(hue,code,shape=0)=>{const pats=['<circle cx="85%" cy="20%" r="70" fill="#fff"/><circle cx="70%" cy="110%" r="50" fill="#fff"/>','<path d="M0 92 L120 20 L240 92Z M180 92 L300 0 L420 92Z" fill="#fff"/>','<rect x="60%" y="-20" width="90" height="90" rx="18" transform="rotate(20)" fill="#fff"/><rect x="80%" y="40" width="60" height="60" rx="14" fill="#fff"/>','<path d="M0 60 Q 80 10 160 60 T 320 60 T 480 60 V100 H0Z" fill="#fff"/>'];return `<div class="cover" style="background:${hue}"><svg class="pat" viewBox="0 0 400 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pats[shape%pats.length]}</svg><b>${esc(code)}</b></div>`};
+const art=(shape=0)=>{const pats=['<circle cx="85%" cy="20%" r="70" fill="#fff"/><circle cx="70%" cy="110%" r="50" fill="#fff"/>','<path d="M0 92 L120 20 L240 92Z M180 92 L300 0 L420 92Z" fill="#fff"/>','<rect x="60%" y="-20" width="90" height="90" rx="18" transform="rotate(20)" fill="#fff"/><rect x="80%" y="40" width="60" height="60" rx="14" fill="#fff"/>','<path d="M0 60 Q 80 10 160 60 T 320 60 T 480 60 V100 H0Z" fill="#fff"/>'];return `<svg class="pat" viewBox="0 0 400 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pats[shape%pats.length]}</svg>`};
+const cover=(hue,code,shape=0)=>`<div class="cover" style="background:${hue}">${art(shape)}<b>${esc(code)}</b></div>`;
 const ring=(p,label,cls='',c)=>`<div class="ring ${cls}" style="--p:${Math.max(0,Math.min(100,p))}${c?`;--c:${c}`:''}" role="img" aria-label="${esc(label||p+'%')}"><b>${esc(label??Math.round(p)+'%')}</b></div>`;
 const bar=(p,c)=>`<div class="bar" role="img" aria-label="${Math.round(p)}%"><i style="width:${Math.max(0,Math.min(100,p))}%${c?`;background:${c}`:''}"></i></div>`;
