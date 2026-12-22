@@ -38,7 +38,8 @@ edit:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",
 grip:"M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01",
 plus:"M12 5v14M5 12h14",
 minus:"M5 12h14",
-life:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.9 4.9l4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3",
+headset:"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11a9 9 0 0 1 18 0M21 11v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM21 16v2a4 4 0 0 1-4 4h-5",
+panel:"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18M14 9l3 3-3 3",
 eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
 lock:"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
 send:"M22 2 11 13M22 2l-7 20-4-9-9-4z",
@@ -102,7 +103,7 @@ const navHtml=items=>items.map(n=>n.sep?`<div class="navlab">${esc(n.sep)}</div>
 $('#side').innerHTML=`<div class="brand"><div class="mark">${ic('logo')}</div><div><b>${esc(c.brand)}</b><span>${esc(c.sub)}</span></div></div>${navHtml(this.nav)}<div class="foot">${c.foot||''}</div>`;
 const un=c.unread&&c.unread();
 $('#top').innerHTML=`<button class="ask" data-act="ask" data-g="ask">${ic('compass')}<span class="lbl">${esc(c.askLabel||'Where is…?')}</span><kbd>/</kbd></button><div class="who">${c.topExtra?c.topExtra():''}<button class="iconbtn ${un?'ringing':''}" data-act="notifs" aria-label="${un?'New notifications':'Notifications'}" data-g="bell">${ic('bell')}${un?'<span class="dot"></span>':''}</button><button class="iconbtn" data-act="me" aria-label="Account" data-g="me"><span class="av">${esc(c.initials())}</span></button></div>`;
-$('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id),on=this.isOn(n);return `<button class="${on?'on':''} ${id==='home'?'hub':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}" ${on?'aria-current="page"':''}><span class="tico">${ic(n.icon)}</span><span class="tl">${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+`<button data-act="more" data-g="tab-more"><span class="tico">${ic('more')}</span><span class="tl">More</span></button>`;
+$('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id),on=this.isOn(n);return `<button class="${on?'on':''} ${id==='home'?'hub':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}" ${on?'aria-current="page"':''}><span class="tico">${ic(n.icon)}</span><span class="tl">${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+(this.nav.every(n=>n.sep||this.tabs.includes(n.id))?'':`<button data-act="more" data-g="tab-more"><span class="tico">${ic('more')}</span><span class="tl">More</span></button>`);
 },
 isOn(n){if(!n||n.sep)return false;const b=(this.cur||'home');return n.hash===this.curHash||(n.match||[n.hash]).includes(b)},
 render(){
@@ -132,7 +133,7 @@ function layer(cls,html,opt={}){
 closeLayer(true);
 const s=document.createElement('div');s.className='scrim';s.addEventListener('click',e=>{if(e.target===s)closeLayer()});
 let el;
-if(cls==='dlg'){el=document.createElement('div');el.className='dlg'+(opt.wide?' wide':'');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.innerHTML=html;s.append(el);document.body.append(s)}
+if(cls==='dlg'){el=document.createElement('div');el.className='dlg'+(opt.wide?' wide':'')+(opt.cls?' '+opt.cls:'');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.innerHTML=html;s.append(el);document.body.append(s)}
 else{el=document.createElement('div');el.className=cls;el.setAttribute('role','dialog');el.innerHTML=(cls==='sheet'?'<div class="grab"></div>':'')+html;s.style.background='rgba(8,12,10,.3)';document.body.append(s,el)}
 requestAnimationFrame(()=>{s.classList.add('in');el.classList.add('in');const f=el.querySelector('[autofocus]')||el.querySelector('input,textarea,button');f&&f.focus({preventScroll:true});Guide.refresh()});
 el.addEventListener('click',e=>{if(e.target.closest('[data-act="go"]'))setTimeout(()=>closeLayer(),0)});
