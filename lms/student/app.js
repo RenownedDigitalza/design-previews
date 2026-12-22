@@ -1,13 +1,46 @@
 {
 const NOW=dt(2026,11,2,9,30);
 const src=(id,q)=>`https://images.unsplash.com/${id.includes('/')?id:'photo-'+id}?auto=format&${q}`;
-const PH=(id,who)=>({id,who,src:w=>src(id,`fit=crop&crop=faces,entropy&w=${w}&h=${Math.round(w*.75)}&q=70`),full:w=>src(id,`fit=max&w=${w}&q=75`)});
-const IMG={family:PH('1786926274332-9864f14cf55d','Jenna Burghart'),lerato:PH('1729691031378-d63d7e81bb38','Blake Cheek'),sipho:PH('1695131497209-a38aeace9b9a','Michael Ali'),
-race:PH('1700914299961-d8f91559d85d','Rosario Fernandes'),finish:PH('1720799359333-974848b7dd8b','Rosario Fernandes'),
-trophy:PH('1578269174936-2709b6aeb913','Giorgio Trovato'),hall:PH('1695131497815-931e70a5d8bc','Michael Ali'),concert:PH('1793104842994-4323e9cb90f0','Sasha Lerkhbaum'),choir:PH('1593678779327-f3c098ca0230','John Onaeko'),
-huddle:PH('1538352886333-5233ad94cb8b','Jeffrey F Lin'),sticks:PH('1734159319354-b9ead78dd441','Lea Panaino'),lineout:PH('1613332331877-8a47030be80b','Philippa Rose-Tite'),tackle:PH('flagged/photo-1552803516-06cc17c06ab3','Bj Pearce'),boots:PH('1676972523246-2ff4125551fb','Angel Arcalle'),
-grad1:PH('1762508639460-c60fa63a03fa','Sipho Ngondo'),grad2:PH('1789699374188-95f08e9dd363','Version Lens'),grad3:PH('1789699298586-86805268ec59','Version Lens'),caps:PH('1541339907198-e08756dedf3f','Pang Yuhao'),gowns:PH('1590012314607-cda9d9b699ae','Joshua Hoehne'),
-class1:PH('1612229693210-30e16029c415','Heather Suggitt'),class2:PH('1617056239820-8ce90ba48193','Abubakar Balogun'),class3:PH('1706117386176-e0eab81b9abc','Joseph Agboola'),class4:PH('1617057119499-aea7d3eaef02','Abubakar Balogun')};
+const PH=(id,tall)=>({id,tall,src:w=>src(id,`fit=crop&crop=faces,entropy&w=${w}&h=${Math.round(tall?w*1.4:w*.7)}&q=72`),full:w=>src(id,`fit=max&w=${w}&q=78`)});
+const IMG={family:PH('1786926274332-9864f14cf55d'),lerato:PH('1729691031378-d63d7e81bb38',1),sipho:PH('1695131497209-a38aeace9b9a'),trophy:PH('1578269174936-2709b6aeb913'),hall:PH('1695131497815-931e70a5d8bc'),
+line:PH('1613332331877-8a47030be80b',1),
+carry:PH('1709372349201-3c0cdd6a4eed'),
+fend:PH('1613425295165-dc4a15a98bbf'),
+pickup:PH('1613332331768-5041274064fa'),
+ruck:PH('flagged/photo-1552803516-06cc17c06ab3'),
+maul:PH('flagged/photo-1552803516-2c5e71dad4d3'),
+huddle:PH('1643130083953-a34f369b612a'),
+race:PH('1700914299961-d8f91559d85d'),
+finish:PH('1720799359333-974848b7dd8b'),
+hug:PH('1646743934941-d5808d1fd351',1),
+fun1:PH('1791035526063-bcafe85861d9',1),
+fun2:PH('1791035579650-5c2da8187601',1),
+fun3:PH('1791034347509-6ef18fde9702'),
+fun4:PH('1764791485255-39c3d07bf243'),
+fun5:PH('1763639700458-38a0fd25335d',1),
+choir1:PH('1793104842657-3c6eacf0b975'),
+choir2:PH('1793104843261-97effe0e2fab'),
+choir3:PH('1793104843484-23855813e7a4'),
+choir4:PH('1793104843784-c29540e2a151',1),
+choir5:PH('1793104843226-3c058f585219',1),
+choir6:PH('1793104842523-a056f529ae6b'),
+choir7:PH('1793104843079-c39b568c7fce',1),
+toss:PH('1570897234456-a6d0a709574f',1),
+party:PH('1796517573895-ef13195afdfb'),
+gradr1:PH('1628198661856-102874fb9d82'),
+gradr2:PH('1789699374188-95f08e9dd363',1),
+gradr3:PH('1789699298586-86805268ec59',1),
+hats:PH('1635038726688-6c5d78b6d0ef'),
+mates1:PH('1632215865645-3efa9af21424'),
+mates2:PH('1548102268-3d7dc56b01e1'),
+class1:PH('1551241681-2aae145af5df'),
+class2:PH('1567057419565-4349c49d8a04'),
+class3:PH('1473649085228-583485e6e4d7'),
+girl:PH('1783379592903-ba36d4156750',1),
+crowd:PH('1687794504223-8bdc02e25ef6'),
+hockey2:PH('1734159319354-b9ead78dd441'),
+hockey3:PH('1734158756511-56a9dd003eba'),
+hockey4:PH('1680010090687-6a5e4fe855b8')};
 const PIC=(id,w=480)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&crop=faces,center&w=${w}&h=${w}&q=70`;
 const TEACH={
 pillay:{img:'1774437678715-fb40846dc252',help:'Tue and Thu · 13:00',about:'I\'ve taught maths at Ridgeview for eleven years. My favourite moment is when a problem that looked impossible suddenly makes sense. Ask me anything, twice if you need to.'},
@@ -105,24 +138,26 @@ const KIDS=[{id:'lerato',name:'Lerato',grade:'Grade 11 · 11B',data:SCHOOL,att:[
 const FAMILY={fees:{owe:1850,rows:[['Term 4 · Lerato',1250],['Term 4 · Sipho',1100],['Paid 15 Oct',-500]],ref:'DLAMINI0417'},hero:'family',
 awards:[{k:'lerato',t:'Top 3 in Grade 11 English',d:'Term 3, 2026'},{k:'sipho',t:'Best Technology project',d:'Term 2, 2026'},{k:'lerato',t:'Academic colours',d:'Prize-giving 2025'}],
 albums:[
-{cat:'events',k:['lerato','sipho'],t:'Sports day',d:dt(2026,10,16),place:'Ridgeview sports field',imgs:['race','finish']},
-{cat:'events',k:['lerato'],t:'Prize-giving evening',d:dt(2025,11,28),place:'School hall',imgs:['hall','trophy']},
-{cat:'events',k:['sipho'],t:'Grade 5 fun day',d:dt(2022,9,16),place:'Witpoort Primary',imgs:['class1','class4']},
-{cat:'events',k:['lerato'],t:'Grade 4 fun day',d:dt(2019,9,13),place:'Witpoort Primary',imgs:['class2','class1','class3']},
-{cat:'grad',k:['sipho'],t:'Grade 7 graduation',d:dt(2024,11,27),place:'Witpoort Primary',imgs:['caps','gowns']},
-{cat:'grad',k:['lerato'],t:'Grade 7 graduation',d:dt(2022,11,25),place:'Witpoort Primary',imgs:['gowns']},
-{cat:'grad',k:['lerato'],t:'Grade R graduation',d:dt(2015,11,27),place:'Witpoort Primary',imgs:['grad1','grad2','grad3']},
-{cat:'extra',k:['lerato'],t:'Choir · Spring concert',d:dt(2026,9,12),place:'School hall',imgs:['concert','choir']},
-{cat:'extra',k:['lerato'],t:'Hockey · 1st team vs St Mary\'s',d:dt(2026,8,9),place:'St Mary\'s (away)',imgs:['huddle','sticks']},
-{cat:'extra',k:['sipho'],t:'Rugby · U14 festival',d:dt(2026,5,2),place:'Ridgeview (home)',imgs:['tackle','lineout']},
-{cat:'extra',k:['sipho'],t:'Rugby · U14A vs Waterkloof',d:dt(2026,3,14),place:'Waterkloof (away)',imgs:['boots']}]};
+{cat:'events',k:['lerato','sipho'],t:'Sports day',d:dt(2026,10,16),place:'Ridgeview sports field',imgs:['race','finish','hug']},
+{cat:'events',k:['lerato','sipho'],t:'First day of school',d:dt(2026,1,14),place:'Ridgeview High',imgs:['mates1','class1','girl']},
+{cat:'events',k:['lerato'],t:'Prize-giving evening',d:dt(2025,11,28),place:'School hall',imgs:['hall','trophy','crowd']},
+{cat:'events',k:['sipho'],t:'Grade 7 class photos',d:dt(2024,8,22),place:'Witpoort Primary',imgs:['mates2','class2','class3']},
+{cat:'events',k:['sipho'],t:'Grade 5 fun day',d:dt(2022,9,16),place:'Witpoort Primary',imgs:['fun3','fun2','fun5']},
+{cat:'events',k:['lerato'],t:'Grade 4 fun day',d:dt(2019,9,13),place:'Witpoort Primary',imgs:['fun4','fun1','fun2','fun3']},
+{cat:'grad',k:['sipho'],t:'Grade 7 graduation',d:dt(2024,11,27),place:'Witpoort Primary',imgs:['party','hats']},
+{cat:'grad',k:['lerato'],t:'Grade 7 graduation',d:dt(2022,11,25),place:'Witpoort Primary',imgs:['toss','hats']},
+{cat:'grad',k:['lerato'],t:'Grade R graduation',d:dt(2015,11,27),place:'Witpoort Primary',imgs:['gradr1','gradr2','gradr3']},
+{cat:'extra',act:'Choir',k:['lerato'],t:'Spring concert',d:dt(2026,9,12),place:'School hall',imgs:['choir1','choir5','choir4','choir2','choir3','choir7','choir6']},
+{cat:'extra',act:'Hockey',k:['lerato'],t:'1st team vs St Mary\'s',d:dt(2026,8,9),place:'St Mary\'s (away)',imgs:['hockey2','hockey4','hockey3']},
+{cat:'extra',act:'Rugby',k:['sipho'],t:'U14 festival',d:dt(2026,5,2),place:'Ridgeview (home)',imgs:['huddle','line','fend','pickup']},
+{cat:'extra',act:'Rugby',k:['sipho'],t:'U14A vs Waterkloof',d:dt(2026,3,14),place:'Waterkloof (away)',imgs:['maul','ruck','carry']}]};
 const CATS={events:'Events',grad:'Graduations',extra:'Extracurricular'};
 
 let P=store.get('who','parent')==='parent'?'parent':'learner';
 let D=SCHOOL;
 const SEEDPAY=[{id:'P-1056',what:'Athletics club · Sipho',amt:120,when:'Today 08:12',status:'pending'},{id:'P-1055',what:'Maths set',kid:'sipho',amt:65,when:'Sat 31 Oct',status:'failed',note:'The bank declined the card. No money was taken.'},{id:'P-1051',what:'Chicken wrap, Orange juice',kid:'lerato',amt:50,when:'Fri 30 Oct',status:'paid'},{id:'P-1048',what:'Black pens, pack of 5',kid:'sipho',amt:25,when:'Tue 27 Oct',status:'paid'},{id:'P-1042',what:'School fees · Term 4',amt:500,when:'15 Oct',status:'paid'},{id:'P-1040',what:'Exam pad',kid:'lerato',amt:35,when:'14 Oct',status:'paid'}];
 const SEEDASK=[{id:'RQ-SEED1',kid:'sipho',what:'Rugby pin, Crest socks (size 6–8)',lines:[['Rugby pin',35],['Crest socks (size 6–8)',75]],amt:110,cafe:false,at:'Today 07:50',status:'waiting'}];
-const S={ctab:{},topic:{},quiz:{},kid:P==='learner'?store.get('who','parent'):store.get('kid','lerato'),home:store.get('home',''),pins:store.get('pins',{parent:'2468',lerato:'1111',sipho:'2222'}),signin:store.get('signin',{}),asks:store.get('asks',SEEDASK),m:{},cart:{},size:{},cname:{},slot:0,shopc:null,fav:store.get('fav',[]),calf:'all',sub:store.get('subs',{}),ext:store.get('ext',{}),req:store.get('req',[]),set:store.get('set',{app:true,email:true,wa:true,sms:false,digest:true,lowdata:false,calm:false}),read:store.get('read',false),pay:store.get('pay5',SEEDPAY),paid:store.get('paid',{}),docs:store.get('docs',{}),feesPaid:store.get('feesPaid',0),forms:store.get('forms',{}),med:store.get('med',null),pick:store.get('pick',null),reports:store.get('reports',{})};
+const S={ctab:{},topic:{},quiz:{},kid:P==='learner'?store.get('who','parent'):store.get('kid','lerato'),home:store.get('home',''),last:store.get('who','parent'),pins:store.get('pins',{parent:'2468',lerato:'1111',sipho:'2222'}),signin:store.get('signin',{}),asks:store.get('asks',SEEDASK),m:{},cart:{},size:{},cname:{},slot:0,shopc:null,fav:store.get('fav',[]),calf:'all',sub:store.get('subs',{}),ext:store.get('ext',{}),req:store.get('req',[]),set:store.get('set',{app:true,email:true,wa:true,sms:false,digest:true,lowdata:false,calm:false}),read:store.get('read',false),pay:store.get('pay5',SEEDPAY),paid:store.get('paid',{}),docs:store.get('docs',{}),feesPaid:store.get('feesPaid',0),forms:store.get('forms',{}),med:store.get('med',null),pick:store.get('pick',null),reports:store.get('reports',{})};
 const save=()=>{store.set('subs',S.sub);store.set('ext',S.ext);store.set('req',S.req);store.set('set',S.set);store.set('read',S.read);store.set('pay5',S.pay);store.set('asks',S.asks);store.set('paid',S.paid);store.set('docs',S.docs);store.set('feesPaid',S.feesPaid);store.set('forms',S.forms);store.set('med',S.med);store.set('pick',S.pick);store.set('reports',S.reports)};
 const C=id=>D.courses.find(c=>c.id===id);
 const cname=c=>c.short||c.name;
@@ -359,27 +394,26 @@ App.acts.sup=a=>{const k=a.dataset.k;const add=(t,s)=>{S.req.unshift({t,s,d:fdat
 if(k==='extra'){modal(`${dlgHead('Book a class')}<form class="form" id="bkf"><label class="f">Subject<select class="in"><option>Mathematics</option><option>Physical Sciences</option></select></label><label class="f">Day<select class="in"><option>Wed 4 Nov · 14:30</option><option>Wed 11 Nov · 14:30</option></select></label><button class="btn pri" type="submit">Book</button></form>`);$('#bkf').addEventListener('submit',e=>{e.preventDefault();add('Extra lesson booked','Booked')});return}};
 
 const starB=`<span class="star" role="img" aria-label="Top performer">${ic('star')}</span>`;
-const phead=(img,name,sub,star,label,set=true)=>`<div class="phead"><span class="pav"><img src="${IMG[img].src(480)}" alt="${esc(name)}">${star?starB:''}</span><div class="grow"><h1>${esc(name)}</h1><p>${esc(sub)}</p>${label?`<p class="small" style="color:var(--gold-text);font-weight:600;margin-top:4px">${esc(label)}</p>`:''}</div>${set?`<a class="btn" href="#settings" data-g="prof-settings" aria-label="Settings">${ic('gear','sm')}<span class="hide-s">Settings</span></a>`:''}</div>`;
+const phead=(img,name,sub,star,label,set=true)=>`<header class="hero"><img src="${IMG[img].src(1000)}" alt="${esc(name)}">${set?`<a class="hgear" href="#settings" data-g="prof-settings" aria-label="Settings">${ic('gear')}</a>`:''}<div><h1>${esc(name)}</h1><p>${esc(sub)}</p>${label?`<span class="hstar">${ic('star','sm')}${esc(label)}</span>`:''}</div></header>`;
 const albums=()=>FAMILY.albums.filter(x=>x.k.includes(S.kid)).sort((a,b)=>b.d-a.d);
 const aday=d=>fdate(d)+' '+d.getFullYear();
-const gallery=()=>{const as=albums();return `${FAMILY.awards.some(x=>x.k===S.kid)?`<section class="home-sec"><div class="sh"><h2>Awards</h2></div><div class="awards" data-g="prof-awards">${FAMILY.awards.map((x,i)=>x.k===S.kid?`<button class="aw" data-act="cert" data-i="${i}">${ic('award')}<b>${esc(x.t)}</b><small>${esc(x.d)}</small></button>`:'').join('')}</div></section>`:''}
-<section class="home-sec" data-g="prof-moments"><div class="sh"><h2>Gallery</h2><a href="#gallery">See all</a></div><div class="cats">${Object.entries(CATS).map(([k,v])=>{const ph=as.filter(x=>x.cat===k).flatMap(x=>x.imgs);return `<a class="catc" href="#gallery-${k}" data-g="gal-${k}"><span class="collage c${Math.min(3,ph.length)}">${ph.slice(0,3).map((p,i)=>`<img src="${IMG[p].src(i?240:600)}" alt="" loading="lazy">`).join('')}</span><b>${v}</b><small>${ph.length} ${ph.length===1?'photo':'photos'}</small></a>`}).join('')}</div></section>`};
+const mem=(h,im,t,n)=>`<a class="mem" href="#gallery-${h}" data-g="gal-${h}"><img src="${IMG[im].full(700)}" alt=""><span><b>${t}</b><small>${n} ${n===1?'photo':'photos'}</small></span></a>`;
+const gallery=()=>{const as=albums(),favs=as.flatMap(x=>x.imgs).filter(p=>S.fav.includes(p)),cats=Object.entries(CATS).map(([k,v])=>[k,as.filter(x=>x.cat===k).flatMap(x=>x.imgs),v]);if(favs.length)cats.push(['fav',favs,'Favourites']);
+return `<div class="mems aws">${FAMILY.awards.map((x,i)=>x.k===S.kid?`<button class="aw" data-act="cert" data-i="${i}">${ic('award')}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></button>`:'').join('')}</div><div class="mems" data-g="prof-moments">${cats.map(([k,ph,v])=>mem(k,ph[0],v,ph.length)).join('')}</div>`};
 App.acts.cert=a=>{const x=FAMILY.awards[+a.dataset.i],p=D.person;modal(`<div class="cert"><button class="iconbtn" data-act="close" aria-label="Close">${ic('x')}</button><svg viewBox="0 0 40 48" aria-hidden="true"><use href="#a-crest"/></svg><small>Ridgeview High School</small><h2>${esc(p.first+' '+p.last)}</h2><p>${esc(x.t)}</p><small>${esc(x.d)}</small><i>Principal</i></div>`)};
-R.gallery=k=>{App.title='Gallery';App.cur='profile';const f=k==='fav'||CATS[k]?k:'all',as=albums(),fav=x=>S.fav.includes(x);
-S.gitems=as.filter(x=>f==='all'||f==='fav'||x.cat===f).flatMap(x=>x.imgs.filter(p=>f!=='fav'||fav(p)).map(p=>({p,x})));
-const shot=(g,i)=>`<button class="shot" data-act="photo" data-i="${i}" aria-label="${esc(g.x.t)}"><img src="${IMG[g.p].src(800)}" alt="" loading="lazy">${fav(g.p)?ic('heart','sm'):''}</button>`;
-const items=S.gitems.map((g,i)=>[g,i]);
-return `<div class="crumbs"><a href="#profile">Profile</a>${ic('right','sm')}<span>Gallery</span></div>${kidBar()}<div class="head"><div><h1>Gallery</h1></div></div>
-<div class="gtabs">${[['all','All'],...Object.entries(CATS),['fav','Favourites']].map(([c,v])=>`<a class="chip ${f===c?'on':''}" href="#gallery${c==='all'?'':'-'+c}" ${f===c?'aria-current="page"':''}>${v}</a>`).join('')}</div>
-${f==='fav'?(items.length?`<div class="mosaic many">${items.map(([g,i])=>shot(g,i)).join('')}</div>`:`<div class="empty">${ic('heart')}<p>No favourites yet</p></div>`):as.filter(x=>f==='all'||x.cat===f).map(x=>{const l=items.filter(([g])=>g.x===x);return `<section class="album"><header><div><h2>${esc(x.t)}</h2><p>${aday(x.d)} · ${esc(x.place)}</p></div><span>${l.length}</span></header><div class="mosaic m${l.length}">${l.map(([g,i])=>shot(g,i)).join('')}</div></section>`}).join('')}`};
+R.gallery=k=>{const fav=k==='fav';if(!fav&&!CATS[k])k='events';App.title=fav?'Favourites':CATS[k];App.cur='profile';const as=albums().filter(x=>fav||x.cat===k);
+const groups=fav?[['',as]]:k==='extra'?[...new Set(as.map(x=>x.act))].map(a=>[a,as.filter(x=>x.act===a)]):[['',as]];
+S.gitems=[];const shot=(p,x)=>{S.gitems.push({p,x});return `<button class="shot ${IMG[p].tall?'tall':''}" data-act="photo" data-i="${S.gitems.length-1}" aria-label="${esc(x.t)}"><img src="${IMG[p].full(700)}" alt="" loading="lazy">${S.fav.includes(p)?ic('heart','sm'):''}</button>`};
+const body=fav?`<div class="wall">${as.flatMap(x=>x.imgs.filter(p=>S.fav.includes(p)).map(p=>shot(p,x))).join('')||'<p class="muted">No favourites yet</p>'}</div>`:groups.map(([g,l])=>`<section class="gsec">${g?`<h2 class="gact">${g}</h2>`:''}${l.map(x=>`<section class="album"><header><h3>${esc(x.t)}</h3><p>${aday(x.d)} · ${esc(x.place)}</p></header>${shot(x.imgs[0],x).replace('class="shot','class="lead shot')}<div class="wall">${x.imgs.slice(1).map(p=>shot(p,x)).join('')}</div></section>`).join('')}</section>`).join('');
+return `<a class="gback" href="#profile">${ic('left','sm')} ${P==='parent'?esc(kid().name):'Profile'}</a><h1 class="gtitle">${App.title}</h1>${body}`};
 App.acts.photo=a=>{const l=S.gitems;let i=+a.dataset.i,dirty=0;
 const el=modal(`<header><span id="lbn"></span><button class="iconbtn" id="lbf" aria-label="Favourite">${ic('heart')}</button><button class="iconbtn" data-act="close" aria-label="Close">${ic('x')}</button></header>
-<div class="lbt" tabindex="0">${l.map((g,n)=>`<figure><img src="${IMG[g.p].full(Math.abs(n-i)<2?1600:720)}" ${Math.abs(n-i)<2?'':'loading="lazy"'} alt="${esc(g.x.t)}"></figure>`).join('')}</div>
+<div class="lbt" tabindex="0">${l.map((g,n)=>`<figure><img src="${IMG[g.p].full(1600)}" ${Math.abs(n-i)<2?'':'loading="lazy"'} alt="${esc(g.x.t)}"></figure>`).join('')}</div>
 <button class="lba prev" aria-label="Previous photo">${ic('left')}</button><button class="lba next" aria-label="Next photo">${ic('right')}</button>
-<footer><b id="lbh"></b><p id="lbp"></p><small id="lbc"></small><div class="lbs">${l.map((g,n)=>`<button data-n="${n}" aria-label="Photo ${n+1}"><img src="${IMG[g.p].src(160)}" alt="" loading="lazy"></button>`).join('')}</div></footer>`,{cls:'lb'});
+<footer><b id="lbh"></b><p id="lbp"></p><div class="lbs">${l.map((g,n)=>`<button data-n="${n}" aria-label="Photo ${n+1}"><img src="${IMG[g.p].src(160)}" alt="" loading="lazy"></button>`).join('')}</div></footer>`,{cls:'lb'});
 el.setAttribute('aria-label','Photo viewer');
 const t=$('.lbt',el),go=(n,b='smooth')=>t.scrollTo({left:Math.max(0,Math.min(l.length-1,n))*t.clientWidth,behavior:calm()?'auto':b});
-const show=()=>{const g=l[i],on=S.fav.includes(g.p);$('#lbn',el).textContent=`${i+1} of ${l.length}`;$('#lbh',el).textContent=g.x.t;$('#lbp',el).textContent=`${aday(g.x.d)} · ${g.x.place}`;$('#lbc',el).textContent=`Photo: ${IMG[g.p].who}`;$('#lbf',el).classList.toggle('on',on);$('#lbf',el).setAttribute('aria-pressed',on);$('.prev',el).disabled=!i;$('.next',el).disabled=i===l.length-1;
+const show=()=>{const g=l[i],on=S.fav.includes(g.p);$('#lbn',el).textContent=`${i+1} of ${l.length}`;$('#lbh',el).textContent=g.x.t;$('#lbp',el).textContent=`${aday(g.x.d)} · ${g.x.place}`;$('#lbf',el).classList.toggle('on',on);$('#lbf',el).setAttribute('aria-pressed',on);$('.prev',el).disabled=!i;$('.next',el).disabled=i===l.length-1;
 const s=$('.lbs',el);$$('button',s).forEach((b,n)=>b.classList.toggle('on',n===i));const c=s.children[i];s.scrollTo({left:c.offsetLeft-s.clientWidth/2+c.offsetWidth/2,behavior:calm()?'auto':'smooth'})};
 t.addEventListener('scroll',()=>{const n=Math.round(t.scrollLeft/t.clientWidth);if(n!==i&&l[n]){i=n;show()}},{passive:true});
 $('.prev',el).onclick=()=>go(i-1);$('.next',el).onclick=()=>go(i+1);
@@ -657,27 +691,25 @@ else{L=payLog().filter(r=>r.when.startsWith('Today')).map(r=>['bag','Paid: '+r.w
 drawer(`<div class="dh"><h2>Notifications</h2><button class="iconbtn" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="db"><div class="list">${L.map(n=>`<a class="row" href="#${n[3]}" data-act="see" data-v="${n[4]||''}"><span class="tile">${ic(n[0])}</span><span class="grow"><span class="t">${esc(n[1])}</span><span class="s">${esc(n[2])}</span></span></a>`).join('')}</div></div>`)};
 App.acts.me=()=>{const p=P==='parent'?{n:'Naledi Dlamini',s:'Parent · Ridgeview High'}:{n:D.person.first+' '+D.person.last,s:D.person.inst};modal(`${dlgHead(p.n,p.s)}<div class="list">${P==='parent'?`<a class="row" href="#family">${ic('users')}<span class="grow">Family</span>${ic('right','sm')}</a>`:`<a class="row" href="#profile">${ic('user')}<span class="grow">Profile</span>${ic('right','sm')}</a>`}<a class="row" href="#downloads" data-g="me-downloads">${ic('download')}<span class="grow">Downloads</span>${ic('right','sm')}</a><a class="row" href="#settings">${ic('gear')}<span class="grow">Settings</span>${ic('right','sm')}</a><button class="row" data-act="persona">${ic('users')}<span class="grow">Switch profile</span>${ic('right','sm')}</button><button class="row" data-act="signout">${ic('lock')}<span class="grow">Sign out</span>${ic('right','sm')}</button></div>`)};
 
-const qr=()=>{let r='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%14<7&&y%14<7)&&!((x%14===1||x%14===5)&&(y%14>0&&y%14<6))&&!((y%14===1||y%14===5)&&(x%14>0&&x%14<6))||((x%14>=2&&x%14<=4)&&(y%14>=2&&y%14<=4))):((x*7+y*13+x*y)%5<2);if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-1 -1 23 23" width="150" height="150" aria-label="QR code to scan with your authenticator app" style="background:#fff;border-radius:10px"><g fill="#111">${r}</g></svg>`};
 const PARENT={id:'parent',name:'Naledi',email:'naledi.dlamini@gmail.com',hint:'na••••@gmail.com'};
 const who=()=>P==='parent'?'parent':S.kid;
 const nameOf=id=>id==='parent'?PARENT.name:KIDS.find(k=>k.id===id).name;
 const canSign=k=>S.signin[k.id]!==false;
 const pinOk=(id,v)=>v===S.pins[id]||v===S.pins.parent;
 const avatar=id=>id==='parent'?'<span class="pfa">ND</span>':`<span class="pfa">${face(KIDS.find(k=>k.id===id),240)}</span>`;
-function enterAs(id){P=id==='parent'?'parent':'learner';if(P==='learner')S.kid=id;S.reveal=false;S.ctab={};store.set('who',id);sessionStorage.setItem('lantern.in',id);Guide.stop();closeLayer(true);boot();$('#gate').remove();document.body.style.overflow='';if(location.hash.slice(1)==='home')App.render();else location.hash='home'}
+function enterAs(id){P=id==='parent'?'parent':'learner';if(P==='learner')S.kid=id;S.reveal=false;S.ctab={};S.last=id;store.set('who',id);sessionStorage.setItem('lantern.in',id);Guide.stop();closeLayer(true);boot();$('#gate').remove();document.body.style.overflow='';if(location.hash.slice(1)==='home')App.render();else location.hash='home'}
 function gate(){let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';g.className='gate';document.body.append(g)}document.body.style.overflow='hidden';sessionStorage.removeItem('lantern.in');
-const card=html=>{g.onkeydown=null;g.innerHTML=`<div class="gbox"><div class="brand" style="margin-bottom:22px"><div class="mark">${ic('logo')}</div><div><b>Ridgeview High</b><span>Lantern</span></div></div>${html}</div>`};
-const signIn=()=>{card(`<h1>Family sign-in</h1><form class="form" id="g1" style="margin-top:18px"><label class="f">Parent's email<input class="in" type="email" value="${PARENT.email}" autocomplete="off" required></label><label class="f">Password<input class="in" type="password" placeholder="Any password works in the demo" required autocomplete="off"></label><button class="btn pri" type="submit">Continue</button><button class="btn ghost" type="button" id="gkid">Use a school email</button></form>`);$('#gkid').onclick=school;$('#g1').addEventListener('submit',e=>{e.preventDefault();twoStep()})};
-const school=()=>{card(`<h1>School email</h1><form class="form" id="g1" style="margin-top:18px"><label class="f">Child's school email<input class="in" type="email" id="gmail" value="${KIDS[0].data.person.email}" autocomplete="off" required></label><button class="btn pri" type="submit">Continue</button><button class="btn ghost" type="button" id="gback">Back</button></form>`);$('#gback').onclick=signIn;$('#g1').addEventListener('submit',e=>{e.preventDefault();const k=KIDS.find(x=>x.data.person.email===$('#gmail').value.trim().toLowerCase());if(!k){toast('No child has that email','alert');return}if(!canSign(k)){toast('Ask a parent to switch on your sign-in','alert');return}code('email',k.id)})};
-const twoStep=()=>{card(`<h1>Two-step check</h1><div class="list" style="margin-top:18px"><button class="row" data-m="app">${ic('shield')}<span class="grow"><span class="t">Authenticator app</span><span class="s">Google or Microsoft Authenticator</span></span><span class="pill ok">Recommended</span></button><button class="row" data-m="email">${ic('send')}<span class="grow"><span class="t">Email code</span><span class="s">${PARENT.hint}</span></span>${ic('right','sm')}</button></div>`);$$('#gate [data-m]').forEach(b=>b.onclick=()=>code(b.dataset.m,'all'))};
-const code=(m,home)=>{card(`<h1>${m==='app'?'Authenticator app':home==='all'?'Check your email':'Ask your parent'}</h1>${m==='app'?`<div style="display:grid;justify-items:center;gap:10px;margin-top:16px;text-align:center">${qr()}<p class="small muted">First time? Scan this with your authenticator app. After that, just open the app.</p></div>`:`<p class="muted" style="margin-top:6px">Code sent to ${PARENT.hint}</p>`}<form class="form" id="g3" style="margin-top:18px"><label class="f">6-digit code<input class="in num" id="gcode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="Any 6 digits" autocomplete="one-time-code" style="font-size:22px;letter-spacing:.3em"></label><button class="btn pri" type="submit">Verify</button><button class="btn ghost" type="button" id="gback">Back</button></form>`);$('#gback').onclick=home==='all'?twoStep:school;$('#gcode').focus();$('#g3').addEventListener('submit',e=>{e.preventDefault();S.home=home;store.set('home',home);start()})};
-const pick=()=>{card(`<h1>Who's this?</h1><div class="profs">${['parent',...KIDS.filter(canSign).map(k=>k.id)].map(id=>`<button data-who="${id}">${avatar(id)}<b>${nameOf(id)}</b><small>${id==='parent'?'Parent':KIDS.find(k=>k.id===id).grade.split(' · ')[0]}</small></button>`).join('')}</div>`);$$('#gate [data-who]').forEach(b=>b.onclick=()=>pin(b.dataset.who))};
-const pin=id=>{let v='';card(`<div class="pinpad">${avatar(id)}<h1>${nameOf(id)}</h1><div class="pdots" role="status" aria-label="PIN, 0 of 4 digits">${'<i></i>'.repeat(4)}</div><p class="pmsg">Demo PIN ${S.pins[id]}</p><div class="pkeys">${[1,2,3,4,5,6,7,8,9,'','0','x'].map(k=>k===''?`<button data-b aria-label="${S.home==='all'?'Choose someone else':'Sign out'}">${ic(S.home==='all'?'users':'left')}</button>`:k==='x'?`<button data-k="x" aria-label="Delete">⌫</button>`:`<button data-k="${k}">${k}</button>`).join('')}</div></div>`);
-const dots=$('.pdots',g),press=k=>{if(k==='x')v=v.slice(0,-1);else if(v.length<4)v+=k;$$('i',dots).forEach((d,i)=>d.classList.toggle('on',i<v.length));dots.setAttribute('aria-label',`PIN, ${v.length} of 4 digits`);if(v.length<4)return;if(pinOk(id,v)){enterAs(id);return}v='';const m=$('.pmsg',g);m.textContent='Wrong PIN';m.classList.add('bad');dots.classList.remove('no');void dots.offsetWidth;dots.classList.add('no');$$('i',dots).forEach(d=>d.classList.remove('on'))};
-$$('[data-k]',g).forEach(b=>b.onclick=()=>press(b.dataset.k));$('[data-b]',g).onclick=S.home==='all'?pick:App.acts.signout;
-g.onkeydown=e=>{if(/^\d$/.test(e.key))press(e.key);if(e.key==='Backspace')press('x')};$('[data-k]',g).focus({preventScroll:true})};
-const start=()=>!S.home?signIn():S.home==='all'?pick():pin(S.home);
-start()}
+const card=html=>{g.onkeydown=null;g.innerHTML=`<div class="gbox"><div class="mark">${ic('logo')}</div>${html}</div>`};
+const email=()=>{card(`<h1>Ridgeview High</h1><form class="form" id="g1"><input class="in" type="email" id="gmail" value="${PARENT.email}" aria-label="Email" autocomplete="email" required><button class="btn pri" type="submit">Continue</button></form>`);$('#g1').addEventListener('submit',e=>{e.preventDefault();const m=$('#gmail').value.trim().toLowerCase(),k=KIDS.find(x=>x.data.person.email===m);if(k&&!canSign(k)){toast('Ask a parent to switch on your sign-in','alert');return}code(k?k.id:'all')})};
+const code=home=>{card(`<h1>Enter the code</h1><p class="muted">Sent to ${home==='all'?PARENT.hint:'your parent'}</p><form class="form" id="g3"><input class="in num gcode" id="gcode" inputmode="numeric" maxlength="6" placeholder="Any 6 digits" aria-label="6-digit code" autocomplete="one-time-code"></form><button class="btn ghost" id="gback">Back</button>`);$('#gback').onclick=email;$('#g3').onsubmit=e=>e.preventDefault();$('#gcode').focus();$('#gcode').oninput=e=>{if(/^\d{6}$/.test(e.target.value)){S.home=home;store.set('home',home);unlock()}}};
+const unlock=()=>{const list=S.home==='all'?['parent',...KIDS.filter(canSign).map(k=>k.id)]:[S.home];let id=list.includes(S.last)?S.last:list[0],v='';
+card(`<div class="faces">${list.map(x=>`<button data-who="${x}">${avatar(x)}<b>${nameOf(x)}</b></button>`).join('')}</div><div class="pdots" role="status">${'<i></i>'.repeat(4)}</div><p class="pmsg"></p><div class="pkeys">${[1,2,3,4,5,6,7,8,9,'','0','x'].map(k=>k===''?'<span></span>':k==='x'?'<button data-k="x" aria-label="Delete">⌫</button>':`<button data-k="${k}">${k}</button>`).join('')}</div>`);
+const dots=$('.pdots',g),msg=$('.pmsg',g),show=()=>{$$('i',dots).forEach((d,i)=>d.classList.toggle('on',i<v.length));dots.setAttribute('aria-label',`PIN, ${v.length} of 4 digits`)};
+const choose=x=>{id=x;v='';show();msg.textContent='Demo PIN '+S.pins[id];msg.classList.remove('bad');$$('.faces button',g).forEach(b=>{const on=b.dataset.who===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+const press=k=>{if(k==='x')v=v.slice(0,-1);else if(v.length<4)v+=k;show();if(v.length<4)return;if(pinOk(id,v)){enterAs(id);return}v='';msg.textContent='Wrong PIN';msg.classList.add('bad');dots.classList.remove('no');void dots.offsetWidth;dots.classList.add('no');show()};
+$$('.faces button',g).forEach(b=>b.onclick=()=>choose(b.dataset.who));$$('[data-k]',g).forEach(b=>b.onclick=()=>press(b.dataset.k));
+g.onkeydown=e=>{if(/^\d$/.test(e.key))press(e.key);if(e.key==='Backspace')press('x')};choose(id);$('[data-k]',g).focus({preventScroll:true})};
+S.home?unlock():email()}
 App.acts.persona=()=>{closeLayer(true);Guide.stop();gate()};
 App.acts.signout=()=>{S.home='';store.set('home','');closeLayer(true);Guide.stop();gate()};
 const pinCard=()=>`<section class="card" data-g="set-pins"><h2>PINs and sign-in</h2><div class="list" style="margin-top:8px"><div class="row"><span class="grow"><span class="t">${PARENT.name}</span><span class="s">Opens every profile</span></span><button class="btn sm" data-act="pinset" data-id="parent">Change PIN</button></div>${KIDS.map(k=>`<div class="row"><span class="grow"><span class="t">${esc(k.name)}</span><span class="s" style="overflow-wrap:anywhere">${esc(k.data.person.email)}</span></span>${canSign(k)?`<button class="btn sm" data-act="pinset" data-id="${k.id}">Change PIN</button>`:''}<input type="checkbox" class="sw" aria-label="${esc(k.name)} can sign in" data-chg="signin" data-id="${k.id}" ${canSign(k)?'checked':''}></div>`).join('')}</div></section>`;
