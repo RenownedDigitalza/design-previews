@@ -37,6 +37,8 @@ zap:"M13 2 3 14h8l-1 8 10-12h-8z",
 edit:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",
 grip:"M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01",
 plus:"M12 5v14M5 12h14",
+minus:"M5 12h14",
+life:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.9 4.9l4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3",
 eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
 lock:"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
 send:"M22 2 11 13M22 2l-7 20-4-9-9-4z",
@@ -180,6 +182,7 @@ out.querySelector('#gp-show').addEventListener('click',()=>{closeLayer(true);thi
 out.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>this.show(d,b.dataset.c,alts,viaAI)));
 out.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>this.show(this.dests.find(x=>x.id===b.dataset.dest),ctx)))},
 run(d,c){
+App.cfg.onGuide?.();
 if(location.hash.slice(1)!==(d.start||'home')&&d.start!==false){App.go(d.start||'home')}
 this.steps=d.steps(c);this.i=0;this.on=true;this.dest=d;this.ctxId=c;
 if(!this.ring){this.ring=document.createElement('div');this.ring.className='gp-ring';this.tip=document.createElement('div');this.tip.className='gp-tip';this.tip.setAttribute('role','status');document.body.append(this.ring,this.tip);
