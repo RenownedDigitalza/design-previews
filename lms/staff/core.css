@@ -444,9 +444,6 @@ a.urow:hover{background:var(--sunk);border-radius:12px}
 .bub.them{align-self:flex-start;background:var(--sunk)}
 .bub.held{background:var(--amber-soft);color:var(--ink)}
 .bub .xs{opacity:.75;margin-top:2px}
-.pinbox{max-width:360px;margin:40px auto;text-align:center}
-.pinbox .tile{margin:0 auto 14px;width:52px;height:52px;border-radius:16px}
-.pinbox form{margin-top:16px}
 .mates{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2px 20px}
 .mates div{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 @media (max-width:1100px){.lesson{grid-template-columns:minmax(0,1fr)}.lesson>.toc{display:none}.callay{grid-template-columns:minmax(0,1fr)}}
@@ -682,10 +679,6 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .kid .kav{width:64px;height:64px}
 .kav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .kpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.kids.pick{grid-template-columns:minmax(0,1fr);margin:18px 0 0}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);margin-top:18px}
-.seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:500;min-height:44px;border-radius:11px;cursor:pointer}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .shopcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px 0 22px;padding:3px}
 .shopcat{flex:1 0 58px;max-width:130px;display:grid;justify-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer}
 .shopcat>span{width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;background:radial-gradient(#fff,#e2eae6);display:grid;place-items:center;transition:box-shadow .2s var(--ease)}
@@ -805,3 +798,34 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .mrow .grow{flex:1}
 .promo.cafe{height:240px}
 .promo.cafe img{height:100%;min-height:0}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:18px 6px;margin:26px 0 6px}
+.profs button{display:grid;justify-items:center;gap:2px;border:0;background:none;padding:6px 0;font:inherit;color:inherit;cursor:pointer}
+.profs b{font-weight:600;margin-top:8px}
+.profs small{font-size:13px;color:var(--muted)}
+.pfa{width:88px;height:88px;border-radius:28px;overflow:hidden;display:grid;place-items:center;background:var(--em);color:#fff;font-size:28px;font-weight:600;transition:transform .2s var(--ease)}
+.pfa img{width:100%;height:100%;object-fit:cover}
+.profs button:active .pfa{transform:scale(.95)}
+.pinpad{display:grid;justify-items:center;text-align:center}
+.pinpad h1{margin-top:12px}
+.pdots{display:flex;gap:16px;margin:20px 0 10px}
+.pdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);transition:background .12s}
+.pdots i.on{background:var(--em);border-color:var(--em)}
+.pdots.no{animation:pno .35s}
+@keyframes pno{25%{translate:-8px}50%{translate:8px}75%{translate:-5px}}
+.pmsg{font-size:14px;color:var(--muted);min-height:21px}
+.pmsg.bad{color:var(--red);font-weight:600}
+.pkeys{display:grid;grid-template-columns:repeat(3,72px);gap:12px 18px;margin-top:16px}
+.pkeys button{height:64px;border:0;border-radius:22px;background:var(--sunk);color:var(--ink);font:inherit;font-size:24px;font-weight:500;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.pkeys button:active{background:var(--em-soft)}
+.pkeys button:not([data-k]),.pkeys [data-k=x]{background:none}
+.asks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.askc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px;border-radius:20px;background:var(--em-soft)}
+.askc img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.askc .grow{flex:1;min-width:0}
+.askc .grow>*{display:block}
+.askc b,.askc strong{font-weight:600}
+.askc small{color:var(--muted);font-size:13px}
+.askc .btnrow{flex-basis:100%}
+[data-g="my-orders"]{margin-bottom:30px}
+.home-sec[data-g="pay-asks"]{margin-bottom:22px}
+.ocode{font-size:20px;letter-spacing:.12em;font-weight:600;color:var(--em-text)}
