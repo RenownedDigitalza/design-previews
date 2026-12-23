@@ -26,3 +26,4 @@ it('Basics','Maths set',65,'1789369136673-1d585b2cfa62'),it('Basics','Exam pad',
 };
 const NEED={prefect:'Prefects only',colours:'Colours holders only',top:'Top 10% only',sport:'Sport colours only'};
 const SHOPCATS=[['stationery','Stationery','1789369136673-1d585b2cfa62'],['uniform','Uniform','1727300805079-9c9ef920c75a'],['gear','Merch','1685354218056-cb10c98b8c88'],['cafe','Cafe','1551782450-a2132b4ba21d'],['honours','Honours','coloursBadge']];
+const SHOPHUE={stationery:'#3f5878',uniform:'#3b4759',gear:'#1f5241',cafe:'#7a4b35',honours:'#6b323d'};
