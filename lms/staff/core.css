@@ -22,7 +22,7 @@ input,select,textarea{font-size:16px}
 img,svg{max-width:100%}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic.sm{width:16px;height:16px}
-.ic .lit{fill:var(--lit,#e2a91f);stroke:none}
+.ic .lit{fill:var(--lit,#d3a748);stroke:none}
 .ic.sm .lit,.btn .ic .lit,.notice .ic .lit,.fee .ic .lit,.star .ic .lit,.lb .ic .lit{fill:currentColor}
 .ic.lg{width:24px;height:24px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -637,8 +637,8 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .shopcat img{width:100%;height:100%;object-fit:cover}
 .shopcat.on{color:var(--ink);font-weight:600}
 .shopcat.on>span{box-shadow:0 0 0 3px var(--em)}
-.promo{position:relative;display:flex;align-items:center;width:100%;min-height:210px;border:0;border-radius:24px;overflow:hidden;padding:0 0 0 24px;text-align:left;font:inherit;color:#fff;cursor:pointer;background:linear-gradient(120deg,#062e23,#0b5a42 60%,#12805e);margin-bottom:26px}
-.promo.honours{background:linear-gradient(120deg,#2b0710,#6d1525 60%,#94283c)}
+.promo{position:relative;display:flex;align-items:center;width:100%;min-height:210px;border:0;border-radius:24px;overflow:hidden;padding:0 0 0 24px;text-align:left;font:inherit;color:#fff;cursor:pointer;background:linear-gradient(120deg,#10291f,#1f5241 60%,#2f705a);margin-bottom:26px}
+.promo.honours{background:linear-gradient(120deg,#270d13,#5c2430 60%,#7c3a48)}
 .promo.cafe{background:#17110c}
 .ptext{position:relative;z-index:1;flex:1;display:grid;justify-items:start;gap:2px;padding:20px 0}
 .ptext small{font-size:13px;font-weight:600;color:#f2cf6a}
@@ -828,7 +828,7 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .album{scroll-margin-top:84px}
 .gtitle.one{font-size:clamp(28px,4.4vw,40px);margin-bottom:6px}
 .gsub{color:var(--muted);margin-bottom:18px}
-.scard{position:relative;display:grid;padding:6px;margin-bottom:5px;border-radius:32px;color:#fff;text-decoration:none;background:linear-gradient(color-mix(in srgb,var(--hue) 10%,#fff),color-mix(in srgb,var(--hue) 30%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hue) 34%,#fff),inset 0 2px 0 1px #fff,0 5px 0 color-mix(in srgb,var(--hue) 62%,#fff);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.scard{position:relative;display:grid;padding:6px;margin-bottom:5px;border-radius:32px;color:#fff;text-decoration:none;background:linear-gradient(#f8f9f9,color-mix(in srgb,var(--hue) 7%,#e9ecec));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hue) 10%,#d9dddd),inset 0 2px 0 1px #fff,0 5px 0 color-mix(in srgb,var(--hue) 16%,#c9cfcf);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .sin{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:240px;border-radius:26px;overflow:hidden;isolation:isolate}
 .sin::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);pointer-events:none}
 .spic{position:absolute;inset:0 0 76px;z-index:-1;background:var(--hue)}
@@ -839,7 +839,7 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .spk b{display:block;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .sbar{display:block;height:5px;margin-top:14px;border-radius:3px;background:rgba(255,255,255,.26);overflow:hidden}
 .sbar i{display:block;height:100%;border-radius:3px;background:#fff}
-.scard:active{transform:translateY(4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hue) 34%,#fff),inset 0 2px 0 1px #fff,0 1px 0 color-mix(in srgb,var(--hue) 62%,#fff)}
+.scard:active{transform:translateY(4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hue) 10%,#d9dddd),inset 0 2px 0 1px #fff,0 1px 0 color-mix(in srgb,var(--hue) 16%,#c9cfcf)}
 @media (hover:hover){.scard:hover .spic img{transform:scale(1.05)}.scard:hover .spk{translate:0 -4px}}
 .scard .salert.only{top:20px;right:20px}
 .pvw{min-height:0;display:grid}.pvw img{width:100%;height:100%;min-height:0;object-fit:contain}
@@ -865,7 +865,7 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .ftabs button.on::before,.ftabs button.on::after{content:"";position:absolute;bottom:0;width:16px;height:16px;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--card) 16px)}
 .ftabs button.on::before{right:calc(100% - 1px)}
 .ftabs button.on::after{left:calc(100% - 1px);transform:scaleX(-1)}
-.ftabs .tdot{position:relative;display:inline-block;background:#ffc83d}
+.ftabs .tdot{position:relative;display:inline-block;background:#e8c063}
 .ftabs .on .tdot{background:var(--amber)}
 .fpaper{min-height:300px;padding:22px 24px 26px;border:solid color-mix(in srgb,var(--hue) 26%,#fff);border-width:0 1px 1px;border-radius:0 0 30px 30px;background:var(--card)}
 .fpaper>*{animation:paper .24s var(--ease)}
@@ -910,7 +910,7 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .segs{display:flex;gap:4px;margin-top:16px}
 .segs i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.26)}
 .segs .d{background:#fff}
-.segs .c{background:#ffc83d}
+.segs .c{background:#e8c063}
 .lbar{position:sticky;top:64px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:-1px;padding:10px 24px 12px;background:var(--hue)}
 .leaf .spk:has(+.lbar){padding-bottom:6px}
 .lbar .cbtn,.lbar .btn{border:0;background:rgba(255,255,255,.17);color:#fff}
