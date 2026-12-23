@@ -150,6 +150,7 @@ const STOP=new Set('where can i find my the is a an how do to see what show me g
 const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w));
 const stem=w=>w.replace(/(ings|ing|es|s)$/,'');
 
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.matches('textarea.grow')){e.preventDefault();e.target.form.requestSubmit()}});
 const Guide={on:false,dests:[],ctx:[],log:[],
 setup(dests,ctx,examples){this.dests=dests;this.ctx=ctx||[];this.examples=examples||[]},
 match(q){
@@ -159,7 +160,7 @@ const res=this.dests.map(d=>{let best=0;for(const p of d.phrases){const pt=norm(
 return{res,ctx}},
 ask(prefill){
 const ex=this.examples;
-const el=modal(`${dlgHead('Where is…?')}<form class="askbox" id="askf">${ic('compass')}<input id="askq" autocomplete="off" placeholder="e.g. where can I find my assignment mark" value="${esc(prefill||'')}" autofocus enterkeyhint="search"><button class="btn sm gold" type="submit">Ask</button></form><div id="askout"></div><div class="sugg" id="asksugg"><p class="xs faint" style="padding:0 8px 4px">Try asking</p>${ex.map(x=>`<button type="button" data-ex="${esc(x)}">${ic('search','sm')}<span>${esc(x)}</span></button>`).join('')}</div>`);
+const el=modal(`${dlgHead('Where is…?')}<form class="askbox" id="askf">${ic('compass')}<textarea class="grow" rows="1" id="askq" placeholder="e.g. my maths mark" aria-label="What are you looking for?" autofocus enterkeyhint="search">${esc(prefill||'')}</textarea><button class="btn sm gold" type="submit">Ask</button></form><div id="askout"></div><div class="sugg" id="asksugg"><p class="xs faint" style="padding:0 8px 4px">Try asking</p>${ex.map(x=>`<button type="button" data-ex="${esc(x)}">${ic('search','sm')}<span>${esc(x)}</span></button>`).join('')}</div>`);
 el.querySelector('#askf').addEventListener('submit',e=>{e.preventDefault();this.answer(el.querySelector('#askq').value)});
 el.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{el.querySelector('#askq').value=b.dataset.ex;this.answer(b.dataset.ex)}));
 if(prefill)this.answer(prefill)},
@@ -212,7 +213,8 @@ else if(!el.matches('input,textarea,select'))el.focus({preventScroll:true})},
 onClick(e){
 if(!this.on||!this.el)return;
 if(e.target.closest('.gp-tip'))return;
-if(this.el.contains(e.target)){if(this.i<this.steps.length-1&&!this.via)this.i++;clearTimeout(this.rt);this.rt=setTimeout(()=>this.refresh(),180)}},
+if(this.i===this.steps.length-1&&!this.via){this.stop();return}
+if(this.el.contains(e.target)){if(!this.via){this.i++;this.el=null}clearTimeout(this.rt);this.rt=setTimeout(()=>this.refresh(),180)}},
 loop(){
 if(!this.on)return;
 const el=this.el;
