@@ -40,7 +40,25 @@ girl:PH('1783379592903-ba36d4156750',1),
 crowd:PH('1687794504223-8bdc02e25ef6'),
 hockey2:PH('1734159319354-b9ead78dd441'),
 hockey3:PH('1734158756511-56a9dd003eba'),
-hockey4:PH('1680010090687-6a5e4fe855b8')};
+hockey4:PH('1680010090687-6a5e4fe855b8'),
+race2:PH('1763639700456-e243b444c974'),
+race3:PH('1779488392416-e4e5e5b8250a'),
+race4:PH('1790337610451-9601882f0451'),
+race5:PH('1546418172-f9c9b6ab0c4a'),
+mates3:PH('1632215863153-0dae7657d0a9'),
+mates4:PH('1632215863479-201029d93143'),
+desk:PH('1536337005238-94b997371b40'),
+hands:PH('1627423896085-e3e694d88e40'),
+pals1:PH('1548102245-c79dbcfa9f92'),
+pals2:PH('1548102249-acdce64fffbd'),
+class4:PH('1567057420215-0afa9aa9253a'),
+hockey5:PH('1734158661120-a0605f0cee48'),
+hockey6:PH('1604292466471-e204b93276ce'),
+hockey7:PH('1554539484-e4fab56d4a5c'),
+tackle1:PH('1574618500275-a5d3458db385'),
+tackle2:PH('1574618519056-4f25ec2711f4'),
+gradr4:PH('1591852651348-20f2255cb64b'),
+gradr5:PH('1591850356360-067508ab570b')};
 const PIC=(id,w=480)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&crop=faces,center&w=${w}&h=${w}&q=70`;
 const TEACH={
 pillay:{img:'1774437678715-fb40846dc252',help:'Tue and Thu · 13:00',about:'I\'ve taught maths at Ridgeview for eleven years. My favourite moment is when a problem that looked impossible suddenly makes sense. Ask me anything, twice if you need to.'},
@@ -138,19 +156,19 @@ const KIDS=[{id:'lerato',name:'Lerato',grade:'Grade 11 · 11B',data:SCHOOL,att:[
 const FAMILY={fees:{owe:1850,rows:[['Term 4 · Lerato',1250],['Term 4 · Sipho',1100],['Paid 15 Oct',-500]],ref:'DLAMINI0417'},hero:'family',
 awards:[{k:'lerato',t:'Top 3 in Grade 11 English',d:'Term 3, 2026'},{k:'sipho',t:'Best Technology project',d:'Term 2, 2026'},{k:'lerato',t:'Academic colours',d:'Prize-giving 2025'}],
 albums:[
-{cat:'events',k:['lerato','sipho'],t:'Sports day',d:dt(2026,10,16),place:'Ridgeview sports field',imgs:['race','finish','hug']},
-{cat:'events',k:['lerato','sipho'],t:'First day of school',d:dt(2026,1,14),place:'Ridgeview High',imgs:['mates1','class1','girl']},
+{cat:'events',k:['lerato','sipho'],t:'Sports day',d:dt(2026,10,16),place:'Ridgeview sports field',imgs:['race','finish','hug','race2','race5','race4','race3']},
+{cat:'events',k:['lerato','sipho'],t:'First day of school',d:dt(2026,1,14),place:'Ridgeview High',imgs:['mates1','class1','girl','mates3','desk','hands','mates4']},
 {cat:'events',k:['lerato'],t:'Prize-giving evening',d:dt(2025,11,28),place:'School hall',imgs:['hall','trophy','crowd']},
-{cat:'events',k:['sipho'],t:'Grade 7 class photos',d:dt(2024,8,22),place:'Witpoort Primary',imgs:['mates2','class2','class3']},
-{cat:'events',k:['sipho'],t:'Grade 5 fun day',d:dt(2022,9,16),place:'Witpoort Primary',imgs:['fun3','fun2','fun5']},
-{cat:'events',k:['lerato'],t:'Grade 4 fun day',d:dt(2019,9,13),place:'Witpoort Primary',imgs:['fun4','fun1','fun2','fun3']},
+{cat:'events',k:['sipho'],t:'Grade 7 class photos',d:dt(2024,8,22),place:'Witpoort Primary',imgs:['mates2','class2','class3','pals1','class4','pals2']},
+{cat:'events',k:['sipho'],t:'Grade 5 fun day',d:dt(2022,9,16),place:'Witpoort Primary',imgs:['fun3','fun2','fun5','fun4','fun1']},
+{cat:'events',k:['lerato'],t:'Grade 4 fun day',d:dt(2019,9,13),place:'Witpoort Primary',imgs:['fun4','fun1','fun2','fun3','fun5']},
 {cat:'grad',k:['sipho'],t:'Grade 7 graduation',d:dt(2024,11,27),place:'Witpoort Primary',imgs:['party','hats']},
 {cat:'grad',k:['lerato'],t:'Grade 7 graduation',d:dt(2022,11,25),place:'Witpoort Primary',imgs:['toss','hats']},
-{cat:'grad',k:['lerato'],t:'Grade R graduation',d:dt(2015,11,27),place:'Witpoort Primary',imgs:['gradr1','gradr2','gradr3']},
+{cat:'grad',k:['lerato'],t:'Grade R graduation',d:dt(2015,11,27),place:'Witpoort Primary',imgs:['gradr1','gradr2','gradr3','gradr4','gradr5']},
 {cat:'extra',act:'Choir',k:['lerato'],t:'Spring concert',d:dt(2026,9,12),place:'School hall',imgs:['choir1','choir5','choir4','choir2','choir3','choir7','choir6']},
-{cat:'extra',act:'Hockey',k:['lerato'],t:'1st team vs St Mary\'s',d:dt(2026,8,9),place:'St Mary\'s (away)',imgs:['hockey2','hockey4','hockey3']},
+{cat:'extra',act:'Hockey',k:['lerato'],t:'1st team vs St Mary\'s',d:dt(2026,8,9),place:'St Mary\'s (away)',imgs:['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']},
 {cat:'extra',act:'Rugby',k:['sipho'],t:'U14 festival',d:dt(2026,5,2),place:'Ridgeview (home)',imgs:['huddle','line','fend','pickup']},
-{cat:'extra',act:'Rugby',k:['sipho'],t:'U14A vs Waterkloof',d:dt(2026,3,14),place:'Waterkloof (away)',imgs:['maul','ruck','carry']}]};
+{cat:'extra',act:'Rugby',k:['sipho'],t:'U14A vs Waterkloof',d:dt(2026,3,14),place:'Waterkloof (away)',imgs:['maul','ruck','carry','tackle1','tackle2']}]};
 const CATS={events:'Events',grad:'Graduations',extra:'Extracurricular'};
 
 let P=store.get('who','parent')==='parent'?'parent':'learner';
@@ -401,11 +419,14 @@ const mem=(h,im,t,n)=>`<a class="mem" href="#gallery-${h}" data-g="gal-${h}"><im
 const gallery=()=>{const as=albums(),favs=as.flatMap(x=>x.imgs).filter(p=>S.fav.includes(p)),cats=Object.entries(CATS).map(([k,v])=>[k,as.filter(x=>x.cat===k).flatMap(x=>x.imgs),v]);if(favs.length)cats.push(['fav',favs,'Favourites']);
 return `<h2 class="ptitle">Awards</h2><div class="medals">${FAMILY.awards.map((x,i)=>x.k===S.kid?`<button class="medal" data-act="cert" data-i="${i}"><i>${ic('award')}</i><b>${esc(x.t)}</b><small>${esc(x.d)}</small></button>`:'').join('')}</div><h2 class="ptitle">Gallery</h2><div class="mems" data-g="prof-moments">${cats.map(([k,ph,v])=>mem(k,ph[0],v,ph.length)).join('')}</div>`};
 App.acts.cert=a=>{const x=FAMILY.awards[+a.dataset.i],p=D.person;modal(`<div class="cert"><button class="iconbtn" data-act="close" aria-label="Close">${ic('x')}</button><svg viewBox="0 0 40 48" aria-hidden="true"><use href="#a-crest"/></svg><small>Ridgeview High School</small><h2>${esc(p.first+' '+p.last)}</h2><p>${esc(x.t)}</p><small>${esc(x.d)}</small><i>Principal</i></div>`)};
-R.gallery=k=>{const fav=k==='fav';if(!fav&&!CATS[k])k='events';App.title=fav?'Favourites':CATS[k];App.cur='profile';const as=albums().filter(x=>fav||x.cat===k);
+R.gallery=a=>{let[k,n]=(a||'').split('-');const fav=k==='fav',one=FAMILY.albums[n];if(!fav&&!CATS[k])k='events';App.title=fav?'Favourites':CATS[k];App.cur='profile';const as=one?[one]:albums().filter(x=>fav||x.cat===k);
 const groups=fav?[['',as]]:k==='extra'?[...new Set(as.map(x=>x.act))].map(a=>[a,as.filter(x=>x.act===a)]):[['',as]];
-S.gitems=[];const shot=(p,x)=>{S.gitems.push({p,x});return `<button class="shot ${IMG[p].tall?'tall':''}" data-act="photo" data-i="${S.gitems.length-1}" aria-label="${esc(x.t)}"><img src="${IMG[p].full(700)}" alt="" loading="lazy">${S.fav.includes(p)?ic('heart','sm'):''}</button>`};
-const body=fav?`<div class="wall">${as.flatMap(x=>x.imgs.filter(p=>S.fav.includes(p)).map(p=>shot(p,x))).join('')||'<p class="muted">No favourites yet</p>'}</div>`:groups.map(([g,l])=>`<section class="gsec">${g?`<h2 class="gact">${g}</h2>`:''}${l.map(x=>`<section class="album"><header><h3>${esc(x.t)}</h3><p>${aday(x.d)} · ${esc(x.place)}</p></header>${shot(x.imgs[0],x).replace('class="shot','class="lead shot')}<div class="wall">${x.imgs.slice(1).map(p=>shot(p,x)).join('')}</div></section>`).join('')}</section>`).join('');
+S.gitems=[];const shot=(p,x)=>{const i=S.gitems.push({p,x})-1;return `<button class="shot ${IMG[p].tall?'tall':''}" data-act="photo" data-i="${i}" aria-label="${esc(x.t)}"><img src="${IMG[p].full(700)}" alt="" loading="lazy">${S.fav.includes(p)?ic('heart','sm'):''}</button>`};
+const wall=x=>{const h=x.imgs.map(p=>shot(p,x)),m=one?h:h.slice(0,3);return `${m[0].replace('class="shot','class="lead shot')}<div class="wall">${m.slice(1).join('')}</div>${h.length>m.length?`<a class="btn wide" href="#gallery-${k}-${FAMILY.albums.indexOf(x)}">See all ${h.length} photos</a>`:''}`};
+if(one){S.galb=n;App.title=one.t;return `<a class="gback" href="#gallery-${k}">${ic('left','sm')} ${CATS[k]}</a><h1 class="gtitle one">${esc(one.t)}</h1><p class="gsub">${aday(one.d)} · ${esc(one.place)}</p>${wall(one)}`}
+const body=fav?`<div class="wall">${as.flatMap(x=>x.imgs.filter(p=>S.fav.includes(p)).map(p=>shot(p,x))).join('')||'<p class="muted">No favourites yet</p>'}</div>`:groups.map(([g,l])=>`<section class="gsec">${g?`<h2 class="gact">${g}</h2>`:''}${l.map(x=>`<section class="album" id="alb-${FAMILY.albums.indexOf(x)}"><header><h3>${esc(x.t)}</h3><p>${aday(x.d)} · ${esc(x.place)}</p></header>${wall(x)}</section>`).join('')}</section>`).join('');
 return `<a class="gback" href="#profile">${ic('left','sm')} ${P==='parent'?esc(kid().name):'Profile'}</a><h1 class="gtitle">${App.title}</h1>${body}`};
+App.after.gallery=a=>{if(S.galb&&!a?.includes('-')){const e=$('#alb-'+S.galb);S.galb=null;if(e)e.scrollIntoView({behavior:'instant'})}};
 App.acts.photo=a=>{const l=S.gitems;let i=+a.dataset.i,dirty=0;
 const el=modal(`<header><span id="lbn"></span><button class="iconbtn" id="lbf" aria-label="Favourite">${ic('heart')}</button><button class="iconbtn" data-act="close" aria-label="Close">${ic('x')}</button></header>
 <div class="lbt" tabindex="0">${l.map((g,n)=>`<figure><img src="${IMG[g.p].full(1600)}" ${Math.abs(n-i)<2?'':'loading="lazy"'} alt="${esc(g.x.t)}"></figure>`).join('')}</div>
