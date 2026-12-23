@@ -654,10 +654,6 @@ input[type=file].in::file-selector-button{min-height:34px;margin-right:12px;padd
 @media (max-width:680px){.shut .sart svg.pat{left:auto;right:0;width:230%;max-width:none}}
 #pkl .btn{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--card)}
 @media (max-width:600px){.unit>.row{flex-wrap:wrap;justify-content:flex-end}.unit>.row>.grow{flex:1 0 80%}.unit>.list{margin-left:0!important}}
-.kidbar{margin-bottom:22px}
-.chips[data-g="kid-switch"]{flex-wrap:nowrap}
-.chips[data-g="kid-switch"] .chip{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;min-height:44px;white-space:nowrap}
-.chips[data-g="kid-switch"] img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%}
 .kid .kav{width:64px;height:64px}
 .kav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
@@ -856,3 +852,4 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .fit .mem small{font-size:13px}
 @media (max-width:759px){.fit .pro{margin-bottom:12px}.fit .pcover{height:104px}.fit .hstar{margin-top:6px;padding-block:3px}.fit .ptitle{margin-bottom:6px}.fit .medals{justify-content:start}.fit .medal{flex:1 1 0;max-width:none}.fit .mems{grid-auto-rows:78px}}
 @media (min-width:760px){.fit .pcover{height:140px}.fit .pface{width:116px;height:116px;margin-top:-70px}.fit .medals{gap:36px}.fit .medal{max-width:none}.fit .mems{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;grid-auto-rows:150px;gap:12px}.fit .mem:first-child:nth-last-child(3){grid-row:auto;grid-column:span 2}}
+.kid.on{border-color:var(--em);box-shadow:0 0 0 1px var(--em)}
