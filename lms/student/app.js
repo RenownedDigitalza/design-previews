@@ -463,7 +463,7 @@ const prod=(k,x)=>`<div class="prod"><div class="pwrap"><button class="pimg" dat
 const mrow=(k,x)=>`<div class="mrow"><button class="mpic" data-act="item" data-k="${k}" aria-label="${esc(x.n)}">${pic(x.img,240)}</button><span class="grow"><b>${esc(x.n)}</b><span>${money(x.p)}</span></span>${pctl(k,x)}</div>`;
 const SLOTS=['10:00 break','12:15 break'];
 const promo=(k,tag,t,sub,btn)=>`<button class="promo ${k.split(':')[0]}" data-act="item" data-k="${k}"><span class="ptext"><small>${tag}</small><b>${t}</b><span>${sub}</span><em>${btn}</em></span>${pic(item(k).img,600)}</button>`;
-const PROMO={gear:()=>promo('gear:0','New for 2026','The varsity jacket',money(890),'Get yours'),
+const PROMO={gear:()=>promo('gear:0','New for 2026','The school hoodie',money(item('gear:0').p),'Get yours'),
 honours:()=>kid().honours.includes('colours')?promo('honours:4','Earned by '+kid().name,'Academic colours',money(820),'Get the blazer'):'',
 cafe:()=>promo('cafe:0','Today’s special','Burger and chips',money(62),'Order')};
 const shelf=cat=>{const l=SHOP[cat].map((x,i)=>[cat+':'+i,x]);return `${PROMO[cat]?PROMO[cat]():''}${cat==='cafe'?`<div class="slots" role="group" aria-label="Pick-up time">${SLOTS.map((t,i)=>`<button class="chip ${S.slot===i?'on':''}" data-act="slot" data-v="${i}" aria-pressed="${S.slot===i}">${ic('clock','sm')}${t}</button>`).join('')}</div>`:''}${[...new Set(l.map(([,x])=>x.sec))].map(s=>{const g=l.filter(([,x])=>x.sec===s);return `<h3 class="shelf">${s}</h3>${cat==='cafe'?`<div class="menu">${g.map(([k,x])=>mrow(k,x)).join('')}</div>`:`<div class="pgrid">${g.map(([k,x])=>prod(k,x)).join('')}</div>`}`}).join('')}`};
@@ -498,7 +498,7 @@ App.acts.dues=a=>{const g=a.dataset.v,l=duesOf(g),owe=Math.max(0,FAMILY.fees.owe
 const rows=(g==='school'&&owe?[row('wallet','School fees','Term 4 · by 30 Nov',owe,'data-act="payfees"')]:[]).concat(l.map(d=>row(d.icon,d.t,[d.s,d.names.join(' and '),'by '+fdate(d.by)].join(' · '),d.amt,d.form?`data-act="go" data-h="form-${d.form}"`:`data-act="paydue" data-id="${d.id}"`)));
 modal(`${dlgHead(g==='school'?'School':'Events')}${rows.length?`<div class="list duel">${rows.join('')}</div>`:'<p class="muted">All settled</p>'}`)};
 App.acts.paydue=a=>{const d=DUES.find(x=>x.id===a.dataset.id),x=duesOf(d.g).find(y=>y.id===d.id);payModal(x.t,x.amt,x.t+' · '+x.names.join(' and '),()=>{x.ks.forEach(k=>{S.paid[x.id+'-'+k]=1});save()},{lines:x.names.map(n=>[n,x.each])})};
-R.payments=()=>{const PA=P==='parent';App.title=PA?'Payments':'Orders';App.cur='payments';const cat=S.shopc||'gear',cl=cartList(),n=cl.reduce((a,x)=>a+x.q,0),owe=Math.max(0,FAMILY.fees.owe-S.feesPaid);
+R.payments=()=>{const PA=P==='parent';App.title=PA?'Payments':'Orders';App.cur='payments';const cat=S.shopc||SHOPCATS[0][0],cl=cartList(),n=cl.reduce((a,x)=>a+x.q,0),owe=Math.max(0,FAMILY.fees.owe-S.feesPaid);
 const sc=duesOf('school'),ev=duesOf('event'),sum=l=>l.reduce((a,x)=>a+x.amt,0),st=owe+sum(sc);
 const pays=[['building','School',st?money(st):'All settled','Fees, transport and fines','school','pay-school','See all',st],['cal','Events',ev.length?money(sum(ev)):'All settled',ev.length?ev.length+' coming up':'Trips, clubs and civvies','event','pay-events','See all'],['heart','Donations','Any amount','Ridgeview High','','pay-donate','Donate']];
 return `<div class="head"><div><h1>${App.title}</h1></div><a class="btn" href="#receipts" data-g="shop-history">${ic('receipt','sm')} Receipts</a></div>
@@ -639,7 +639,7 @@ const dests=()=>{const cc=id=>cname(C(id));return [
 {id:'pack',title:'Buy the full stationery list',phrases:['stationery list','back to school','full list','school supplies'],steps:()=>[navPay(),step('pack-'+S.kid,'Stationery list','','Tap to see <b>every item</b>')]},
 {id:'shop',title:'Pre-order from the cafe',phrases:['cafe','canteen','tuck shop','food','pre-order','order lunch'],steps:()=>[navPay(),step('shop-cafe','Cafe','','Tap <b>Cafe</b>, pick your food, then '+(P==='parent'?'Checkout':'Send to parents'))]},
 {id:'uniform',title:'Buy uniform',phrases:['shop','buy','uniform','blazer','school shirt','jersey','trousers'],steps:()=>[navPay(),step('shop-uniform','Uniform','','Tap <b>Uniform</b>')]},
-{id:'merch',title:'Buy school merch',phrases:['merch','varsity jacket','hoodie','cap','beanie','scarf','pin','pins','tag','mug','bottle','keyring','accessories'],steps:()=>[navPay(),step('shop-gear','Merch','','Tap <b>Merch</b>')]},
+{id:'merch',title:'Buy school merch',phrases:['merch','hoodie','cap','beanie','scarf','pin','pins','tag','mug','bottle','keyring','accessories'],steps:()=>[navPay(),step('shop-gear','Merch','','Tap <b>Merch</b>')]},
 {id:'honours',title:'Prefect and colours uniform',phrases:['prefect','prefect blazer','prefect badge','colours blazer','academic colours','honours','badge','badges'],steps:()=>[navPay(),step('shop-honours','Honours','','Tap <b>Honours</b>')]},
 {id:'pay',title:'Your receipts',phrases:['payments','receipt','receipts','paid','payment history','payment failed','charged twice','refund','report payment'],steps:()=>[navPay(),step('shop-history','Receipts','','Every <b>receipt</b>')]},
 {id:'extra',title:'Book an extra class',phrases:['extra lessons','extra class','book a class','help with maths'],steps:()=>[step('nav-support','Support','Open Support'),step('support-extra','Extra lessons','','Tap <b>Book a class</b>')]},
