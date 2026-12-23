@@ -1070,3 +1070,5 @@ button.ttl{cursor:pointer}
 .edb{position:sticky;bottom:-22px;z-index:2;justify-content:space-between;margin:0 -22px -22px;padding:14px 22px;background:var(--card);border-top:1px solid var(--line)}
 .edb .btn.pri{margin-left:auto}
 .gate select.in{text-align:left}
+.repr label:has([name="~o"]){grid-column:1/-1}
+fieldset>legend{padding:0}
