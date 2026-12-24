@@ -175,18 +175,18 @@ const FIT=['XS','S','M','L','XL'],NUM=['30','32','34','36','38'];
 const it=(sec,n,p,img,x={})=>({sec,n,p,img,...x});
 const SHOP={
 gear:[
-it('Wear it','Hoodie',420,'1685354218056-cb10c98b8c88',{sizes:FIT,name:1,promo:{tag:'New for 2026',t:'The school hoodie',btn:'Get yours'}}),it('Wear it','Beanie',120,'1576529598261-96e376f6aabb'),it('Wear it','Cap',160,'1663280419473-f650ee0fd0b9'),it('Wear it','Supporters\' scarf',180,'1609803384069-19f3e5a70e75'),it('Wear it','Crest socks',75,'1640026199235-c24aa417b552',{sizes:['2–5','6–8','9–12']}),
+it('Wear it','Hoodie',420,'1685354218056-cb10c98b8c88',{sizes:FIT,name:1,promo:{tag:'New for 2026'}}),it('Wear it','Beanie',120,'1576529598261-96e376f6aabb'),it('Wear it','Cap',160,'1663280419473-f650ee0fd0b9'),it('Wear it','Supporters\' scarf',180,'1609803384069-19f3e5a70e75'),it('Wear it','Crest socks',75,'1640026199235-c24aa417b552',{sizes:['2–5','6–8','9–12']}),
 it('Pins','Crest pin',35,'crestPin'),it('Pins','Matric 2026 pin',45,'classPin'),it('Pins','Choir pin',35,'choirPin'),it('Pins','Hockey pin',35,'hockeyPin'),it('Pins','Rugby pin',35,'rugbyPin'),
 it('Carry it','Steel bottle',190,'1602143407151-7111542de6e8',{name:1}),it('Carry it','Mug',110,'1650959858546-d09833d5317b',{name:1}),it('Carry it','Tag and lanyard',45,'1783120947325-56ae2d32b98e'),it('Carry it','Keyring',40,'1727154085760-134cc942246e'),it('Carry it','Notebook',85,'1672928386554-c48b7bba5268'),it('Carry it','Graduation bear',220,'1784985623861-62e41c638a23')],
 honours:[
 it('Prefects','Prefect blazer',780,'1517598024396-46c53fb391a1',{sizes:NUM,need:'prefect'}),it('Prefects','Prefect tie',140,'1598033129183-c4f50c736f10',{need:'prefect'}),it('Prefects','Prefect badge',95,'1566827886031-7d0f288f76ed',{need:'prefect'}),it('Prefects','House captain badge',95,'houseBadge',{need:'prefect'}),
-it('Academic colours','Colours blazer',820,'1593032580308-d4bafafc4f28',{sizes:NUM,need:'colours',promo:{tag:'',t:'Academic colours',btn:'Get the blazer'}}),it('Academic colours','Colours tie',140,'1777457728473-c6e76ae2a90f',{need:'colours'}),it('Academic colours','Colours badge',95,'coloursBadge',{need:'colours'}),it('Academic colours','Top 10% pin',60,'topPin',{need:'top'}),
+it('Academic colours','Colours blazer',820,'1593032580308-d4bafafc4f28',{sizes:NUM,need:'colours',promo:{tag:''}}),it('Academic colours','Colours tie',140,'1777457728473-c6e76ae2a90f',{need:'colours'}),it('Academic colours','Colours badge',95,'coloursBadge',{need:'colours'}),it('Academic colours','Top 10% pin',60,'topPin',{need:'top'}),
 it('Sport colours','Sport colours badge',95,'sportBadge',{need:'sport'})],
 uniform:[
 it('Every day','Blazer',650,'1727300805079-9c9ef920c75a',{sizes:NUM}),it('Every day','School shirt',180,'1621773881532-fe65715b5137',{sizes:NUM}),it('Every day','School jersey',290,'1786539468825-46c3b2b22f77',{sizes:FIT}),it('Every day','School trousers',260,'1718252540511-e958742e4165',{sizes:NUM}),it('Every day','School tie',95,'1665409859384-b71a8a0b5a2c'),it('Every day','School bag',420,'1765516833058-c322c800fee1'),
 it('Sport','Match jersey',340,'1776269025192-b812d8793d89',{sizes:FIT,name:1}),it('Sport','Sport socks',75,'1640025867572-f6b3a8410c81',{sizes:['2–5','6–8','9–12']})],
 cafe:[
-it('Meals','Burger and chips',62,'1551782450-a2132b4ba21d',{promo:{tag:'Today’s special',t:'Burger and chips',btn:'Order'}}),it('Meals','Chicken wrap',38,'1626700051175-6818013e1d4f'),it('Meals','Toasted cheese',25,'1528736235302-52922df5c122'),
+it('Meals','Burger and chips',62,'1551782450-a2132b4ba21d',{promo:{tag:'Today’s special'}}),it('Meals','Chicken wrap',38,'1626700051175-6818013e1d4f'),it('Meals','Toasted cheese',25,'1528736235302-52922df5c122'),
 it('Snacks','Chocolate muffin',22,'1616151030755-76f6cd987a06'),it('Snacks','Fruit cup',18,'1568308853224-1f17b4084076'),
 it('Drinks','Berry smoothie',32,'1582885225026-fd83adcca406'),it('Drinks','Orange juice',12,'1587015990127-424b954e38b5'),it('Drinks','Water',10,'1616118132534-381148898bb4')],
 stationery:[
@@ -332,7 +332,7 @@ const lesson=(cid,n)=>LESSONS[cid+':'+n]||LESSONS[n];
 const lessonNames=(cid,u)=>lesson(cid,u[0]).names||Array.from({length:u[1]},(_,i)=>i===0?'Overview':i===u[1]-1?'Check yourself':`${u[0]} · part ${i}`);
 const qsOf=t=>t.qs||QS;
 const pict=(id,w=480)=>/^(data|https):/.test(id)?id:PHOTOS[id]||/^\d/.test(id)?PIC(id,w):`img/${id}.webp`;
-const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.webp`;
+const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.svg`;
 const crest=()=>INFO.crest?PHOTOS[INFO.crest].d:'img/crest.svg';
 const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b],['--em-soft',`color-mix(in srgb,${b} 10%,#fff)`],['--em-text',`color-mix(in srgb,${b} 85%,#000)`]].forEach(([k,v])=>b?r.setProperty(k,v):r.removeProperty(k))};
 const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,roles:ROLES,staff:STAFF,photos:PHOTOS},seed:{},
