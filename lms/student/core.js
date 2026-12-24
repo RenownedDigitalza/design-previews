@@ -122,6 +122,16 @@ Guide.refresh();
 go(h){if(location.hash.slice(1)===h)this.render();else location.hash=h}
 };
 App.acts.go=a=>App.go(a.dataset.h);
+const Files={
+db:()=>new Promise((ok,no)=>{const r=indexedDB.open('lantern-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+async run(mode,fn){const db=await this.db();try{return await new Promise((ok,no)=>{const t=db.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
+async put(f,mb=20){if(f.size>mb*1e6){toast(`Files up to ${mb} MB`,'alert');return null}const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await this.run('readwrite',s=>s.put(f,id))}catch(e){toast('This device has no space for that file','alert');return null}return{id,n:f.name,t:f.type,kb:Math.max(1,Math.round(f.size/1024))}},
+wipe(){return this.run('readwrite',s=>s.clear())}};
+const fsize=f=>f.kb>1024?(f.kb/1024).toFixed(1)+' MB':f.kb+' KB';
+const fileB=(f,l='Open')=>f?`<button type="button" class="btn sm" data-act="openfile" data-f="${esc(JSON.stringify(f))}">${ic('file','sm')} ${l}</button>`:'';
+const showFile=async(f,box)=>{const b=await Files.run('readonly',s=>s.get(f.id)).catch(()=>null);if(!b){box.innerHTML='<p class="muted">This file is on another device</p>';return}const u=URL.createObjectURL(b);
+box.innerHTML=/^image\/(png|jpe?g|webp|gif)$/.test(f.t)?`<img src="${u}" alt="${esc(f.n)}">`:/^video\//.test(f.t)?`<video src="${u}" controls playsinline></video>`:f.t==='application/pdf'?`<iframe src="${u}" title="${esc(f.n)}"></iframe>`:`<a class="btn pri" href="${u}" download="${esc(f.n)}">${ic('download','sm')} Download</a>`};
+App.acts.openfile=a=>{const f=JSON.parse(a.dataset.f),el=modal(`${dlgHead(f.n,fsize(f))}<div class="fview"></div>`,{wide:true});showFile(f,$('.fview',el))};
 App.acts.ask=()=>Guide.ask();
 App.acts.close=()=>closeLayer();
 App.acts.more=()=>{const items=App.nav.filter(n=>!n.sep&&!App.tabs.includes(n.id));sheet(`<div class="list">${items.map(n=>`<button class="row" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}"><span class="tile">${ic(n.icon)}</span><span class="grow t">${esc(n.label)}</span>${n.badge?`<span class="pill ${n.badgeCls||''}">${n.badge}</span>`:''}${ic('right','sm')}</button>`).join('')}</div>`)};
