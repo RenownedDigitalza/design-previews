@@ -338,15 +338,22 @@ const refCode=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 const dueCode=d=>d.ref||refCode(d.t.split(' ')[0]);
 const partsFor=(sums,code)=>Object.entries(sums).map(([k,v])=>[k,v,payT(k).a,code||payT(k).r]);
 const payRef=(r,name)=>r.parts.map(x=>x[3]+'-'+refCode(name)).join(', ');
-const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['all','Every class and subject, not only their own'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
-const ROLES={principal:{n:'Principal',p:PERMS.map(x=>x[0])},
-hod:{n:'Head of department',p:['classes','learners','subjects','marks','all','plan','news','talk','gallery','extra','access','auto','reports']},
-teacher:{n:'Teacher',p:['classes','learners','subjects','marks','news','talk','forms','extra','access','reports']},
-office:{n:'Office',p:['classes','learners','private','all','plan','news','talk','gallery','forms','extra']},
-finance:{n:'Finance',p:['pay','accounts','orders','talk']},
-shop:{n:'Shop and cafe',p:['shop','orders']},
-coach:{n:'Sport and culture',p:['learners','plan','news','gallery','forms','talk']}};
-const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher'}))];
+const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
+const REACH=['classes','learners','subjects','marks','news','talk','gallery','forms','access','reports'];
+const LEVELS=[['','Off'],['own','Own'],['dept','Department'],['all','School']];
+const DEPTS=['Languages','Maths and science','Arts and technology','Sport'];
+const upto=(v,...l)=>Object.fromEntries(l.map(p=>[p,REACH.includes(p)?v:'all']));
+const ROLES={principal:{n:'Principal',p:upto('all',...PERMS.map(x=>x[0]))},
+hod:{n:'Head of department',p:upto('dept','classes','learners','subjects','marks','plan','news','talk','gallery','extra','access','auto','reports')},
+teacher:{n:'Teacher',p:upto('own','classes','learners','subjects','marks','news','talk','forms','extra','access','reports')},
+office:{n:'Office',p:upto('all','classes','learners','private','plan','news','talk','gallery','forms','extra')},
+finance:{n:'Finance',p:upto('all','pay','accounts','orders','talk')},
+shop:{n:'Shop and cafe',p:upto('all','shop','orders')},
+coach:{n:'Sport and culture',p:upto('own','learners','plan','news','gallery','forms','talk')}};
+const OWNFROM=()=>store.get('ownfrom',7);
+const ownSign=k=>parseInt(k.cls)>=OWNFROM();
+const GRADES=()=>[...new Set(Object.keys(CLASSES).map(c=>parseInt(c)))].sort((a,b)=>a-b);
+const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod',dept:'Maths and science'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach',dept:'Sport'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher',dept:DEPTS[['mahlangu','bruyn'].includes(id)?0:['botha','smit'].includes(id)?2:1]}))];
 const KIDNAME=k=>k.data.person.first+' '+k.data.person.last;
 const hash=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const roster=c=>[...KIDS.filter(k=>k.cls===c).map(KIDNAME),...CLASSES[c].mates].sort();
@@ -386,14 +393,14 @@ const pict=(id,w=480)=>/^(data|https):/.test(id)?id:PHOTOS[id]||/^\d/.test(id)?P
 const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.svg`;
 const crest=()=>INFO.crest?PHOTOS[INFO.crest].d:'img/crest.svg';
 const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b],['--em-soft',`color-mix(in srgb,${b} 10%,#fff)`],['--em-text',`color-mix(in srgb,${b} 85%,#000)`]].forEach(([k,v])=>b?r.setProperty(k,v):r.removeProperty(k))};
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,roles:ROLES,staff:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
 load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(localStorage.getItem('lantern.db3.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
 SCHOOL.events=SIPHO.events=EVENTS;KIDS.forEach(k=>{k.data=k.id==='lerato'?SCHOOL:SIPHO});
 FAMILY.albums.forEach(x=>{if(x.who)x.k=kidsIn(x.who)});[...FORMS,...DUES].forEach(x=>{x.kids=kidsIn(x.who)});
 Object.entries(PHOTOS).forEach(([k,v])=>{IMG[k]={id:k,tall:v.tall,src:()=>v.d,full:()=>v.d}});paint()},
-save(...ks){CLSMAP=null;try{ks.forEach(k=>localStorage.setItem('lantern.db3.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
+save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>localStorage.setItem('lantern.db3.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
 reset(){Object.keys(localStorage).filter(k=>k.startsWith('lantern.db3.')).forEach(k=>localStorage.removeItem(k));this.load()}};
 Object.entries(DB.parts).forEach(([k,p])=>{DB.seed[k]=DB.text(p)});
 DB.load();

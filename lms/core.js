@@ -80,7 +80,7 @@ const fdate=d=>`${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const fday=d=>`${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const ftime=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 const daysBetween=(a,b)=>Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
-const store={get(k,d){try{const v=localStorage.getItem('lantern.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lantern.'+k,JSON.stringify(v))}catch(e){}}};
+const store={look:false,off:false,held(){if(this.look&&!this.off){this.off=true;setTimeout(()=>{this.off=false;App.render()})}return this.look},get(k,d){try{const v=localStorage.getItem('lantern.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(this.held())return;try{localStorage.setItem('lantern.'+k,JSON.stringify(v))}catch(e){}}};
 const calm=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const App={routes:{},acts:{},after:{},nav:[],tabs:[],cfg:{},state:{},
@@ -149,7 +149,7 @@ App.acts.ask=()=>Guide.ask();
 App.acts.close=()=>closeLayer();
 App.acts.more=()=>{const items=App.nav.filter(n=>!n.sep&&!App.tabs.includes(n.id));sheet(`<div class="list">${items.map(n=>`<button class="row" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}"><span class="tile">${ic(n.icon)}</span><span class="grow t">${esc(n.label)}</span>${n.badge?`<span class="pill ${n.badgeCls||''}">${n.badge}</span>`:''}${ic('right','sm')}</button>`).join('')}</div>`)};
 
-function toast(m,icn='check'){const t=document.createElement('div');t.className='toast';t.innerHTML=ic(icn,'sm')+`<span>${esc(m)}</span>`;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
+function toast(m,icn='check'){if(store.look){m='Only looking. Nothing was saved.';icn='eye'}const t=document.createElement('div');t.className='toast';t.innerHTML=ic(icn,'sm')+`<span>${esc(m)}</span>`;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
 function announce(m){const l=$('#live');if(l){l.textContent='';setTimeout(()=>l.textContent=m,30)}}
 function closeLayer(now){$$('.scrim,.sheet,.drawer').forEach(x=>{if(now||calm()){x.remove();return}x.classList.remove('in');setTimeout(()=>x.remove(),200)});if(App.onClose){const f=App.onClose;App.onClose=null;f()}}
 function layer(cls,html,opt={}){

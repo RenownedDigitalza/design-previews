@@ -986,9 +986,6 @@ button.ttl{cursor:pointer}
 .bars span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
 .bars i{width:100%;border-radius:6px 6px 2px 2px;background:var(--em)}
 .bars em{font-style:normal}
-.roles th,.roles td{text-align:center;white-space:nowrap}
-.roles th:first-child,.roles td:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;white-space:normal;min-width:170px}
-.roles input{width:22px;height:22px;accent-color:var(--em);cursor:pointer}
 .fs{display:grid;gap:8px;margin:0;padding:0;border:0;font-size:14px}
 .fs>legend,.fs>span:first-child{padding:0;margin-bottom:6px;font-weight:500}
 .pal{display:inline-block;width:42px;height:42px;border:3px solid #fff;border-radius:50%;cursor:pointer}
@@ -1216,3 +1213,10 @@ button.cev,a.cev{cursor:pointer}.cev b{display:block;font-weight:500;line-height
 .paysec .prow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 12px}.paysec .prow strong{width:auto;grid-area:1/3}.prow>.pdue{width:auto;text-align:left;grid-area:2/2;align-self:center}.paysec .prow>.pbtn{grid-area:2/2/3/4;justify-self:end}.paysec .sh{flex-wrap:wrap}
 .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.seg .on.off{background:var(--muted)}
+.seg button:disabled{cursor:default}
+.reglist .seg button[data-act="reach"]{flex:1 1 auto;padding:0 11px}
+#look{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:500;white-space:nowrap;box-shadow:var(--shadow)}
+#look .btn{color:var(--ink);background:var(--bg)}
+@media(max-width:900px){#look{bottom:calc(88px + env(safe-area-inset-bottom))}}
