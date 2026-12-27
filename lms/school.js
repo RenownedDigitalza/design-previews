@@ -363,7 +363,7 @@ const kidOf=n=>KIDS.find(k=>KIDNAME(k)===n);
 let CLSMAP=null;
 const clsOf=n=>(CLSMAP=CLSMAP||new Map(Object.keys(CLASSES).flatMap(c=>roster(c).map(x=>[x,c])))).get(n);
 const TEAMS=[['Choir','star','Ms Botha','Wed 14:00',9],['Hockey','flag','Mrs L. Venter','Tue and Thu 14:30',13],['Rugby','flag','Mr Mokoena','Mon and Wed 15:00',11],['Athletics','trend','Coach L. Tau','Fri 14:00',10],['Debating','msg','Ms T. Mahlangu','Tue 14:00',17],['Transport users','bus','Ms S. Mbele','Every school day',4]].map(([n,icon,lead,when,k])=>({n,icon,lead,when,kind:icon==='bus'?'service':'activity',m:everyone().filter(x=>kidOf(x)?({Choir:'lerato',Hockey:'lerato',Rugby:'sipho',Athletics:'sipho'}[n]||kidOf(x).id)===kidOf(x).id&&n!=='Debating':hash(x+n)%k===0)}));
-const UP={rule:{year:40,must:true,exam:40},stay:{},moved:{}};
+const UP={rule:{year:40,must:false,exam:40},stay:{},moved:{}};
 const yearCls=n=>UP.moved[n]?.from||clsOf(n);
 const team=n=>TEAMS.find(t=>t.n===n);
 [['Choir','Spring concert',dt(2026,9,12),'School hall',['choir1','choir5','choir4','choir2','choir3','choir7','choir6']],['Hockey','1st team vs St Mary\'s',dt(2026,8,9),'St Mary\'s (away)',['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']],['Rugby','U14 festival',dt(2026,5,2),'Ridgeview (home)',['huddle','line','fend','pickup','maul','ruck']]].forEach(([g,t,d,place,p])=>team(g).m.filter(n=>!kidOf(n)&&hash(n)%5<2).forEach(n=>{const i=hash(n+g)%p.length;FAMILY.albums.push({cat:'extra',act:g,who:n,t,d,place,imgs:[p[i],p[(i+2)%p.length]]})}));
