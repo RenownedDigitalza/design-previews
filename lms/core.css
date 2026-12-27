@@ -1213,3 +1213,9 @@ button.cev,a.cev{cursor:pointer}.cev b{display:block;font-weight:500;line-height
 .gdemo{justify-content:center;margin-top:14px}
 .scrim .faces{flex-wrap:wrap;margin:22px 0 10px}
 .scrim .faces button{opacity:1}
+
+.hush :is(.paygrid .prow strong,.recs2 strong,.ptot b,.psum b,.feen .num,.feecard .mt,.cash,.paysec .sh .num,.stm .num,.rslip strong){filter:blur(9px);user-select:none}
+.hush .rslip strong,.hush .stm .num,.hush .cash{filter:blur(6px)}
+.eyeb{position:relative}
+.eyeb[aria-pressed=false]::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 2px 0 var(--bg);transform:translate(-50%,-50%) rotate(-45deg)}
+.eyeb.btn[aria-pressed=false]::after{left:23px;width:18px}
