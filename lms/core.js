@@ -80,7 +80,7 @@ const fdate=d=>`${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const fday=d=>`${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const ftime=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 const daysBetween=(a,b)=>Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
-const store={look:false,off:false,held(){if(this.look&&!this.off){this.off=true;setTimeout(()=>{this.off=false;App.render()})}return this.look},get(k,d){try{const v=localStorage.getItem('lantern.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(this.held())return;try{localStorage.setItem('lantern.'+k,JSON.stringify(v))}catch(e){}}};
+const store={look:false,off:false,held(){if(this.look&&!this.off){this.off=true;setTimeout(()=>{this.off=false;App.render();if(!$('.toast'))toast('')})}return this.look},get(k,d){try{const v=localStorage.getItem('lantern.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(this.held())return;try{localStorage.setItem('lantern.'+k,JSON.stringify(v))}catch(e){}}};
 const calm=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const App={routes:{},acts:{},after:{},nav:[],tabs:[],cfg:{},state:{},

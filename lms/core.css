@@ -1225,3 +1225,5 @@ button.cev,a.cev{cursor:pointer}.cev b{display:block;font-weight:500;line-height
 .upto{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:16px}
 .upto label{display:flex;align-items:center;gap:10px;font-weight:500}
 .upto .in{width:auto;min-width:92px}
+.week .day{container-type:inline-size}
+@container (max-width:165px){.week .cls{grid-template-columns:minmax(0,1fr)}.week .cls small{grid-column:1}}
