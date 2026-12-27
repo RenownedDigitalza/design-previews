@@ -338,14 +338,14 @@ const refCode=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 const dueCode=d=>d.ref||refCode(d.t.split(' ')[0]);
 const partsFor=(sums,code)=>Object.entries(sums).map(([k,v])=>[k,v,payT(k).a,code||payT(k).r]);
 const payRef=(r,name)=>r.parts.map(x=>x[3]+'-'+refCode(name)).join(', ');
-const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
-const REACH=['classes','learners','subjects','marks','news','talk','gallery','forms','access','reports'];
+const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['up','Moving learners up a grade'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
+const REACH=['classes','learners','subjects','marks','up','news','talk','gallery','forms','access','reports'];
 const LEVELS=[['','Off'],['own','Own'],['dept','Department'],['all','School']];
 const DEPTS=['Languages','Maths and science','Arts and technology','Sport'];
 const upto=(v,...l)=>Object.fromEntries(l.map(p=>[p,REACH.includes(p)?v:'all']));
 const ROLES={principal:{n:'Principal',p:upto('all',...PERMS.map(x=>x[0]))},
-hod:{n:'Head of department',p:upto('dept','classes','learners','subjects','marks','plan','news','talk','gallery','extra','access','auto','reports')},
-teacher:{n:'Teacher',p:upto('own','classes','learners','subjects','marks','news','talk','forms','extra','access','reports')},
+hod:{n:'Head of department',p:upto('dept','classes','learners','subjects','marks','up','plan','news','talk','gallery','extra','access','auto','reports')},
+teacher:{n:'Teacher',p:upto('own','classes','learners','subjects','marks','up','news','talk','forms','extra','access','reports')},
 office:{n:'Office',p:upto('all','classes','learners','private','plan','news','talk','gallery','forms','extra')},
 finance:{n:'Finance',p:upto('all','pay','accounts','orders','talk')},
 shop:{n:'Shop and cafe',p:upto('all','shop','orders')},
@@ -363,6 +363,8 @@ const kidOf=n=>KIDS.find(k=>KIDNAME(k)===n);
 let CLSMAP=null;
 const clsOf=n=>(CLSMAP=CLSMAP||new Map(Object.keys(CLASSES).flatMap(c=>roster(c).map(x=>[x,c])))).get(n);
 const TEAMS=[['Choir','star','Ms Botha','Wed 14:00',9],['Hockey','flag','Mrs L. Venter','Tue and Thu 14:30',13],['Rugby','flag','Mr Mokoena','Mon and Wed 15:00',11],['Athletics','trend','Coach L. Tau','Fri 14:00',10],['Debating','msg','Ms T. Mahlangu','Tue 14:00',17],['Transport users','bus','Ms S. Mbele','Every school day',4]].map(([n,icon,lead,when,k])=>({n,icon,lead,when,kind:icon==='bus'?'service':'activity',m:everyone().filter(x=>kidOf(x)?({Choir:'lerato',Hockey:'lerato',Rugby:'sipho',Athletics:'sipho'}[n]||kidOf(x).id)===kidOf(x).id&&n!=='Debating':hash(x+n)%k===0)}));
+const UP={rule:{year:40,must:true,exam:40},stay:{},moved:{}};
+const yearCls=n=>UP.moved[n]?.from||clsOf(n);
 const team=n=>TEAMS.find(t=>t.n===n);
 [['Choir','Spring concert',dt(2026,9,12),'School hall',['choir1','choir5','choir4','choir2','choir3','choir7','choir6']],['Hockey','1st team vs St Mary\'s',dt(2026,8,9),'St Mary\'s (away)',['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']],['Rugby','U14 festival',dt(2026,5,2),'Ridgeview (home)',['huddle','line','fend','pickup','maul','ruck']]].forEach(([g,t,d,place,p])=>team(g).m.filter(n=>!kidOf(n)&&hash(n)%5<2).forEach(n=>{const i=hash(n+g)%p.length;FAMILY.albums.push({cat:'extra',act:g,who:n,t,d,place,imgs:[p[i],p[(i+2)%p.length]]})}));
 const namesIn=w=>Array.isArray(w)?w:w==='All learners'?everyone():/^Grade \d+$/.test(w)?Object.keys(CLASSES).filter(c=>parseInt(c)===+w.slice(6)).flatMap(roster):/^Class /.test(w)?CLASSES[w.slice(6)]?roster(w.slice(6)):[]:team(w)?team(w).m:[w];
@@ -370,11 +372,11 @@ const kidsIn=w=>{const l=new Set(namesIn(w));return KIDS.filter(k=>l.has(KIDNAME
 const whoText=w=>Array.isArray(w)?w.length>2?w.length+' learners':w.join(' and '):w;
 const FEES=[{id:'t4',t:'Term 4 2026',at:dt(2026,10,6),due:dt(2026,11,30),g:{8:1100,9:1100,10:1250,11:1250,12:1400},sib:0}];
 const LEDGER={};
-const accounts=()=>{const f=[{id:'home',n:HOME.name,m:KIDS.map(KIDNAME)},...FAMS],in_=new Set(f.flatMap(x=>x.m));return[...f,...everyone().filter(n=>!in_.has(n)).map(n=>({id:n,n:n.split(' ').slice(1).join(' '),m:[n]}))]};
+const accounts=()=>{const f=[{id:'home',n:HOME.name,m:KIDS.map(KIDNAME)},...FAMS],in_=new Set(f.flatMap(x=>x.m));return[...f,...[...everyone(),...Object.keys(UP.moved).filter(n=>!UP.moved[n].to)].filter(n=>!in_.has(n)).map(n=>({id:n,n:n.split(' ').slice(1).join(' '),m:[n]}))]};
 const payDay=w=>w.startsWith('Today')?NOW:new Date(w.replace(/^[A-Z][a-z]{2} /,'')+' 2026');
-const feeLines=x=>{const h=hash(x.id+'fees')%100,l=FEES.flatMap(f=>x.m.flatMap((n,i)=>{const c=parseInt(clsOf(n)),a=f.g[c]||0,o=[{t:f.t+' · '+n.split(' ')[0],a,d:f.at}];if(i&&f.sib)o.push({t:'Sibling discount · '+n.split(' ')[0],a:-Math.round(a*f.sib/100),d:f.at});return o}));
+const feeLines=x=>{const h=hash(x.id+'fees')%100,l=FEES.flatMap(f=>x.m.flatMap((n,i)=>{const c=parseInt(yearCls(n)),a=f.g[c]||0,o=[{t:f.t+' · '+n.split(' ')[0],a,d:f.at}];if(i&&f.sib)o.push({t:'Sibling discount · '+n.split(' ')[0],a:-Math.round(a*f.sib/100),d:f.at});return o}));
 if(x.id==='home')store.get('pay6',SEEDPAY).filter(r=>r.status==='paid').forEach(r=>r.parts.filter(p=>p[0]==='fees').forEach(p=>l.push({t:'Paid online',a:-p[1],d:payDay(r.when),how:'Card'})));
-else{const t=x.m.reduce((a,n)=>a+({8:1100,9:1100,10:1250,11:1250,12:1400}[parseInt(clsOf(n))]||0),0),d=schoolDay(1+hash(x.id+'day')%(TERMDAYS-2));if(h<56)l.push({t:'Paid online',a:-t,d,how:'Card'});else if(h<74)l.push({t:'Bank transfer',a:-t/2,d,how:'EFT'});else if(h<80)l.push({t:'Bursary',a:-t/2,d:dt(2026,10,7)});else if(h>91)l.unshift({t:'Term 3 balance',a:t/2,d:dt(2026,7,21),old:1})}
+else{const t=x.m.reduce((a,n)=>a+({8:1100,9:1100,10:1250,11:1250,12:1400}[parseInt(yearCls(n))]||0),0),d=schoolDay(1+hash(x.id+'day')%(TERMDAYS-2));if(h<56)l.push({t:'Paid online',a:-t,d,how:'Card'});else if(h<74)l.push({t:'Bank transfer',a:-t/2,d,how:'EFT'});else if(h<80)l.push({t:'Bursary',a:-t/2,d:dt(2026,10,7)});else if(h>91)l.unshift({t:'Term 3 balance',a:t/2,d:dt(2026,7,21),old:1})}
 return[...l,...(LEDGER[x.id]||[])].sort((a,b)=>a.d-b.d)};
 const feeOwed=x=>feeLines(x).reduce((a,l)=>a+l.a,0);
 const feeDue=()=>FEES.at(-1).due;
@@ -394,7 +396,7 @@ const pict=(id,w=480)=>/^(data|https):/.test(id)?id:PHOTOS[id]||/^\d/.test(id)?P
 const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.svg`;
 const crest=()=>INFO.crest?PHOTOS[INFO.crest].d:'img/crest.svg';
 const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b],['--em-soft',`color-mix(in srgb,${b} 10%,#fff)`],['--em-text',`color-mix(in srgb,${b} 85%,#000)`]].forEach(([k,v])=>b?r.setProperty(k,v):r.removeProperty(k))};
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
 load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(localStorage.getItem('lantern.db3.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
