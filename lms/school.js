@@ -351,6 +351,7 @@ finance:{n:'Finance',p:upto('all','pay','accounts','orders','talk')},
 shop:{n:'Shop and cafe',p:upto('all','shop','orders')},
 coach:{n:'Sport and culture',p:upto('own','learners','plan','news','gallery','forms','talk')}};
 const OWNFROM=()=>store.get('ownfrom',7);
+const signOutAll=h=>{const t=store.get('trust',{});t[h]=0;store.set('trust',t);store.set('kick',{h,at:Date.now()});return t};
 const ownSign=k=>parseInt(k.cls)>=OWNFROM();
 const GRADES=()=>[...new Set(Object.keys(CLASSES).map(c=>parseInt(c)))].sort((a,b)=>a-b);
 const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod',dept:'Maths and science'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach',dept:'Sport'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher',dept:DEPTS[['mahlangu','bruyn'].includes(id)?0:['botha','smit'].includes(id)?2:1]}))];
