@@ -9,7 +9,7 @@
 --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.07);
 --r:14px;--r2:10px;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
-html{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#8f9994 transparent}
+html{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#7f8a85 transparent}
 body{min-height:100dvh}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
