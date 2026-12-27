@@ -88,7 +88,11 @@ mount(cfg){
 this.cfg=cfg;this.nav=cfg.nav;this.tabs=cfg.tabs;
 document.body.innerHTML=`<div class="app"><aside class="side" id="side"></aside><div class="main"><header class="top" id="top"></header><main class="page" id="page" tabindex="-1"></main></div></div><nav class="bottom" id="bottom" aria-label="Main"></nav><div class="toasts" id="toasts" aria-live="polite"></div><div class="sr" id="live" aria-live="assertive"></div>`;
 this.chrome();
-addEventListener('hashchange',()=>this.render());
+history.scrollRestoration='manual';
+const spot=()=>{if((history.state?.y||0)!==scrollY)history.replaceState({y:scrollY},'')};let st;
+addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(spot,150)},{passive:true});
+document.addEventListener('click',spot,true);
+addEventListener('hashchange',()=>{clearTimeout(st);this.render()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&this.acts[a.dataset.act]){this.acts[a.dataset.act](a,e)}});
 document.addEventListener('change',e=>{const a=e.target.closest('[data-chg]');if(a&&this.acts[a.dataset.chg])this.acts[a.dataset.chg](a,e)});
 document.addEventListener('input',e=>{const a=e.target.closest('[data-inp]');if(a&&this.acts[a.dataset.inp])this.acts[a.dataset.inp](a,e)});
@@ -102,30 +106,39 @@ const c=this.cfg,cur=this.cur||'home';
 const navHtml=items=>items.map(n=>n.sep?`<div class="navlab">${esc(n.sep)}</div>`:`<a class="nav ${this.isOn(n)?'on':''}" href="#${n.hash}" data-g="nav-${n.id}">${ic(n.icon)}<span>${esc(n.label)}</span>${n.badge?`<span class="pill ${n.badgeCls||''}">${n.badge}</span>`:''}</a>`).join('');
 $('#side').innerHTML=`<div class="brand"><div class="mark">${ic('logo')}</div><div><b>${esc(c.brand)}</b><span>${esc(c.sub)}</span></div></div>${navHtml(this.nav)}<div class="foot">${c.foot||''}</div>`;
 const un=c.unread&&c.unread();
-$('#top').innerHTML=`<button class="ask" data-act="ask" data-g="ask">${ic('compass')}<span class="lbl">${esc(c.askLabel||'Where is…?')}</span><kbd>/</kbd></button><div class="who">${c.topExtra?c.topExtra():''}<button class="iconbtn ${un?'ringing':''}" data-act="notifs" aria-label="${un?'New notifications':'Notifications'}" data-g="bell">${ic('bell')}${un?'<span class="dot"></span>':''}</button><button class="iconbtn" data-act="me" aria-label="Account" data-g="me"><span class="av">${esc(c.initials())}</span></button></div>`;
+$('#top').innerHTML=`<button class="ask" data-act="ask" data-g="ask">${ic('compass')}<span class="lbl">${esc(c.askLabel||'Where is…?')}</span><kbd>/</kbd></button>${c.find?c.find():''}<div class="who">${c.topExtra?c.topExtra():''}<button class="iconbtn ${un?'ringing':''}" data-act="notifs" aria-label="${un?'New notifications':'Notifications'}" data-g="bell">${ic('bell')}${un?'<span class="dot"></span>':''}</button><button class="iconbtn" data-act="me" aria-label="Account" data-g="me"><span class="av">${esc(c.initials())}</span></button></div>`;
 $('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id),on=this.isOn(n);return `<button class="${on?'on':''} ${id==='home'?'hub':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}" ${on?'aria-current="page"':''}><span class="tico">${ic(n.icon)}</span><span class="tl">${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+(this.nav.every(n=>n.sep||this.tabs.includes(n.id))?'':`<button data-act="more" data-g="tab-more"><span class="tico">${ic('more')}</span><span class="tl">More</span></button>`);
 },
 isOn(n){if(!n||n.sep)return false;const b=(this.cur||'home');return n.hash===this.curHash||(n.match||[n.hash]).includes(b)},
 render(){
-const h=decodeURIComponent(location.hash.slice(1))||'home';
-const [base,...rest]=h.split('-');const arg=rest.join('-');
-const fn=this.routes[base]||this.routes.home;
+const h=decodeURIComponent(location.hash.slice(1))||'home',was=this.curHash;
+if(!this.cfg.motion||was==null||was===h||!document.startViewTransition||calm()){this.draw(h);return}
+const card=x=>$$('#page [data-open]').find(e=>e.dataset.open===x),hero=()=>$('#page [data-hero]'),up=card(h),old=up||hero();
+if(!old){this.draw(h);$('#page').animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});return}
+old.style.viewTransitionName='open';
+const t=document.startViewTransition(()=>{this.draw(h);const n=up?hero():old&&card(was);if(n){n.style.viewTransitionName='open';t.finished.finally(()=>{n.style.viewTransitionName=''})}});
+const late=setTimeout(()=>t.skipTransition(),350);t.ready.then(()=>clearTimeout(late),()=>{});t.finished.catch(()=>{})},
+draw(h){
+const [base,...rest]=h.split('-'),arg=rest.join('-'),fn=this.routes[base]||this.routes.home,same=this.curHash===h;
 this.cur=this.routes[base]?base:'home';this.curHash=h;
 closeLayer(true);
 $('#page').innerHTML=fn(arg);
 this.chrome();
 document.title=(this.title||this.cfg.brand)+' · '+this.cfg.titleSuffix;
-scrollTo({top:0});
+this.cfg.onRender?.();
+if(!same)scrollTo({top:history.state?.y||0,behavior:'instant'});
 const ab=this.routes[base]?base:'home';if(this.after[ab])this.after[ab](arg);
 Guide.refresh();
 },
 go(h){if(location.hash.slice(1)===h)this.render();else location.hash=h}
 };
 App.acts.go=a=>App.go(a.dataset.h);
+const squash=async(f,max=2000,q=.82)=>{const b=await createImageBitmap(f).catch(()=>null);if(!b)return null;const m=Math.min(1,max/Math.max(b.width,b.height)),v=document.createElement('canvas');v.width=Math.round(b.width*m);v.height=Math.round(b.height*m);const g=v.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(b,0,0,v.width,v.height);b.close();const o=await new Promise(k=>v.toBlob(k,'image/webp',q));return{blob:m===1&&o.size>=f.size?f:o,w:v.width,h:v.height}};
+const dataUrl=b=>new Promise(k=>{const r=new FileReader();r.onload=()=>k(r.result);r.readAsDataURL(b)});
 const Files={
 db:()=>new Promise((ok,no)=>{const r=indexedDB.open('lantern-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
 async run(mode,fn){const db=await this.db();try{return await new Promise((ok,no)=>{const t=db.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
-async put(f,mb=20){if(f.size>mb*1e6){toast(`Files up to ${mb} MB`,'alert');return null}const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await this.run('readwrite',s=>s.put(f,id))}catch(e){toast('This device has no space for that file','alert');return null}return{id,n:f.name,t:f.type,kb:Math.max(1,Math.round(f.size/1024))}},
+async put(f,mb=20){const n=f.name;if(/^image\//.test(f.type))f=(await squash(f))?.blob||f;if(f.size>mb*1e6){toast(`Files up to ${mb} MB`,'alert');return null}const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await this.run('readwrite',s=>s.put(f,id))}catch(e){toast('This device has no space for that file','alert');return null}return{id,n:f.name||n.replace(/\.\w+$/,''),t:f.type,kb:Math.max(1,Math.round(f.size/1024))}},
 wipe(){return this.run('readwrite',s=>s.clear())}};
 const fsize=f=>f.kb>1024?(f.kb/1024).toFixed(1)+' MB':f.kb+' KB';
 const fileB=(f,l='Open')=>f?`<button type="button" class="btn sm" data-act="openfile" data-f="${esc(JSON.stringify(f))}">${ic('file','sm')} ${l}</button>`:'';

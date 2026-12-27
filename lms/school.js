@@ -104,8 +104,8 @@ eng:[['Comprehension',6,6],['Summary writing',5,5],['Narrative essays',7,7],['La
 afr:[['Begrip',6,6],['Opsomming',5,5],['Taalstrukture',8,8],['Mondeling',5,5],['Letterkunde',6,4],['Opstel',4,0,'Opens after Letterkunde']],
 lif:[['Microorganisms',7,7],['Plant diversity',7,7],['Photosynthesis',8,8],['Animal nutrition',7,7],['Cellular respiration',8,6],['Human impact',12,0,'Opens after Cellular respiration']]},
 classes:[[1,'mat','07:45','08:30','Lesson'],[1,'eng','08:30','09:15','Lesson'],[1,'phy','10:00','11:30','Double lesson'],[2,'afr','07:45','08:30','Les'],[2,'lif','09:15','10:00','Lesson'],[2,'mat','11:30','12:15','Lesson'],[3,'phy','07:45','08:30','Lesson'],[3,'eng','10:00','10:45','Lesson'],[4,'mat','07:45','09:15','Double lesson'],[5,'lif','08:30','10:00','Practical']],
-exams:[['mat',dt(2026,11,12,8,0),'3 h','School hall','Desk 31'],['phy',dt(2026,11,16,8,0),'3 h','School hall','Desk 31'],['eng',dt(2026,11,18,8,0),'2.5 h','School hall','Desk 31'],['lif',dt(2026,11,20,8,0),'2.5 h','School hall','Desk 31'],['afr',dt(2026,11,24,8,0),'2 h','School hall','Desk 31']],
-events:[[dt(2026,10,16,8,0),'Sports day','Sports field','event'],[dt(2026,10,30,18,0),'Grade 12 valedictory','School hall','event'],[dt(2026,11,6),'Civvies day','All grades','event'],[dt(2026,11,12),'Final exams begin','Until 26 Nov','event'],[dt(2026,11,27,18,0),'Prize-giving evening','School hall','event'],[dt(2026,12,1,7,30),'Sports awards breakfast','School hall','event'],[dt(2026,12,3,18,30),'Carols evening','Quad','event'],[dt(2026,12,4,12,0),'Report cards','From the class teacher','event'],[dt(2026,12,9,12,0),'School closes','','closed'],[dt(2027,1,14,7,30),'School opens for 2027','','closed'],[dt(2027,1,29),'Grade 9 camp','Magaliesberg, 3 days','event'],[dt(2027,2,4,18,0),'Parents\' evening','Classrooms','event']]
+exams:[['mat',dt(2026,11,12,8,0),'3 h','School hall','Desk 31'],['phy',dt(2026,11,16,8,0),'3 h','School hall','Desk 31'],['eng',dt(2026,11,18,8,0),'2.5 h','School hall','Desk 31'],['lif',dt(2026,11,20,8,0),'2.5 h','School hall','Desk 31'],['afr',dt(2026,11,24,8,0),'2 h','School hall','Desk 31'],['phy',dt(2026,11,4,7,45),'45 min','Lab 2','','test']],
+events:[[dt(2026,10,16,8,0),'Sports day','Sports field','event'],[dt(2026,10,30,18,0),'Grade 12 valedictory','School hall','event'],[dt(2026,11,6),'Civvies day','All grades','event'],[dt(2026,11,12),'Final exams begin','Until 26 Nov','event'],[dt(2026,11,27,18,0),'Prize-giving evening','School hall','event'],[dt(2026,12,1,7,30),'Sports awards breakfast','School hall','event'],[dt(2026,12,3,18,30),'Carols evening','Quad','event'],[dt(2026,12,4,12,0),'Report cards','From the class teacher','event'],[dt(2026,12,9,12,0),'School closes','','closed'],[dt(2027,1,14,7,30),'School opens for 2027','','closed'],[dt(2027,1,29),'Grade 9 camp','Magaliesberg, 3 days','event'],[dt(2027,2,4,18,0),'Parent evening','Classrooms','event']]
 };
 
 const SIPHO={...SCHOOL,
@@ -142,34 +142,38 @@ a9:[['Begrip',6,6],['Opsomming',5,5],['Taalstrukture',8,6],['Letterkunde',6,0,'O
 t9:[['Structures',7,7],['Levers and gears',7,7],['Electrical systems',7,1]],
 c9:[['Colour and shade',6,6],['Rhythm and beat',7,7],['Drama skills',7,3]]},
 classes:[[1,'n9','07:45','08:30','Lesson'],[1,'m9','08:30','09:15','Lesson'],[1,'e9','10:00','10:45','Lesson'],[2,'m9','07:45','08:30','Lesson'],[2,'t9','10:00','11:30','Workshop'],[3,'a9','07:45','08:30','Les'],[3,'c9','09:15','10:45','Studio'],[3,'n9','11:30','12:15','Lesson'],[4,'e9','07:45','08:30','Lesson'],[4,'m9','10:00','10:45','Lesson'],[5,'t9','07:45','08:30','Lesson'],[5,'a9','10:00','10:45','Les']],
-exams:[['m9',dt(2026,11,12,11,0),'2 h','School hall','Desk 74'],['n9',dt(2026,11,16,11,0),'2 h','School hall','Desk 74'],['e9',dt(2026,11,18,11,0),'2 h','School hall','Desk 74'],['t9',dt(2026,11,20,11,0),'1.5 h','School hall','Desk 74'],['a9',dt(2026,11,24,11,0),'1.5 h','School hall','Desk 74'],['c9',dt(2026,11,25,11,0),'1 h','School hall','Desk 74']]
+exams:[['m9',dt(2026,11,12,11,0),'2 h','School hall','Desk 74'],['n9',dt(2026,11,16,11,0),'2 h','School hall','Desk 74'],['e9',dt(2026,11,18,11,0),'2 h','School hall','Desk 74'],['t9',dt(2026,11,20,11,0),'1.5 h','School hall','Desk 74'],['a9',dt(2026,11,24,11,0),'1.5 h','School hall','Desk 74'],['c9',dt(2026,11,25,11,0),'1 h','School hall','Desk 74'],['m9',dt(2026,11,5,10,0),'45 min','Room 3','','test']]
 };
 
 const FIRST=['Ayanda','Kabelo','Zanele','Thabo','Pieter','Amahle','Sibusiso','Lindiwe','Ruan','Keabetswe','Jayden','Mpho','Tshepo','Nomsa','Liam','Palesa','Karabo','Refilwe','Bongani','Michelle','Lwazi','Neo','Ofentse','Tumelo','Boitumelo','Kgothatso','Hannah','Siyabonga','Precious','Dineo','Johan','Aaliyah','Lesedi'];
 const SUR=['Mokoena','Nkosi','Khumalo','Molefe','Sithole','van der Merwe','Ndlovu','Dube','Mahlaba','Botha','Moloi','Naidoo','Pretorius','Zulu','Mabaso','Masilela','Mthembu','Nel','Radebe','Shabalala','Kekana','Maseko','Tshabalala','Coetzee'];
-const mates=(n,seed)=>Array.from({length:n},(_,i)=>FIRST[(i*7+seed)%FIRST.length]+' '+SUR[(i*5+seed*3)%SUR.length]).sort();
+const KNOWN={'8A':['Johan van der Merwe'],'9A':['Lindiwe Zulu'],'10B':['Hannah van der Merwe','Hannah Pretorius'],'11A':['Karabo Molefe','Bongani Zulu'],'11B':['Ayanda Mokoena','Kabelo Molefe'],'12A':['Aaliyah Naidoo'],'12B':['Ruan Pretorius','Ruan Nel']};
+const USED=new Set(Object.values(KNOWN).flat());
+const mates=(n,seed,k)=>{const l=[...(KNOWN[k]||[])];for(let i=0;l.length<n;i++){let j=i*5+seed*3,x;do x=FIRST[(i*7+seed)%FIRST.length]+' '+SUR[j++%SUR.length];while(USED.has(x));USED.add(x);l.push(x)}return l.sort()};
 const CLASSES={'8A':['Mrs L. Venter','Room 1',31,9],'8B':['Mr Smit','Workshop',29,12],'9A':['Mr Mokoena','Lab 3',32,15],'9D':['Ms Ferreira','Room 3',33,5],'10A':['Mrs B. Ndlovu','Lab 1',30,18],'10B':['Mnr P. de Bruyn','Room 9',28,21],'11A':['Mr K. Pillay','Room 14',36,24],'11B':['Ms T. Mahlangu','Room 7',30,2],'12A':['Mrs L. Venter','Lab 2',27,27],'12B':['Ms Botha','Art room',25,30]};
-Object.entries(CLASSES).forEach(([k,v])=>{CLASSES[k]={name:'Class '+k,teacher:v[0],room:v[1],mates:mates(v[2],v[3]),tt:[]}});
+Object.entries(CLASSES).forEach(([k,v])=>{CLASSES[k]={name:'Class '+k,teacher:v[0],room:v[1],mates:mates(v[2],v[3],k),tt:[]}});
 const mask=n=>{const p=n.split(' '),f=p.shift(),s=p.join(' ');return f+' '+s.slice(0,3)+'•'.repeat(Math.max(2,s.length-3))};
 
-const KIDS=[{id:'lerato',name:'Lerato',grade:'Grade 11 · 11B',cls:'11B',data:SCHOOL,abs:[9],why:{9:'Sick note received'},lates:[],report:'A hard-working term. Keep the same focus in Physical Sciences.',rank:{cls:[4,31],gr:[18,186],star:'Top 10% of Grade 11'},honours:['colours','top']},
-{id:'sipho',name:'Sipho',grade:'Grade 9 · 9D',cls:'9D',data:SIPHO,abs:[2,5,11,16],why:{2:'Sick note received',5:'Doctor or dentist',11:'Family matter'},lates:[7,13],report:'Sipho is settling in well. More effort with homework, please.',rank:{cls:[14,34],gr:[96,212],star:''},honours:[]}];
-const FAMILY={fees:{rows:[['Term 4 · Lerato',1250],['Term 4 · Sipho',1100],['Paid 15 Oct',-500]],ref:'DLAMINI0417'},hero:'family',
+const KIDS=[{id:'lerato',name:'Lerato',grade:'Grade 11 · 11B',cls:'11B',data:SCHOOL,abs:[9],why:{9:'Sick note received'},lates:[],report:'A hard-working term. Keep the same focus in Physical Sciences.',rank:{cls:[4,31],gr:[6,67],star:'Top 10% of Grade 11'},honours:['colours','top']},
+{id:'sipho',name:'Sipho',grade:'Grade 9 · 9D',cls:'9D',data:SIPHO,abs:[2,5,11,16],why:{2:'Sick note received',5:'Doctor or dentist',11:'Family matter'},lates:[7,13],report:'Sipho is settling in well. More effort with homework, please.',rank:{cls:[14,34],gr:[31,67],star:''},honours:[]}];
+const FAMILY={
 awards:[{k:'lerato',t:'Top 3 in Grade 11 English',d:'Term 3, 2026'},{k:'sipho',t:'Best Technology project',d:'Term 2, 2026'},{k:'lerato',t:'Academic colours',d:'Prize-giving 2025'}],
 albums:[
-{cat:'events',k:['lerato','sipho'],t:'Sports day',d:dt(2026,10,16),place:'Ridgeview sports field',imgs:['race','finish','hug','race2','race5','race4','race3']},
-{cat:'events',k:['lerato','sipho'],t:'First day of school',d:dt(2026,1,14),place:'Ridgeview High',imgs:['mates1','class1','girl','mates3','desk','hands','mates4']},
-{cat:'events',k:['lerato'],t:'Prize-giving evening',d:dt(2025,11,28),place:'School hall',imgs:['hall','trophy','crowd']},
-{cat:'events',k:['sipho'],t:'Grade 7 class photos',d:dt(2024,8,22),place:'Witpoort Primary',imgs:['mates2','class2','class3','pals1','class4','pals2']},
-{cat:'events',k:['sipho'],t:'Grade 5 fun day',d:dt(2022,9,16),place:'Witpoort Primary',imgs:['fun3','fun2','fun5','fun4','fun1']},
-{cat:'events',k:['lerato'],t:'Grade 4 fun day',d:dt(2019,9,13),place:'Witpoort Primary',imgs:['fun4','fun1','fun2','fun3','fun5']},
-{cat:'grad',k:['sipho'],t:'Grade 7 graduation',d:dt(2024,11,27),place:'Witpoort Primary',imgs:['party','hats']},
-{cat:'grad',k:['lerato'],t:'Grade 7 graduation',d:dt(2022,11,25),place:'Witpoort Primary',imgs:['toss','hats']},
-{cat:'grad',k:['lerato'],t:'Grade R graduation',d:dt(2015,11,27),place:'Witpoort Primary',imgs:['gradr1','gradr2','gradr3','gradr4','gradr5']},
-{cat:'extra',act:'Choir',k:['lerato'],t:'Spring concert',d:dt(2026,9,12),place:'School hall',imgs:['choir1','choir5','choir4','choir2','choir3','choir7','choir6']},
-{cat:'extra',act:'Hockey',k:['lerato'],t:'1st team vs St Mary\'s',d:dt(2026,8,9),place:'St Mary\'s (away)',imgs:['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']},
-{cat:'extra',act:'Rugby',k:['sipho'],t:'U14 festival',d:dt(2026,5,2),place:'Ridgeview (home)',imgs:['huddle','line','fend','pickup']},
-{cat:'extra',act:'Rugby',k:['sipho'],t:'U14A vs Waterkloof',d:dt(2026,3,14),place:'Waterkloof (away)',imgs:['maul','ruck','carry','tackle1','tackle2']}]};
+{cat:'events',who:'Lerato Dlamini',t:'Sports day',d:dt(2026,10,16),place:'Ridgeview sports field',imgs:['finish','hug','race2','race5']},
+{cat:'events',who:'Sipho Dlamini',t:'Sports day',d:dt(2026,10,16),place:'Ridgeview sports field',imgs:['race','race4','race3']},
+{cat:'events',who:'Lerato Dlamini',t:'First day of school',d:dt(2026,1,14),place:'Ridgeview High',imgs:['mates1','girl','mates3','hands']},
+{cat:'events',who:'Sipho Dlamini',t:'First day of school',d:dt(2026,1,14),place:'Ridgeview High',imgs:['class1','desk','mates4']},
+{cat:'events',who:'Lerato Dlamini',t:'Prize-giving evening',d:dt(2025,11,28),place:'School hall',imgs:['hall','trophy','crowd']},
+{cat:'events',who:'Sipho Dlamini',t:'Grade 7 class photos',d:dt(2024,8,22),place:'Witpoort Primary',imgs:['mates2','class2','class3','pals1','class4','pals2']},
+{cat:'events',who:'Sipho Dlamini',t:'Grade 5 fun day',d:dt(2022,9,16),place:'Witpoort Primary',imgs:['fun3','fun2','fun5','fun4','fun1']},
+{cat:'events',who:'Lerato Dlamini',t:'Grade 4 fun day',d:dt(2019,9,13),place:'Witpoort Primary',imgs:['fun4','fun1','fun2','fun3','fun5']},
+{cat:'grad',who:'Sipho Dlamini',t:'Grade 7 graduation',d:dt(2024,11,27),place:'Witpoort Primary',imgs:['party','hats']},
+{cat:'grad',who:'Lerato Dlamini',t:'Grade 7 graduation',d:dt(2022,11,25),place:'Witpoort Primary',imgs:['toss','hats']},
+{cat:'grad',who:'Lerato Dlamini',t:'Grade R graduation',d:dt(2015,11,27),place:'Witpoort Primary',imgs:['gradr1','gradr2','gradr3','gradr4','gradr5']},
+{cat:'extra',act:'Choir',who:'Lerato Dlamini',k:['lerato'],t:'Spring concert',d:dt(2026,9,12),place:'School hall',imgs:['choir1','choir5','choir4','choir2','choir3','choir7','choir6']},
+{cat:'extra',act:'Hockey',who:'Lerato Dlamini',k:['lerato'],t:'1st team vs St Mary\'s',d:dt(2026,8,9),place:'St Mary\'s (away)',imgs:['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']},
+{cat:'extra',act:'Rugby',who:'Sipho Dlamini',k:['sipho'],t:'U14 festival',d:dt(2026,5,2),place:'Ridgeview (home)',imgs:['huddle','line','fend','pickup']},
+{cat:'extra',act:'Rugby',who:'Sipho Dlamini',k:['sipho'],t:'U14A vs Waterkloof',d:dt(2026,3,14),place:'Waterkloof (away)',imgs:['maul','ruck','carry','tackle1','tackle2']}]};
 const CATS={events:'Events',grad:'Graduations',extra:'Extracurricular'};
 const FIT=['XS','S','M','L','XL'],NUM=['30','32','34','36','38'];
 const it=(sec,n,p,img,x={})=>({sec,n,p,img,...x});
@@ -264,10 +268,10 @@ LESSONS.Trigonometry.names=TOPICS;
 const QS=[{q:'In a right-angled triangle, sin θ equals:',o:['adjacent ÷ hypotenuse','opposite ÷ hypotenuse','opposite ÷ adjacent','hypotenuse ÷ opposite'],a:1},{q:'What is the value of cos 60°?',o:['0','½','√3⁄2','1'],a:1},{q:'sin²θ + cos²θ equals:',o:['0','tan θ','1','2'],a:2},{q:'A fair die is rolled once. P(a number greater than 4) is:',o:['1⁄6','1⁄3','1⁄2','2⁄3'],a:1},{q:'The turning point of y = (x − 2)² + 3 is:',o:['(2; 3)','(−2; 3)','(2; −3)','(3; 2)'],a:0}];
 const NEWS=[
 {cat:'Exams',icon:'pen',t:'Final exams begin',by:'Principal',at:dt(2026,10,30,8,15),when:dt(2026,11,12,8,0),x:'Your exam days and desks are in the calendar. Bring two black pens and a calculator.',h:'calendar'},
-{cat:'Enrolment',icon:'form',t:'Re-enrolment for 2027 closes',by:'Principal',at:dt(2026,10,30,7,45),when:dt(2026,11,30,16,0),x:'Parents confirm each child\'s place in the app.',ph:'form-reenrol'},
+{cat:'Enrolment',icon:'form',t:'Re-enrolment for 2027 closes',by:'Principal',at:dt(2026,10,30,7,45),when:dt(2026,11,30,16,0),x:'Parents/guardians confirm each child\'s place in the app.',ph:'form-reenrol'},
 {cat:'Event',icon:'award',t:'Prize-giving evening',by:'Principal',at:dt(2026,10,28,10,0),when:dt(2026,11,27,18,0),x:'School hall. Families are welcome.'},
 {cat:'Fundraiser',icon:'shirt',t:'Civvies day',by:'Learner council',at:dt(2026,10,27,13,20),when:dt(2026,11,6,7,30),x:'The money goes to the library fund.',px:'R10 each, under Payments. The money goes to the library fund.',ph:'payments'},
-{cat:'Volunteers',icon:'users',t:'Helpers for the carols evening',by:'Parents\' association',at:dt(2026,10,26,15,0),when:dt(2026,12,3,18,30),x:'We need 12 parents to help with refreshments. Reply to the email we sent if you can help.'}];
+{cat:'Volunteers',icon:'users',t:'Helpers for the carols evening',by:'Parents and guardians\' association',at:dt(2026,10,26,15,0),when:dt(2026,12,3,18,30),x:'We need 12 parents/guardians to help with refreshments. Reply to the email we sent if you can help.'}];
 const EXN=(id,x)=>({exam:id,x,at:dt(2026,10,19,9,0)});
 const SNOTES={
 mat:[{cat:'Extra class',icon:'users',t:'Extra lesson: Probability',at:dt(2026,10,30,13,10),when:dt(2026,11,4,14,30),x:'Room 14. Bring your exercise 6.3 homework.',h:'support'},{cat:'Quiz',icon:'quiz',t:'Exam preparation quiz closes',at:dt(2026,10,30,8,0),when:dt(2026,11,5,20,0),x:'30 minutes, one attempt.',h:'task-mat-ex'},EXN('mat','Topics 1 to 8. Formula sheet provided.'),{cat:'Marks',icon:'chart',t:'Investigation marks are out',at:dt(2026,9,18,14,0),x:'The memo is under Topic 7, Measurement.',h:'grades-mat'}],
@@ -285,37 +289,38 @@ const SEEDP={mahlangu:[['them','Lerato did very well in her oral.','Thu 10:12']]
 const PACKS={lerato:{g:'Grade 12',l:[['A4 hardcover books, 192 pages',7,42],['Exam pads',3,35],['Ring binder with dividers',2,68],['Black pens, pack of 5',2,25],['Pencils and eraser set',1,48],['Highlighters, pack of 4',1,55],['Maths set',1,65],['Scientific calculator',1,340],['Graph paper pad',1,38],['Glue stick',2,22],['Book covers, pack of 10',1,45]]},
 sipho:{g:'Grade 10',l:[['A4 hardcover books, 192 pages',9,42],['Exam pads',2,35],['Ring binder with dividers',1,68],['Black pens, pack of 5',2,25],['Pencils and eraser set',1,48],['Colouring pencils, pack of 24',1,85],['Maths set',1,65],['Scientific calculator',1,340],['Glue stick',2,22],['Scissors',1,28],['Book covers, pack of 10',1,45]]}};
 const DUES=[
-{id:'bus',g:'school',icon:'bus',t:'Transport',s:'Term 1 2027',each:1200,kids:['lerato','sipho'],by:dt(2027,1,14)},
-{id:'lib',g:'school',icon:'book',t:'Library fine',s:'Book 12 days late',each:24,kids:['lerato'],by:dt(2026,11,20)},
-{id:'win',g:'school',icon:'alert',t:'Damage fine',s:'Broken window',each:180,kids:['sipho'],by:dt(2026,11,30)},
-{id:'civ',g:'event',icon:'shirt',t:'Civvies day',s:'Fundraiser',each:10,kids:['lerato','sipho'],by:dt(2026,11,6)},
-{id:'choir',g:'event',icon:'bus',t:'Choir festival in Pretoria',s:'Trip',each:180,kids:['lerato'],by:dt(2026,11,9)},
-{id:'camp',ref:'CAMP',g:'event',icon:'bus',t:'Grade 9 camp',s:'Trip',each:1450,kids:['sipho'],by:dt(2026,11,13),form:'camp'},
-{id:'hockey',g:'event',icon:'award',t:'Hockey club',s:'Extracurricular',each:350,kids:['lerato'],by:dt(2027,1,22)},
-{id:'rugby',g:'event',icon:'award',t:'Rugby club',s:'Extracurricular',each:350,kids:['sipho'],by:dt(2027,1,22)}];
+{id:'bus',g:'school',icon:'bus',t:'Transport',s:'Term 1 2027',each:1200,who:'Transport users',kids:['lerato','sipho'],by:dt(2027,1,14)},
+{id:'lib',g:'school',icon:'book',t:'Library fine',s:'Book 12 days late',each:24,who:'Lerato Dlamini',kids:['lerato'],by:dt(2026,11,20)},
+{id:'win',g:'school',icon:'alert',t:'Damage fine',s:'Broken window',each:180,who:'Sipho Dlamini',kids:['sipho'],by:dt(2026,11,30)},
+{id:'civ',g:'event',icon:'shirt',t:'Civvies day',s:'Fundraiser',each:10,who:'All learners',kids:['lerato','sipho'],by:dt(2026,11,6)},
+{id:'choir',g:'event',icon:'bus',t:'Choir festival in Pretoria',s:'Trip',each:180,who:'Choir',kids:['lerato'],by:dt(2026,11,9)},
+{id:'camp',ref:'CAMP',g:'event',icon:'bus',t:'Grade 9 camp',s:'Trip',each:1450,who:'Grade 9',kids:['sipho'],by:dt(2026,11,13),form:'camp'},
+{id:'hockey',g:'event',icon:'award',t:'Hockey club',s:'Club fee',each:350,who:'Hockey',kids:['lerato'],by:dt(2027,1,22)},
+{id:'rugby',g:'event',icon:'award',t:'Rugby club',s:'Club fee',each:350,who:'Rugby',kids:['sipho'],by:dt(2027,1,22)}];
 const MED0={lerato:[['Allergies',''],['Conditions and medicine',''],['Medical aid',''],['Doctor','']],sipho:[['Allergies',''],['Conditions and medicine',''],['Medical aid',''],['Doctor','']]};
 const EMERG0=[];
 const PICK0=[];
 const SEEDPAY=[{id:'P-1056',parts:[['event',120,'main','ATHLETICS']],what:'Athletics club · Sipho',amt:120,when:'Today 08:12',status:'pending'},{id:'P-1055',parts:[['stationery',65,'main','STAT']],what:'Maths set',kid:'sipho',amt:65,when:'Sat 31 Oct',status:'failed',note:'The bank declined the card. No money was taken.'},{id:'P-1051',parts:[['cafe',50,'main','CAFE']],what:'Chicken wrap, Orange juice',kid:'lerato',amt:50,when:'Fri 30 Oct',status:'paid'},{id:'P-1048',parts:[['stationery',25,'main','STAT']],what:'Black pens, pack of 5',kid:'sipho',amt:25,when:'Tue 27 Oct',status:'paid'},{id:'P-1042',parts:[['fees',500,'main','FEES']],what:'School fees · Term 4',amt:500,when:'15 Oct',status:'paid'},{id:'P-1040',parts:[['stationery',35,'main','STAT']],what:'Exam pad',kid:'lerato',amt:35,when:'14 Oct',status:'paid'}];
 const SEEDASK=[{id:'RQ-SEED1',sums:{gear:110},kid:'sipho',what:'Rugby pin, Crest socks (size 6–8)',lines:[['Rugby pin',35],['Crest socks (size 6–8)',75]],amt:110,cafe:false,at:'Today 07:50',status:'waiting'}];
 const EVENTS=SCHOOL.events;
-const INFO={name:'Ridgeview High',full:'Ridgeview High School',brand:'',crest:'',feesDue:'Due 30 Nov',feesWarn:'not paid by 31 Jan 2027: no entry to school grounds',slots:['10:00 break','12:15 break'],collect:'12 Jan 2027',extra:'Maths and Science, Wednesdays 14:30',extraSubs:['Mathematics','Physical Sciences'],extraDays:['Wed 4 Nov · 14:30','Wed 11 Nov · 14:30'],nameFee:60,latePct:10,mail:'office@ridgeview.example',hours:'Mon to Fri, 07:30 to 14:30'};
+const INFO={name:'Ridgeview High',full:'Ridgeview High School',brand:'',crest:'',feesWarn:'Can’t pay by the due date? Please talk to the school office about a payment plan.',slots:['10:00 break','12:15 break'],collect:'12 Jan 2027',extra:'Maths and Science, Wednesdays 14:30',extraSubs:['Mathematics','Physical Sciences'],extraDays:['Wed 4 Nov · 14:30','Wed 11 Nov · 14:30'],nameFee:60,latePct:10,mail:'office@ridgeview.example',hours:'Mon to Fri, 07:30 to 14:30'};
 const FORMS=[
-{id:'reenrol',icon:'form',t:'Re-enrolment for 2027',from:'Principal',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,30),n0:312,of:540,q:[{t:'Next year',k:'pick',o:['Returning in 2027','Leaving at the end of 2026'],each:true},{t:'Our contact details and address are still correct',k:'tick',o:[]}]},
-{id:'camp',icon:'bus',t:'Grade 9 camp',from:'Mr Mokoena · Grade 9 head',x:'Magaliesberg, 29–31 Jan 2027. The bus leaves school at 07:00 on Friday. The price covers the bus, meals, activities and 2 nights’ stay.',who:'Grade 9',kids:['sipho'],cd:dt(2026,11,13),pay:1450,n0:141,of:165,q:[{t:'May your child go?',k:'yn',o:[],each:true},{t:'Anything the teachers should know',k:'text',o:[]},{t:'I have read the indemnity and the camp rules',k:'tick',o:[]}]},
-{id:'subjects',icon:'book',t:'Grade 10 subject choices',from:'Mrs Botha · Grade 9 head',x:'English HL, Afrikaans FAL and Life Orientation are compulsory.',who:'Grade 9',kids:['sipho'],cd:dt(2026,11,20),n0:97,of:165,q:[{t:'Maths',k:'pick',o:['Mathematics','Mathematical Literacy']},{t:'Group A',k:'pick',o:['Physical Sciences','History','Accounting']},{t:'Group B',k:'pick',o:['Life Sciences','Geography','Business Studies']},{t:'Group C',k:'pick',o:['Computer Applications Technology','Visual Arts','Tourism']}]},
-{id:'sport',icon:'award',t:'Summer sport and clubs',from:'Sports office',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,6),n0:388,of:540,q:[{t:'Sport and clubs',k:'many',o:['Athletics','Swimming','Tennis','Cricket','Choir','Debating','Chess','Robotics club'],each:true}]},
-{id:'report',icon:'file',t:'Term 3 reports',from:'Class teachers',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,9),report:true,n0:455,of:540,q:[{t:'I have read this report',k:'tick',o:[],each:true},{t:'Message to the class teacher',k:'text',o:[]}]},
-{id:'transport',icon:'bus',t:'School transport for 2027',from:'Transport office',x:'R 1 200 per child per term, under Payments.',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,30),n0:64,of:140,q:[{t:'Route',k:'pick',o:['Route 1 · Witpoort and Die Heuwel','Route 2 · Reyno Ridge and Del Judor','Route 3 · Kwa-Guqa','Not using school transport'],each:true},{t:'Trips',k:'many',o:['Morning','Afternoon'],each:true}]},
-{id:'poll',icon:'chart',t:'School start time in 2027',from:'School governing body',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,15),n0:412,of:540,q:[{t:'Should school start at 07:30 or 07:45 next year?',k:'pick',o:['07:30','07:45','No preference'],res:[58,31,11]},{t:'How useful was parents’ evening?',k:'rate',o:[]}]}];
+{id:'reenrol',icon:'form',t:'Re-enrolment for 2027',from:'Principal',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,30),pc:58,q:[{t:'Next year',k:'pick',o:['Returning in 2027','Leaving at the end of 2026'],each:true},{t:'Our contact details and address are still correct',k:'tick',o:[]}]},
+{id:'camp',icon:'bus',t:'Grade 9 camp',from:'Mr Mokoena · Grade 9 head',x:'Magaliesberg, 29–31 Jan 2027. The bus leaves school at 07:00 on Friday. The price covers the bus, meals, activities and 2 nights’ stay.',who:'Grade 9',kids:['sipho'],cd:dt(2026,11,13),pay:1450,pc:85,q:[{t:'May your child go?',k:'yn',o:[],each:true},{t:'Anything the teachers should know',k:'text',o:[]},{t:'I have read the indemnity and the camp rules',k:'tick',o:[]}]},
+{id:'subjects',icon:'book',t:'Grade 10 subject choices',from:'Mrs Botha · Grade 9 head',x:'English HL, Afrikaans FAL and Life Orientation are compulsory.',who:'Grade 9',kids:['sipho'],cd:dt(2026,11,20),pc:59,q:[{t:'Maths',k:'pick',o:['Mathematics','Mathematical Literacy']},{t:'Group A',k:'pick',o:['Physical Sciences','History','Accounting']},{t:'Group B',k:'pick',o:['Life Sciences','Geography','Business Studies']},{t:'Group C',k:'pick',o:['Computer Applications Technology','Visual Arts','Tourism']}]},
+{id:'sport',icon:'award',t:'Summer sport and clubs',from:'Sports office',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,6),pc:72,q:[{t:'Sport and clubs',k:'many',o:['Athletics','Swimming','Tennis','Cricket','Choir','Debating','Chess','Robotics club'],each:true}]},
+{id:'report',icon:'file',t:'Term 3 reports',from:'Class teachers',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,9),report:true,pc:84,q:[{t:'I have read this report',k:'tick',o:[],each:true},{t:'Message to the class teacher',k:'text',o:[]}]},
+{id:'transport',icon:'bus',t:'School transport for 2027',from:'Transport office',x:'R 1 200 per child per term, under Payments.',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,30),pc:46,q:[{t:'Route',k:'pick',o:['Route 1 · Witpoort and Die Heuwel','Route 2 · Reyno Ridge and Del Judor','Route 3 · Kwa-Guqa','Not using school transport'],each:true},{t:'Trips',k:'many',o:['Morning','Afternoon'],each:true}]},
+{id:'poll',icon:'chart',t:'School start time in 2027',from:'School governing body',who:'All learners',kids:['lerato','sipho'],cd:dt(2026,11,15),pc:76,q:[{t:'Should school start at 07:30 or 07:45 next year?',k:'pick',o:['07:30','07:45','No preference'],res:[58,31,11]},{t:'How useful was the parent evening?',k:'rate',o:[]}]}];
 const formRes=f=>f.q.filter(q=>q.res).map(q=>`<h3 style="margin-top:18px">${esc(q.t)}</h3><div style="display:grid;gap:10px;margin-top:10px">${q.o.map((o,i)=>`<div><div class="small" style="display:flex;justify-content:space-between"><span>${esc(o)}</span><b class="num">${q.res[i]}%</b></div><div class="bar"><i style="width:${q.res[i]}%"></i></div></div>`).join('')}</div>`).join('');
-const FAMS=[{n:'Molefe',kids:'Karabo 11A',rows:[['Term 4',2350],['Paid 31 Oct',-2350]]},{n:'van der Merwe',kids:'Hannah 10B, Johan 8A',rows:[['Term 4',4200],['Paid 2 Oct',-1500]]},{n:'Naidoo',kids:'Aaliyah 12A',rows:[['Term 4',2350],['Bursary',-1200],['Paid 30 Oct',-1150]]},{n:'Zulu',kids:'Bongani 11A, Lindiwe 9A',rows:[['Terms 3 and 4',8400],['Paid 14 Sep',-2000]]},{n:'Pretorius',kids:'Ruan 12B',rows:[['Term 4',2350],['Paid 1 Oct',-1000]]}];
+const FAMS=[{id:'f1',n:'van der Merwe',m:['Hannah van der Merwe','Johan van der Merwe']},{id:'f2',n:'Zulu',m:['Bongani Zulu','Lindiwe Zulu']}];
 const DONORS=['The Naidoo family','Pretorius Motors','The Khumalo family','Anonymous','Coetzee Attorneys','The Molefe family','Old Ridgeviewians Club'];
 const MARKS={},REG={};
 const ACCESS=[{n:'Ayanda Mokoena',w:'25% extra time',r:'Learner support, since February'},{n:'Kabelo Molefe',w:'Large-print papers',r:'Learner support, since March'}];
-const RULES=[{on:true,w:'A learner hasn’t signed in for 7 days',t:'Remind the learner in the app and the parents by email',n:18},{on:true,w:'A learner scores under 50% on a quiz',t:'Send the extra lesson times',n:23},{on:true,w:'Work is due in 48 hours and not handed in',t:'Remind the learner in the app',n:41},{on:false,w:'A term mark drops below 40%',t:'Tell the parents and the class teacher',n:0}];
+const RULES=[{on:true,w:'A learner hasn’t signed in for 7 days',t:'Remind the learner in the app and the parents/guardians by email',n:18},{on:true,w:'A learner scores under 50% on a quiz',t:'Send the extra lesson times',n:23},{on:true,w:'Work is due in 48 hours and not handed in',t:'Remind the learner in the app',n:41},{on:false,w:'A term mark drops below 40%',t:'Tell the parents/guardians and the class teacher',n:0}];
 const HOME={name:'Dlamini',email:'naledi.dlamini@gmail.com',parents:[{n:'Naledi Dlamini',r:'Mother',p:'082 555 0112'},{n:'Themba Dlamini',r:'Father',p:'083 555 0177'}],payer:{n:'Themba Dlamini',p:'083 555 0177',e:'themba.dlamini@gmail.com'}};
-const DETAILS=[{id:'parents',icon:'users',t:'Parents or guardians',on:true},{id:'home',icon:'home',t:'Home address',on:true},{id:'child',icon:'user',t:'Your children',on:true},{id:'payer',icon:'wallet',t:'Who pays the fees',on:true},{id:'medical',icon:'heart',t:'Medical',on:true},{id:'emerg',icon:'alert',t:'Emergency contacts',on:true},{id:'pick',icon:'shield',t:'Who may collect your children',on:true}];
+const TWO0={lerato:'lerato.dlamini@gmail.com',sipho:'sipho.dlamini@gmail.com'};
+const DETAILS=[{id:'parents',icon:'users',t:'Parents/guardians',on:true},{id:'home',icon:'home',t:'Home address',on:true},{id:'child',icon:'user',t:'Your children',on:true},{id:'payer',icon:'wallet',t:'Who pays the fees',on:true},{id:'medical',icon:'heart',t:'Medical',on:true},{id:'emerg',icon:'alert',t:'Emergency contacts',on:true},{id:'pick',icon:'shield',t:'Who may collect your children',on:true}];
 const DST0={parents:{asked:'2026-01-10',at:'2026-01-12'},home:{asked:'2026-01-10',at:'2026-01-12'},child:{asked:'2026-01-10',at:'2026-01-14'},payer:{asked:'2026-01-10',at:'2026-01-14'},medical:{asked:'2026-10-21'},emerg:{asked:'2026-10-21'},pick:{asked:'2026-10-21'}};
 const dstate=(c,d={})=>{const all=(c.k||0)>(d.k||0);return all||!d.at?{open:true,on:all?c.asked:d.asked||'2026-01-10'}:{open:false,on:d.at,by:d.by}};
 const dday=v=>new Date(v+'T00:00');
@@ -333,18 +338,44 @@ const refCode=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 const dueCode=d=>d.ref||refCode(d.t.split(' ')[0]);
 const partsFor=(sums,code)=>Object.entries(sums).map(([k,v])=>[k,v,payT(k).a,code||payT(k).r]);
 const payRef=(r,name)=>r.parts.map(x=>x[3]+'-'+refCode(name)).join(', ');
-const PERMS=[['classes','Classes and register'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['all','Every class and subject, not only their own'],['plan','Timetable, exams and calendar'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, awards and honours'],['forms','Forms'],['extra','Extra lessons'],['access','Extra time and extensions'],['fees','School fees'],['pay','Payments'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
+const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['all','Every class and subject, not only their own'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
 const ROLES={principal:{n:'Principal',p:PERMS.map(x=>x[0])},
 hod:{n:'Head of department',p:['classes','learners','subjects','marks','all','plan','news','talk','gallery','extra','access','auto','reports']},
-teacher:{n:'Teacher',p:['classes','learners','subjects','marks','news','talk','extra','access','reports']},
+teacher:{n:'Teacher',p:['classes','learners','subjects','marks','news','talk','forms','extra','access','reports']},
 office:{n:'Office',p:['classes','learners','private','all','plan','news','talk','gallery','forms','extra']},
-finance:{n:'Finance',p:['fees','pay','accounts','orders','talk']},
+finance:{n:'Finance',p:['pay','accounts','orders','talk']},
 shop:{n:'Shop and cafe',p:['shop','orders']},
-coach:{n:'Sport and culture',p:['learners','all','plan','news','gallery','talk']}};
+coach:{n:'Sport and culture',p:['learners','plan','news','gallery','forms','talk']}};
 const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher'}))];
 const KIDNAME=k=>k.data.person.first+' '+k.data.person.last;
-const GROUPS={'All learners':['lerato','sipho'],'Grade 8':[],'Grade 9':['sipho'],'Grade 10':[],'Grade 11':['lerato'],'Grade 12':[],'Transport users':['lerato','sipho'],'Choir':['lerato'],'Hockey':['lerato'],'Rugby':['sipho'],'Lerato Dlamini':['lerato'],'Sipho Dlamini':['sipho']};
-const whoOf=x=>{const k=x.kids||x.k;return x.who||(k.length>1?'All learners':KIDNAME(KIDS.find(y=>y.id===k[0])))};
+const hash=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const roster=c=>[...KIDS.filter(k=>k.cls===c).map(KIDNAME),...CLASSES[c].mates].sort();
+const everyone=()=>Object.keys(CLASSES).flatMap(roster);
+const kidOf=n=>KIDS.find(k=>KIDNAME(k)===n);
+let CLSMAP=null;
+const clsOf=n=>(CLSMAP=CLSMAP||new Map(Object.keys(CLASSES).flatMap(c=>roster(c).map(x=>[x,c])))).get(n);
+const TEAMS=[['Choir','star','Ms Botha','Wed 14:00',9],['Hockey','flag','Mrs L. Venter','Tue and Thu 14:30',13],['Rugby','flag','Mr Mokoena','Mon and Wed 15:00',11],['Athletics','trend','Coach L. Tau','Fri 14:00',10],['Debating','msg','Ms T. Mahlangu','Tue 14:00',17],['Transport users','bus','Ms S. Mbele','Every school day',4]].map(([n,icon,lead,when,k])=>({n,icon,lead,when,kind:icon==='bus'?'service':'activity',m:everyone().filter(x=>kidOf(x)?({Choir:'lerato',Hockey:'lerato',Rugby:'sipho',Athletics:'sipho'}[n]||kidOf(x).id)===kidOf(x).id&&n!=='Debating':hash(x+n)%k===0)}));
+const team=n=>TEAMS.find(t=>t.n===n);
+[['Choir','Spring concert',dt(2026,9,12),'School hall',['choir1','choir5','choir4','choir2','choir3','choir7','choir6']],['Hockey','1st team vs St Mary\'s',dt(2026,8,9),'St Mary\'s (away)',['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']],['Rugby','U14 festival',dt(2026,5,2),'Ridgeview (home)',['huddle','line','fend','pickup','maul','ruck']]].forEach(([g,t,d,place,p])=>team(g).m.filter(n=>!kidOf(n)&&hash(n)%5<2).forEach(n=>{const i=hash(n+g)%p.length;FAMILY.albums.push({cat:'extra',act:g,who:n,t,d,place,imgs:[p[i],p[(i+2)%p.length]]})}));
+const namesIn=w=>Array.isArray(w)?w:w==='All learners'?everyone():/^Grade \d+$/.test(w)?Object.keys(CLASSES).filter(c=>parseInt(c)===+w.slice(6)).flatMap(roster):/^Class /.test(w)?CLASSES[w.slice(6)]?roster(w.slice(6)):[]:team(w)?team(w).m:[w];
+const kidsIn=w=>{const l=new Set(namesIn(w));return KIDS.filter(k=>l.has(KIDNAME(k))).map(k=>k.id)};
+const whoText=w=>Array.isArray(w)?w.length>2?w.length+' learners':w.join(' and '):w;
+const FEES=[{id:'t4',t:'Term 4 2026',at:dt(2026,10,6),due:dt(2026,11,30),g:{8:1100,9:1100,10:1250,11:1250,12:1400},sib:0}];
+const LEDGER={};
+const accounts=()=>{const f=[{id:'home',n:HOME.name,m:KIDS.map(KIDNAME)},...FAMS],in_=new Set(f.flatMap(x=>x.m));return[...f,...everyone().filter(n=>!in_.has(n)).map(n=>({id:n,n:n.split(' ').slice(1).join(' '),m:[n]}))]};
+const payDay=w=>w.startsWith('Today')?NOW:new Date(w.replace(/^[A-Z][a-z]{2} /,'')+' 2026');
+const feeLines=x=>{const h=hash(x.id+'fees')%100,l=FEES.flatMap(f=>x.m.flatMap((n,i)=>{const c=parseInt(clsOf(n)),a=f.g[c]||0,o=[{t:f.t+' · '+n.split(' ')[0],a,d:f.at}];if(i&&f.sib)o.push({t:'Sibling discount · '+n.split(' ')[0],a:-Math.round(a*f.sib/100),d:f.at});return o}));
+if(x.id==='home')store.get('pay6',SEEDPAY).filter(r=>r.status==='paid').forEach(r=>r.parts.filter(p=>p[0]==='fees').forEach(p=>l.push({t:'Paid online',a:-p[1],d:payDay(r.when),how:'Card'})));
+else{const t=x.m.reduce((a,n)=>a+({8:1100,9:1100,10:1250,11:1250,12:1400}[parseInt(clsOf(n))]||0),0),d=schoolDay(1+hash(x.id+'day')%(TERMDAYS-2));if(h<56)l.push({t:'Paid online',a:-t,d,how:'Card'});else if(h<74)l.push({t:'Bank transfer',a:-t/2,d,how:'EFT'});else if(h<80)l.push({t:'Bursary',a:-t/2,d:dt(2026,10,7)});else if(h>91)l.unshift({t:'Term 3 balance',a:t/2,d:dt(2026,7,21),old:1})}
+return[...l,...(LEDGER[x.id]||[])].sort((a,b)=>a.d-b.d)};
+const feeOwed=x=>feeLines(x).reduce((a,l)=>a+l.a,0);
+const feeDue=()=>FEES.at(-1).due;
+const homeAcc=()=>accounts()[0];
+const duePaid=(d,n)=>{const p=store.get('paid',{}),k=kidOf(n);if(k)return!!p[d.id+'-'+k.id]||!!(d.form&&store.get('forms',{})[d.form]);return p[d.id+'-'+n]??hash(n+d.id)%100<(d.pc??(d.by<dt(2026,11,12)?64:28))};
+const formDone=(f,n)=>kidOf(n)?!!store.get('forms',{})[f.id]:hash(n+f.id)%100<(f.pc||0);
+const exKind=e=>e[5]==='test'?'test':'exam';
+const regKey=(d,c)=>d+'-'+c;
+const regDone=(d,c)=>REG.done?.[regKey(d,c)]||(d<TERMDAYS-1||!['11B','10B','9D'].includes(c)?{by:CLASSES[c].teacher,at:new Date(schoolDay(d).getTime()+(7*60+46+hash(c+d)%14)*6e4)}:null);
 const TERMDAYS=20;
 const schoolDay=i=>{const d=new Date(NOW);d.setHours(0,0,0,0);for(let n=TERMDAYS-1-i;n>0;){d.setDate(d.getDate()-1);if(d.getDay()%6)n--}return d};
 const attOf=k=>Math.floor((TERMDAYS-k.abs.length)/TERMDAYS*100);
@@ -355,13 +386,14 @@ const pict=(id,w=480)=>/^(data|https):/.test(id)?id:PHOTOS[id]||/^\d/.test(id)?P
 const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.svg`;
 const crest=()=>INFO.crest?PHOTOS[INFO.crest].d:'img/crest.svg';
 const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b],['--em-soft',`color-mix(in srgb,${b} 10%,#fff)`],['--em-text',`color-mix(in srgb,${b} 85%,#000)`]].forEach(([k,v])=>b?r.setProperty(k,v):r.removeProperty(k))};
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,roles:ROLES,staff:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,roles:ROLES,staff:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
-load(){Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(localStorage.getItem('lantern.db2.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
+load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(localStorage.getItem('lantern.db3.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
 SCHOOL.events=SIPHO.events=EVENTS;KIDS.forEach(k=>{k.data=k.id==='lerato'?SCHOOL:SIPHO});
+FAMILY.albums.forEach(x=>{if(x.who)x.k=kidsIn(x.who)});[...FORMS,...DUES].forEach(x=>{x.kids=kidsIn(x.who)});
 Object.entries(PHOTOS).forEach(([k,v])=>{IMG[k]={id:k,tall:v.tall,src:()=>v.d,full:()=>v.d}});paint()},
-save(...ks){try{ks.forEach(k=>localStorage.setItem('lantern.db2.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
-reset(){Object.keys(localStorage).filter(k=>k.startsWith('lantern.db2.')).forEach(k=>localStorage.removeItem(k));this.load()}};
+save(...ks){CLSMAP=null;try{ks.forEach(k=>localStorage.setItem('lantern.db3.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
+reset(){Object.keys(localStorage).filter(k=>k.startsWith('lantern.db3.')).forEach(k=>localStorage.removeItem(k));this.load()}};
 Object.entries(DB.parts).forEach(([k,p])=>{DB.seed[k]=DB.text(p)});
 DB.load();
