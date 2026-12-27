@@ -364,6 +364,9 @@ let CLSMAP=null;
 const clsOf=n=>(CLSMAP=CLSMAP||new Map(Object.keys(CLASSES).flatMap(c=>roster(c).map(x=>[x,c])))).get(n);
 const TEAMS=[['Choir','star','Ms Botha','Wed 14:00',9],['Hockey','flag','Mrs L. Venter','Tue and Thu 14:30',13],['Rugby','flag','Mr Mokoena','Mon and Wed 15:00',11],['Athletics','trend','Coach L. Tau','Fri 14:00',10],['Debating','msg','Ms T. Mahlangu','Tue 14:00',17],['Transport users','bus','Ms S. Mbele','Every school day',4]].map(([n,icon,lead,when,k])=>({n,icon,lead,when,kind:icon==='bus'?'service':'activity',m:everyone().filter(x=>kidOf(x)?({Choir:'lerato',Hockey:'lerato',Rugby:'sipho',Athletics:'sipho'}[n]||kidOf(x).id)===kidOf(x).id&&n!=='Debating':hash(x+n)%k===0)}));
 const UP={rule:{year:40,must:false,exam:40},stay:{},moved:{}};
+const WEIGHT={1:100,2:100,3:100,4:75,5:75,6:75,7:40,8:40,9:40,10:25,11:25,12:25};
+const finalOf=(g,y,e)=>(y*WEIGHT[g]+e*(100-WEIGHT[g]))/100;
+const splitBar=g=>`<div class="wsp"><span>Year work <b class="num">${WEIGHT[g]}%</b></span><span>Exam <b class="num">${100-WEIGHT[g]}%</b></span><i><u style="width:${WEIGHT[g]}%"></u></i></div>`;
 const yearCls=n=>UP.moved[n]?.from||clsOf(n);
 const team=n=>TEAMS.find(t=>t.n===n);
 [['Choir','Spring concert',dt(2026,9,12),'School hall',['choir1','choir5','choir4','choir2','choir3','choir7','choir6']],['Hockey','1st team vs St Mary\'s',dt(2026,8,9),'St Mary\'s (away)',['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']],['Rugby','U14 festival',dt(2026,5,2),'Ridgeview (home)',['huddle','line','fend','pickup','maul','ruck']]].forEach(([g,t,d,place,p])=>team(g).m.filter(n=>!kidOf(n)&&hash(n)%5<2).forEach(n=>{const i=hash(n+g)%p.length;FAMILY.albums.push({cat:'extra',act:g,who:n,t,d,place,imgs:[p[i],p[(i+2)%p.length]]})}));
@@ -396,7 +399,7 @@ const pict=(id,w=480)=>/^(data|https):/.test(id)?id:PHOTOS[id]||/^\d/.test(id)?P
 const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.svg`;
 const crest=()=>INFO.crest?PHOTOS[INFO.crest].d:'img/crest.svg';
 const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b],['--em-soft',`color-mix(in srgb,${b} 10%,#fff)`],['--em-text',`color-mix(in srgb,${b} 85%,#000)`]].forEach(([k,v])=>b?r.setProperty(k,v):r.removeProperty(k))};
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,events:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
 load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(localStorage.getItem('lantern.db3.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
