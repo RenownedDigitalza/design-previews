@@ -130,6 +130,7 @@ if(!same)scrollTo({top:history.state?.y||0,behavior:'instant'});
 const ab=this.routes[base]?base:'home';if(this.after[ab])this.after[ab](arg);
 Guide.refresh();
 },
+start(h){history.replaceState(null,'','#'+h);this.draw(h);scrollTo({top:0,behavior:'instant'})},
 go(h){if(location.hash.slice(1)===h)this.render();else location.hash=h}
 };
 App.acts.go=a=>App.go(a.dataset.h);
