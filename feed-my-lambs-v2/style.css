@@ -54,9 +54,6 @@ main > :not(.hero, .edge) { position: relative; z-index: 2; }
 .walk .lamb { width: min(25vw, 36svh); aspect-ratio: 450 / 400; margin-inline: 1.4vw; flex: none; }
 .walk .lamb:nth-child(2) { --beat: .74s; }
 .walk .lamb:nth-child(3) { --beat: .86s; }
-.board rect { fill: #fff; stroke: var(--navy); stroke-width: 5; }
-.board path { fill: none; stroke: var(--navy); stroke-width: 6; }
-.board text { fill: var(--navy); font: 400 54px var(--big); text-anchor: middle; }
 .walk.group { position: relative; height: min(46vw, 36svh); max-width: 1000px; }
 .group .kid { position: absolute; bottom: 16px; height: 96%; aspect-ratio: 260 / 420; left: calc(var(--at) * 1%); translate: -50% 0; }
 .group .lamb { position: absolute; bottom: 0; width: auto; height: 46%; margin: 0; left: calc(var(--at) * 1%); translate: -50% 0; }
