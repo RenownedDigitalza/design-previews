@@ -1,0 +1,35 @@
+const CACHE = 'lantern-1';
+const MAX = 60;
+const BASE = new URL('./', self.location).pathname;
+const SHELL = ['./', 'core.css', 'core.js', 'school.js', 'start.js', 'family.js', 'staff.js', 'img/crest.svg'];
+
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('lantern-') && k !== CACHE).map((k) => caches.delete(k)))));
+});
+
+const keep = async (req, res) => {
+  const c = await caches.open(CACHE);
+  await c.put(req, res);
+  const all = await c.keys();
+  await Promise.all(all.slice(0, Math.max(0, all.length - MAX)).map((k) => c.delete(k)));
+};
+
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.search || !url.pathname.startsWith(BASE)) return;
+  const path = url.pathname.slice(BASE.length);
+  if (path && !/^(img\/)?[\w-]+\.(js|css|svg|webp)$/.test(path)) return;
+  e.respondWith(fetch(e.request).then((res) => {
+    if (res.status === 200) e.waitUntil(keep(e.request, res.clone()));
+    return res;
+  }, async (err) => {
+    const hit = await caches.match(e.request);
+    if (hit) return hit;
+    throw err;
+  }));
+});

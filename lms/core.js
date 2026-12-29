@@ -149,11 +149,14 @@ go(h){if(location.hash.slice(1)===h)this.render();else location.hash=h}
 App.acts.go=a=>App.go(a.dataset.h);
 const squash=async(f,max=2000,q=.82)=>{const b=await createImageBitmap(f).catch(()=>null);if(!b)return null;const m=Math.min(1,max/Math.max(b.width,b.height)),v=document.createElement('canvas');v.width=Math.round(b.width*m);v.height=Math.round(b.height*m);const g=v.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(b,0,0,v.width,v.height);b.close();const o=await new Promise(k=>v.toBlob(k,'image/webp',q));return{blob:m===1&&o.size>=f.size?f:o,w:v.width,h:v.height}};
 const dataUrl=b=>new Promise(k=>{const r=new FileReader();r.onload=()=>k(r.result);r.readAsDataURL(b)});
+const FILECAP=50e6;
 const Files={
 db:()=>new Promise((ok,no)=>{const r=indexedDB.open('lantern-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
 async run(mode,fn){const db=await this.db();try{return await new Promise((ok,no)=>{const t=db.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
-async put(f,mb=20){const n=f.name;if(/^image\//.test(f.type))f=(await squash(f))?.blob||f;if(f.size>mb*1e6){toast(`Files up to ${mb} MB`,'alert');return null}const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await this.run('readwrite',s=>s.put(f,id))}catch(e){toast('This device has no space for that file','alert');return null}return{id,n:f.name||n.replace(/\.\w+$/,''),t:f.type,kb:Math.max(1,Math.round(f.size/1024))}},
-wipe(){return this.run('readwrite',s=>s.clear())}};
+async put(f,mb=20){const n=f.name;if(/^image\//.test(f.type))f=(await squash(f))?.blob||f;if(f.size>mb*1e6){toast(`Files up to ${mb} MB`,'alert');return null}if(!Cloud.key&&await this.used()+f.size>FILECAP){toast('The demo is full. Remove some files first.','alert');return null}const id=(Cloud.key?'f':'d')+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await this.run('readwrite',s=>s.put(f,id))}catch(e){toast('This device has no space for that file','alert');return null}return{id,n:f.name||n.replace(/\.\w+$/,''),t:f.type,kb:Math.max(1,Math.round(f.size/1024))}},
+wipe(){return this.run('readwrite',s=>s.clear())},
+async used(){return(await this.run('readonly',s=>s.getAll())).reduce((n,b)=>n+b.size,0)},
+async sweep(){const t=Object.values(localStorage).join(' '),old=Date.now()-864e5,l=(await this.run('readonly',s=>s.getAllKeys())).filter(k=>k[0]==='d'&&parseInt(k.slice(1,9),36)<old&&!t.includes(k));if(l.length)await this.run('readwrite',s=>{l.forEach(k=>s.delete(k));return{}})}};
 const fsize=f=>f.p?f.p+(f.p===1?' page':' pages'):f.kb>1024?(f.kb/1024).toFixed(1)+' MB':f.kb+' KB';
 const fileB=(f,l='Open')=>f?`<button type="button" class="btn sm" data-act="openfile" data-f="${esc(JSON.stringify(f))}">${ic('file','sm')} ${l}</button>`:'';
 const showFile=async(f,box)=>{if(f.u){box.innerHTML=`<div class="fpages">${Array.from({length:f.p},(_,i)=>`<img src="${f.u}-${i+1}.webp" alt="${esc(f.n)}, page ${i+1}" loading="lazy">`).join('')}</div>${f.t==='application/pdf'?`<div class="btnrow fdl"><a class="btn sm" href="${f.u}.pdf" target="_blank" rel="noopener">${ic('file','sm')} Open the PDF</a><a class="btn sm" href="${f.u}.pdf" download="${esc(f.n)}.pdf">${ic('download','sm')} Download</a></div>`:''}`;return}const b=await Files.run('readonly',s=>s.get(f.id)).catch(()=>null);if(!b){box.innerHTML='<p class="muted">This file is on another device</p>';return}const u=URL.createObjectURL(b);
@@ -263,7 +266,7 @@ if(e.target.closest('.gp-tip'))return;
 if(this.i===this.steps.length-1&&!this.via){this.stop();return}
 if(this.el.contains(e.target)){if(!this.via){this.i++;this.el=null}clearTimeout(this.rt);this.rt=setTimeout(()=>this.refresh(),180)}},
 loop(){
-if(!this.on)return;
+cancelAnimationFrame(this.raf);if(!this.on)return;
 const el=this.el;
 if(el&&el.isConnected){const r=el.getBoundingClientRect(),p=6;
 Object.assign(this.ring.style,{top:r.top-p+'px',left:r.left-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});
@@ -271,7 +274,7 @@ const tw=this.tip.offsetWidth,th=this.tip.offsetHeight;let top=r.bottom+14;if(to
 let left=Math.max(12,Math.min(r.left+r.width/2-tw/2,innerWidth-tw-12));
 this.tip.style.top=top+'px';this.tip.style.left=left+'px'}
 else if(el&&!el.isConnected){this.el=null;if(this.i>=this.steps.length-1)this.stop();else this.refresh()}
-requestAnimationFrame(()=>this.loop())},
+this.raf=requestAnimationFrame(()=>this.loop())},
 stop(){this.on=false;this.el=null;clearTimeout(this.et);if(this.ring){this.ring.style.display='none';this.tip.style.display='none'}$$('.gp-glow').forEach(e=>e.classList.remove('gp-glow'))}
 };
 
