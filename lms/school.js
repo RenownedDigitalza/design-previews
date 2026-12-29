@@ -494,7 +494,9 @@ const AREAS=[['Language and Literacy','msg',['Recognises own name','Identifies a
 ['Cognitive Development','compass',['Problem-solving','Memory recall','Concentration'],['Matches pictures','Matches objects','Sequences events'],['Classifies objects','Predicts outcomes','Identifies missing objects'],['Independent thinking']],
 ['Emotional Development','heart',['Identifies emotions','Independence'],['Perseveres with difficult tasks'],[],[]],
 ['Creativity','pen',['Drawing','Painting'],['Imaginative play','Music participation','Singing'],['Dancing','Builds creatively'],['Storytelling']],
-['Classroom Behaviour','users',['Arrives ready to learn','Completes tasks','Stays on task'],['Moves between activities','Listens to instructions','Asks questions'],['Works independently','Works in groups'],['Shows respect for classroom materials']]];
+['Classroom Behaviour','users',['Arrives ready to learn','Completes tasks','Stays on task'],['Moves between activities','Listens to instructions','Asks questions'],['Works independently','Works in groups'],['Shows respect for classroom materials']],
+['Well-being','shirt',['Washes hands without help','Uses the toilet without help','Eats without help'],['Dresses without help','Runs, jumps and climbs','Throws and catches a ball'],['Balances on one foot','Stays safe while playing'],['Names healthy foods']],
+['Knowledge of the World','mappin',['Knows own family members','Names parts of the body','Names common animals'],['Talks about the weather','Knows who helps us'],['Knows the days of the week','Cares for plants and animals'],['Names the seasons','Knows basic road safety']]];
 const SKILLS=AREAS.flatMap((x,i)=>[1,2,3,4].flatMap(q=>x[q+1].map(t=>({t,q,i})))).map((k,j)=>({...k,j}));
 const SCORES=['Not yet','Emerging','Developing','Proficient'],GOAL=80,TERM=4;
 const ELEVELS=[['On Track','ok'],['Progressing','gold'],['Needs Support','bad']];
@@ -508,7 +510,7 @@ const levelOf=(n,t=TERM)=>eLevel(scoreOf(n,t).pc);
 const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.svg`;
 const crest=()=>INFO.crest?PHOTOS[INFO.crest].d:'img/crest.svg';
 const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b],['--em-soft',`color-mix(in srgb,${b} 10%,#fff)`],['--em-text',`color-mix(in srgb,${b} 85%,#000)`]].forEach(([k,v])=>b?r.setProperty(k,v):r.removeProperty(k))};
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,skills:PROG},seed:{},
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,scores:PROG},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
 load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db7.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
