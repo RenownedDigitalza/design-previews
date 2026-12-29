@@ -627,6 +627,6 @@ applySet();
 App.render();
 if(signedIn())sessionStorage.setItem('lantern.in',who());else gate();
 
-addEventListener('storage',e=>{if(!e.key?.startsWith('lantern.'))return;DB.load();Object.assign(S,shared());if(!$('#gate')&&(e.key==='lantern.kick'&&e.newValue&&JSON.parse(e.newValue).h===S.home||S.home!=='all'&&!canSign(kid()))){closeLayer(true);gate();return}D=kid().data;App.cfg.brand=INFO.name;if($('#gate')||$('.scrim'))return;App.chrome();if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;keepY(()=>App.render())});
+addEventListener('storage',e=>{if(!e.key?.startsWith(NS))return;DB.load();Object.assign(S,shared());if(!$('#gate')&&(e.key===NS+'kick'&&e.newValue&&JSON.parse(e.newValue).h===S.home||S.home!=='all'&&!canSign(kid()))){closeLayer(true);gate();return}D=kid().data;App.cfg.brand=INFO.name;if($('#gate')||$('.scrim'))return;App.chrome();if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;keepY(()=>App.render())});
 new MutationObserver(()=>{const h=$('#page .head h1');if(h&&!h.dataset.g){h.dataset.g='page-top'}}).observe($('#page'),{childList:true});
 }

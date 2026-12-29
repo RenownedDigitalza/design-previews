@@ -2,6 +2,10 @@ const load=(...l)=>l.forEach(s=>{const e=document.createElement('script');e.src=
 const loadSide=s=>{sessionStorage.setItem('lantern.side',s);load(s);if(matchMedia('(hover:hover) and (pointer:fine)').matches)load('vendor/gsap.min','vendor/ScrollToPlugin.min','glide')};
 const leaveSide=()=>{['side','staff','in'].forEach(k=>sessionStorage.removeItem('lantern.'+k));history.replaceState(null,'',location.pathname);location.reload()};
 const door=()=>{const g=document.createElement('main');g.className='gate';g.innerHTML=`<div class="gbox"><img class="dcrest" src="${crest()}" alt=""><h1>${esc(INFO.full)}</h1><div class="doors"><button data-side="family">${ic('users')}<b>Family</b><small>Parents/guardians and learners</small></button><button data-side="staff">${ic('building')}<b>Staff</b><small>Teachers, office and principal</small></button></div></div>`;document.body.append(g);$$('[data-side]',g).forEach(b=>b.onclick=()=>{loadSide(b.dataset.side);$(`script[src="${b.dataset.side}.js"]`).onload=()=>g.remove()})};
-DB.load();
-const side=sessionStorage.getItem('lantern.side');
-side?loadSide(side):door();
+const owner=say=>{const g=document.createElement('main');g.className='gate';g.innerHTML=`<div class="gbox"><div class="mark">${ic('logo')}</div><h1>Owner sign-in</h1><button class="btn pri" id="owng" style="margin-top:18px">Continue with Google</button><p role="alert" style="color:var(--red)">${say||''}</p></div>`;document.body.append(g);$('#owng').onclick=()=>Cloud.google()};
+const begin=()=>{DB.load();const side=sessionStorage.getItem('lantern.side');side?loadSide(side):door()};
+const code=new URLSearchParams(location.search).get('code');
+if(Cloud.key)Cloud.load().then(begin,()=>Cloud.leave());
+else if(code&&sessionStorage.getItem('lms.v')){history.replaceState(null,'',location.pathname);Cloud.enter(code).then(()=>{sessionStorage.setItem('lantern.side','staff');location.reload()},x=>owner(x===403?'This email has no access':'That didn’t work. Try again.'))}
+else if(location.hash==='#owner')owner();
+else begin();

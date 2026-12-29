@@ -454,11 +454,11 @@ const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b]
 const DB={parts:{lerato:SCHOOL,sipho:SIPHO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
-load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(localStorage.getItem('lantern.db4.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
+load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db4.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
 KIDS.forEach(k=>Object.defineProperty(k,'data',{configurable:true,get:()=>viewOf(k)}));
 FAMILY.albums.forEach(x=>{if(x.who)x.k=kidsIn(x.who)});[...FORMS,...DUES].forEach(x=>{x.kids=kidsIn(x.who)});
 Object.entries(PHOTOS).forEach(([k,v])=>{IMG[k]={id:k,tall:v.tall,src:()=>v.d,full:()=>v.d}});paint()},
-save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>localStorage.setItem('lantern.db4.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
-reset(){Object.keys(localStorage).filter(k=>k.startsWith('lantern.db4.')).forEach(k=>localStorage.removeItem(k));this.load()}};
+save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>LS.set('db4.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
+reset(){LS.keys().filter(k=>k.startsWith('db4.')).forEach(k=>LS.del(k));this.load()}};
 Object.entries(DB.parts).forEach(([k,p])=>{DB.seed[k]=DB.text(p)});
 DB.load();
