@@ -1,6 +1,6 @@
 :root {
   --yellow: #fbd23c; --cream: #fffaf0; --navy: #1d2b4f; --muted: #56607a; --pink: #f2789f; --teal: #37b3c4;
-  --rose: #f9c8d6; --sky: #c3e1ed; --butter: #ffe894; --r: 28px; --path: 100px; --lane: 166px; --turn: 340px; --cross: 270px;
+  --rose: #f9c8d6; --sky: #c3e1ed; --butter: #ffe894; --r: 28px; --path: 100px; --lane: 166px; --turn: 270px; --cross: 230px;
   --big: 'Lilita One', system-ui, sans-serif; --head: 'Fredoka', system-ui, sans-serif; --body: 'Nunito', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -97,8 +97,6 @@ section { padding: 110px 0 0; }
 .photos img:nth-child(even) { transition-delay: .08s; }
 section.turn { padding-top: var(--turn); }
 .cross { margin-top: var(--cross) !important; }
-.half { width: min(560px, 100% - var(--give)); }
-.half[data-side="l"] { margin-left: auto; }
 .head { max-width: 560px; }
 .head.right { margin-left: auto; }
 .head[data-side] { width: min(560px, 100% - var(--give)); }
@@ -121,6 +119,7 @@ section.turn { padding-top: var(--turn); }
 .up { position: absolute; z-index: -1; right: 19px; top: -121px; width: 172px; height: 149px; }
 .grip { position: absolute; z-index: 1; right: 39px; top: -15px; width: 132px; height: 37px; }
 
+.care { align-items: center; }
 .peek { position: relative; isolation: isolate; view-timeline: --stop block; margin-top: 90px; }
 .peek img { width: 100%; height: 380px; object-fit: cover; border-radius: var(--r); }
 .ticks { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; font: 600 24px/1.25 var(--head); }
@@ -140,10 +139,9 @@ section.turn { padding-top: var(--turn); }
 .photos { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 16px; margin-top: 50px; }
 .photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); }
 .photos .big { grid-area: span 2 / span 2; }
-.pair { grid-template-columns: 1fr 1fr; grid-auto-rows: 300px; }
 .photos .long { grid-row: span 2; }
 .photos .broad { grid-column: span 2; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-block: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 34px 0 0; padding: 0; list-style: none; counter-reset: s; }
 .steps li { counter-increment: s; display: flex; align-items: center; gap: 16px; }
 .steps li::before { content: counter(s); font: 400 110px/.9 var(--big); color: var(--c); }
 .steps h3 { font-size: 27px; }
@@ -186,10 +184,10 @@ dialog::backdrop { background: rgb(29 43 79 / .94); }
 .team li { scroll-snap-align: start; }
 .team h3 { font-size: 19px; }
 .team .face { width: 124px; height: 124px; background: var(--butter) url(media/lambs.webp) calc(var(--n) * 50%) 60% / 300%; }
-#reviews .swipe p { min-height: 90px; font-size: 21px; }
+#reviews .swipe p { min-height: 60px; font-size: 21px; }
 
 
-.visit { padding: 590px 0 120px; }
+.visit { padding: 540px 0 90px; }
 .visit .box { position: relative; background: var(--yellow); border-radius: 40px; padding: 60px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; }
 .visit .box > * { position: relative; }
 .trio { position: absolute !important; left: 50%; bottom: 100%; translate: -50% 0; width: min(900px, 100vw); height: 410px; }
@@ -219,6 +217,7 @@ footer strong { font: 400 22px var(--big); }
 @keyframes up { from { transform: translateY(76%); } }
 @keyframes grip { from { transform: translateY(12px) scaleY(0); opacity: 0; } }
 
+@media (min-width: 701px) { .peek { translate: 0; } }
 @media (max-width: 1000px) {
   .links, header .btn { display: none; }
   .burger { display: block; }
@@ -226,7 +225,7 @@ footer strong { font: 400 22px var(--big); }
   .scene { height: 336px; margin-top: -66px; }
 }
 @media (max-width: 700px) {
-  :root { --path: 62px; --lane: 98px; --turn: 250px; --cross: 215px; }
+  :root { --path: 62px; --lane: 98px; --turn: 164px; --cross: 170px; }
   body { font-size: 17px; background-size: 190px; }
   header, .hero { background-size: 170px; }
   .logo { font-size: 22px; white-space: nowrap; }
@@ -244,30 +243,37 @@ footer strong { font: 400 22px var(--big); }
   .rating { justify-content: flex-start; font-size: 14px; gap: 8px; }
   .rating svg { width: 88px; }
   #reviews .head { max-width: 240px; }
-  .map { height: 340px; }
+  .map { height: 240px; margin-top: 26px; }
   .row { grid-template-columns: 1fr; }
-  .scene { height: 286px; margin-top: -50px; }
+  .scene { height: 232px; margin-top: -46px; }
   .row .head { max-width: 270px; }
   .card .age { font-size: 40px; }
   .peep { right: 0; top: -92px; width: 170px; height: 170px; }
-  .trio { height: 270px; }
-  .visit { padding: 440px 0 80px; }
+  .trio { height: 250px; }
+  .visit { padding: 380px 0 50px; }
   section { padding-top: 90px; }
   .facts { display: grid; gap: 14px; }
   .card { padding: 0 22px 24px; }
-  .card img { width: calc(100% + 44px); height: 170px; margin: 0 -22px 14px; }
+  .card img { width: calc(100% + 44px); height: 128px; margin: 0 -22px 12px; }
   .steps, .visit .box { grid-template-columns: 1fr; }
-  .steps { gap: 22px; }
-  .steps li::before { width: 60px; font-size: 92px; }
-  .day h3 { font-size: 45px; }
-  .day p { font-size: 19px; }
-  .photos { grid-auto-rows: 118px; gap: 10px; --r: 20px; }
-  .pair { grid-auto-rows: 150px; }
+  .steps { gap: 8px; margin-top: 18px; }
+  .steps li::before { width: 44px; font-size: 62px; }
+  .steps h3 { font-size: 22px; }
+  .day h3 { font-size: 37px; }
+  .day p { margin-top: 8px; font-size: 18px; }
+  .photos { grid-auto-rows: 92px; margin-top: 24px; gap: 10px; --r: 20px; }
   .more { font-size: 20px; padding-inline: 28px; white-space: nowrap; }
-  .peek img { height: 230px; }
-  .ticks { font-size: 20px; }
+  .album .photos { grid-auto-rows: 118px; }
+  .few > :nth-child(3) { display: none; }
+  .few .long { grid-row: auto; }
+  .more { min-height: 60px; margin-top: 74px; }
+  .peek { margin-top: 66px; }
+  .peek img { height: 170px; }
+  .ticks { gap: 12px; font-size: 19px; }
+  .ticks li { align-items: center; }
   .leads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .leads .face { width: 112px; height: 112px; font-size: 52px; }
+  .leads, .team, .swipe { margin-top: 26px; }
+  .leads .face { width: 96px; height: 96px; margin-bottom: 8px; font-size: 46px; }
   .leads h3 { font-size: 19px; }
   .team { grid-auto-columns: 100px; gap: 14px; }
   .team .face { width: 96px; height: 96px; }
