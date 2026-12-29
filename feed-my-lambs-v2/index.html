@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feed My Lambs Nursery School · Die Heuwel, Emalahleni</title>
+<meta name="description" content="A Christian nursery school in Die Heuwel, Emalahleni, for children from 0 to 6. Book a visit.">
+<meta name="theme-color" content="#fbd23c">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Lilita+One&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.min.js", "three/addons/": "./js/vendor/three/addons/" } }</script>
+<link rel="modulepreload" href="js/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="models.js">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My Lambs<small>Nursery School</small></span></a>
+    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#safe">Safety</a><a href="#day">Our day</a><a href="#join">Joining</a><a href="#faq">Parents ask</a></nav>
+    <a class="btn main" href="#visit">Book a visit</a>
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#safe">Safety</a><a href="#day">Our day</a><a href="#join">Joining</a><a href="#faq">Parents ask</a><a href="#visit">Book a visit</a></nav>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="title">
+    <h1><span>Little</span> <span>lambs,</span><br> <span>big steps</span></h1>
+    <span class="tag">Christian nursery school</span>
+    <span class="tag">0 to 6 years</span>
+    <span class="tag">Die Heuwel, Witbank</span>
+  </div>
+  <div class="say">
+    <p>A place where your little one is known by name, kept safe and loved.</p>
+    <a class="btn main" href="#visit">Book a visit</a>
+  </div>
+  <canvas class="stage" data-act="hero" role="img" aria-label="Four children and three little lambs walking along together, following a ball of pink wool"></canvas>
+</div>
+<div class="edge"></div>
+
+<div class="yarn" aria-hidden="true"></div>
+<div class="herd" aria-hidden="true">
+  <canvas class="ball" data-act="ball"></canvas>
+  <canvas data-act="walker" data-n="0"></canvas>
+  <canvas data-act="walker" data-n="1"></canvas>
+  <canvas data-act="walker" data-n="2"></canvas>
+</div>
+
+<ul class="facts wrap">
+  <li><strong>2027 enrolments open</strong>Limited spaces per class</li>
+  <li><strong>06:30 to 17:30</strong>Monday to Friday</li>
+  <li><strong>Meals included</strong>Breakfast, lunch and snacks</li>
+</ul>
+
+<section id="classes">
+  <div class="wrap">
+    <div class="head" data-way="84"><h2>Follow the lambs to your class</h2></div>
+    <div class="stops">
+      <article class="stop" data-way="88">
+        <div class="aside"><canvas class="peep" data-act="peep" aria-hidden="true"></canvas>
+        <div class="card rose"><span class="age">0–2</span><h3>Babies and toddlers</h3><p>Cuddles, routines and first words in a safe, calm room.</p><span class="fee">From R0,000 a month</span></div></div>
+      </article>
+      <article class="stop" data-way="12">
+        <div class="card sky"><span class="age">2–4</span><h3>Little explorers</h3><p>Colours, counting, songs, potty training and making friends.</p><span class="fee">From R0,000 a month</span></div>
+        <canvas class="over" data-act="over" aria-hidden="true"></canvas>
+      </article>
+      <article class="stop" data-way="86">
+        <canvas class="up" data-act="up" data-who="blue" aria-hidden="true"></canvas>
+        <div class="card butter"><span class="age">Grade R</span><h3>Ready for big school</h3><p>Early reading, numbers and the confidence to walk in smiling.</p><span class="fee">From R0,000 a month</span></div>
+        <canvas class="grip" data-act="grip" aria-hidden="true"></canvas>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="wrap">
+    <div class="head right" data-way="14"><h2>Safe hands, all day</h2></div>
+    <div class="tiles" data-way="97">
+      <div class="tile"><div><h3>Registered</h3><p>A registered early childhood centre.</p></div></div>
+      <div class="tile"><canvas class="up" data-act="up" data-who="pink" aria-hidden="true"></canvas><div><h3>First-aid trained</h3><p>Every teacher is first-aid trained and police-cleared.</p></div><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div>
+      <div class="tile"><div><h3>Secure gate</h3><p>Children only go home with adults on your approved list.</p></div></div>
+      <div class="tile"><div><h3>Healthy meals</h3><p>Fresh food, with every child’s allergies noted.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap">
+    <div class="row"><div class="head" data-way="94"><h2>A day with the flock</h2></div><canvas class="scene" data-act="feed" role="img" aria-label="A boy giving a little yellow lamb its milk bottle"></canvas></div>
+    <ol>
+      <li data-way="74"><time>06:30</time><h3>Hello and breakfast</h3><p>A warm welcome and a good start.</p></li>
+      <li data-way="26"><time>08:30</time><h3>Morning ring</h3><p>Prayer, songs and the day’s theme.</p></li>
+      <li data-way="74"><time>09:30</time><h3>Learn and create</h3><p>Art, numbers, letters and puzzles.</p></li>
+      <li data-way="26"><time>11:00</time><h3>Outdoor play</h3><p>Running, climbing and fresh air.</p></li>
+      <li data-way="74"><time>12:00</time><h3>Lunch and nap</h3><p>A hot meal, then quiet rest.</p></li>
+      <li data-way="26"><time>14:30</time><h3>Stories and home</h3><p>Story time, a snack and pick-up.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faith">
+  <div class="wrap">
+    <div class="row flip"><div class="head" data-way="6"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="A girl and a pink lamb praying together"></canvas></div>
+    <div class="photos" data-way="96">
+      <img src="https://images.unsplash.com/photo-1614690431089-afb0de81d184?w=900&q=75&auto=format&fit=crop" alt="Three young children resting on the lawn" width="900" height="600" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1769720204621-40b4b891dab3?w=700&q=75&auto=format&fit=crop" alt="A young girl painting at a table" width="700" height="467" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1760992004036-1dba2d4511fb?w=700&q=75&auto=format&fit=crop" alt="Children busy together at nursery school" width="700" height="467" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="row"><div class="head" data-way="94"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
+    <ol class="steps" data-way="3">
+      <li class="rose"><h3>Book a visit</h3><p>See the classrooms while the children are busy.</p></li>
+      <li class="sky"><h3>Fill in the form</h3><p>We send it after your visit, with a list of what to bring.</p></li>
+      <li class="butter"><h3>Settle in</h3><p>Short first days, until your little one feels at home.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq" data-way="95">
+    <h2>Parents ask</h2>
+    <details open><summary>What should my child bring?</summary><p>A labelled bag with a change of clothes, nappies or spare underwear, wipes, a water bottle and a blanket for nap time.</p></details>
+    <details><summary>What if my child is sick?</summary><p>Please keep children with a fever, vomiting or a runny tummy at home for 24 hours. We call you straight away if your child becomes ill at school.</p></details>
+    <details><summary>Do you help with potty training?</summary><p>Yes. We work with you, gently and at your child’s pace, so home and school do the same thing.</p></details>
+    <details><summary>Are you open during school holidays?</summary><p>We are open most of the year and close over Christmas and New Year.</p></details>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="box" data-way="50" data-at="4">
+      <canvas class="trio" data-act="finale" role="img" aria-label="The four children and three lambs waving hello"></canvas>
+      <div>
+        <h2>Come and meet us</h2>
+        <p>WhatsApp us your child’s age and a morning that suits you, and we’ll confirm your visit.</p>
+        <div class="ctas">
+          <a class="btn main" href="https://wa.me/27786200878?text=Hi%2C%20I%27d%20like%20to%20book%20a%20visit%20to%20Feed%20My%20Lambs." target="_blank" rel="noopener">WhatsApp to book</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=2%20Sering%20Street%2C%20Die%20Heuwel%2C%20Emalahleni" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Address</dt><dd>2 Sering Street, Die Heuwel, Emalahleni</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+27786200878">078 620 0878</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:feedmylambs@gmail.com">feedmylambs@gmail.com</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Feed My Lambs Nursery School</strong>
+    <p>Draft for review. Hours, fees, meals, registration and staff clearances still need to be confirmed. Photos are Unsplash stand-ins.</p>
+  </div>
+</footer>
+</body>
+</html>

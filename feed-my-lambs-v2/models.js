@@ -1,13 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const { sin, cos, abs, max, min, PI, sqrt, sign } = Math;
-const clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep;
-const stage = document.querySelector('.stage');
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smooth = THREE.MathUtils.smoothstep;
 
-const matte = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 });
+export const matte = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 });
 const glossy = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28 });
 const SKIN = { deep: 0x7b4a30, brown: 0xa8693f, tan: 0xd99a6c, fair: 0xf6cdb0 };
 const INK = 0x1c1a19, WHITE = 0xffffff, BLUSH = 0xf08f8f;
@@ -21,12 +18,12 @@ const place = (geo, colour, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, rx = 
   return g.setAttribute('color', new THREE.BufferAttribute(data, 3));
 };
 const fine = new THREE.SphereGeometry(1, 40, 28), curl = new THREE.SphereGeometry(1, 14, 10), dot = new THREE.SphereGeometry(1, 20, 14);
-const blob = (colour, ...at) => place(fine, colour, ...at);
-const small = (colour, ...at) => place(dot, colour, ...at);
-const limb = (colour, r, len, x = 0, y = 0, z = 0) => place(new THREE.CapsuleGeometry(r, len, 8, 20), colour, x, y - len / 2, z);
+export const blob = (colour, ...at) => place(fine, colour, ...at);
+export const small = (colour, ...at) => place(dot, colour, ...at);
+export const limb = (colour, r, len, x = 0, y = 0, z = 0) => place(new THREE.CapsuleGeometry(r, len, 8, 20), colour, x, y - len / 2, z);
 const arc = (colour, r, tube, sweep, ...at) => place(new THREE.TorusGeometry(r, tube, 10, 28, sweep), colour, ...at);
 const turned = (colour, points) => place(new THREE.LatheGeometry(new THREE.SplineCurve(points.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(36), 40), colour);
-const rope = (colour, points, r, closed = false) => place(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), closed), 60, r, 12, closed), colour);
+export const rope = (colour, points, r, closed = false) => place(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), closed), 60, r, 12, closed), colour);
 const cushion = (colour, w, h, d, ...at) => {
   const g = new THREE.SphereGeometry(1, 36, 28), p = g.attributes.position, bulge = (v) => sign(v) * abs(v) ** 0.42;
   for (let i = 0; i < p.count; i++) p.setXYZ(i, bulge(p.getX(i)) * w, bulge(p.getY(i)) * h, bulge(p.getZ(i)) * d);
@@ -34,7 +31,7 @@ const cushion = (colour, w, h, d, ...at) => {
   return place(g, colour, ...at);
 };
 
-const node = (parts, x = 0, y = 0, z = 0, skin = matte) => {
+export const node = (parts, x = 0, y = 0, z = 0, skin = matte) => {
   const group = new THREE.Group();
   group.position.set(x, y, z);
   if (parts.length) {
@@ -44,7 +41,7 @@ const node = (parts, x = 0, y = 0, z = 0, skin = matte) => {
   }
   return group;
 };
-const join = (parent, ...children) => { parent.add(...children); return parent; };
+export const join = (parent, ...children) => { parent.add(...children); return parent; };
 
 const scatter = (count, visit) => {
   for (let i = 0; i < count; i++) {
@@ -69,7 +66,9 @@ const eyeball = (x, y, z, side, s, lash) => {
   return { eye: join(eye, pupil), pupil };
 };
 
-const makeLamb = (wool, bow) => {
+export const makePaws = () => node([-1, 1].flatMap((s) => [limb(0xe9c4ad, 0.17, 0.2, s * 0.46, 0, 0), place(new THREE.CapsuleGeometry(0.17, 0.05, 8, 20), 0xcfa188, s * 0.46, -0.24, 0, 1.08)]));
+
+export const makeLamb = (wool, bow) => {
   const face = 0xfae3d6, skin = 0xe9c4ad, hoof = 0xcfa188, nose = 0xb98b80;
   const root = new THREE.Group(), trunk = new THREE.Group();
   const body = node([blob(wool, 0, 1.2, -0.1, 0.98, 0.84, 1.14), ...fleece(wool, 84, [0, 1.2, -0.1], [0.96, 0.8, 1.12], 0.33)]);
@@ -93,19 +92,21 @@ const makeLamb = (wool, bow) => {
   const head = join(node(parts, 0, 1.62, 0.78), ...eyes.map((e) => e.eye), ...ears.map((e) => e.joint));
   root.add(join(trunk, body, tail, head), ...legs.map((l) => l.joint));
   root.scale.setScalar(0.56);
-  return { root, eyes, tall: 0.56, pose(p, t) {
+  return { root, eyes, legs, trunk, tall: 0.56, pose(p, t, k = 1) {
     for (const { joint, phase } of legs) {
-      joint.rotation.x = cos(p + phase) * 0.55;
-      joint.position.y = 0.82 + max(0, sin(p + phase)) * 0.14;
+      joint.rotation.x = cos(p + phase) * 0.55 * k;
+      joint.position.y = 0.82 + max(0, sin(p + phase)) * 0.14 * k;
     }
-    trunk.position.y = abs(sin(p)) * 0.13;
-    trunk.rotation.z = cos(p) * 0.045;
-    body.scale.set(1 - sin(p * 2 + 0.6) * 0.018, 1 + sin(p * 2 + 0.6) * 0.035, 1 - sin(p * 2 + 0.6) * 0.018);
-    head.rotation.x = sin(p * 2 - 0.9) * 0.06;
-    head.rotation.z = sin(p - 0.5) * 0.07;
-    head.position.y = 1.62 + sin(p * 2 - 0.9) * 0.035;
+    const breath = sin(t * 2.6) * 0.014 * (1 - k);
+    trunk.position.y = abs(sin(p)) * 0.13 * k;
+    trunk.rotation.z = cos(p) * 0.045 * k;
+    trunk.scale.set(1 - breath, 1 + breath * 1.6, 1 - breath);
+    body.scale.set(1 - sin(p * 2 + 0.6) * 0.018 * k, 1 + sin(p * 2 + 0.6) * 0.035 * k, 1 - sin(p * 2 + 0.6) * 0.018 * k);
+    head.rotation.x = sin(p * 2 - 0.9) * 0.06 * k;
+    head.rotation.z = sin(p - 0.5) * 0.07 * k + sin(t * 1.1) * 0.05 * (1 - k);
+    head.position.y = 1.62 + sin(p * 2 - 0.9) * 0.035 * k;
     tail.rotation.y = sin(t * 11) * 0.5;
-    for (const { joint, side } of ears) joint.rotation.z = side * (-0.25 + sin(p * 2 - 1.7) * 0.2);
+    for (const { joint, side } of ears) joint.rotation.z = side * (-0.25 + sin(p * 2 - 1.7) * 0.2 * k - max(0, sin(t * 2.3 + side) - 0.92) * 2.6 * (1 - k));
   }, head };
 };
 
@@ -165,7 +166,12 @@ const looks = {
   },
 };
 
-const makeKid = (name) => {
+export const wave = ({ upper, fore, side }, t) => {
+  upper.rotation.set(-0.35, 0, side * 2.45);
+  fore.rotation.set(0, 0, side * -(0.1 + sin(t * 9) * 0.42));
+};
+
+export const makeKid = (name) => {
   const k = looks[name], root = new THREE.Group(), trunk = new THREE.Group(), dark = new THREE.Color(k.skin).multiplyScalar(0.8).getHex();
   const torso = node([...k.outfit(), limb(k.skin, 0.13, 0.12, 0, 1.86, 0)]);
   const legs = [-1, 1].map((s) => {
@@ -197,151 +203,27 @@ const makeKid = (name) => {
   const staff = name === 'pony' && node([rope(0x9a6238, [[0, 0, 0], [0, 1, 0], [0, 2.35, 0], [0.03, 2.75, 0], [0.24, 2.95, 0], [0.46, 2.78, 0], [0.45, 2.55, 0]], 0.055)], 0.94, 0, 0.42);
   if (staff) root.add(staff);
   if (name === 'bottle') arms[1].fore.add(node([place(new THREE.CapsuleGeometry(0.15, 0.3, 8, 24), 0xfffdf6, 0, -0.42, 0.2, 1, 1, 1, 1.2), place(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 24), 0xf2789f, 0, -0.34, 0.45, 1, 1, 1, 1.2), small(0xf6c9a4, 0, -0.31, 0.54, 0.07, 0.07, 0.1)]));
-  return { root, eyes, head, tall: 1, pose(p, t) {
+  return { root, eyes, head, arms, staff, tall: 1, pose(p, t, k = 1) {
     for (const { thigh, shin, phase } of legs) {
-      thigh.rotation.x = cos(p + phase) * 0.62 - 0.08;
-      shin.rotation.x = 0.12 + max(0, sin(p + phase)) * 1.05;
+      thigh.rotation.x = (cos(p + phase) * 0.62 - 0.08) * k;
+      shin.rotation.x = (0.12 + max(0, sin(p + phase)) * 1.05) * k;
     }
-    const lift = abs(sin(p)) * 0.13, squash = sin(p * 2 - 1.2);
+    const lift = abs(sin(p)) * 0.13 * k, squash = sin(p * 2 - 1.2) * k + sin(t * 2.4) * 0.5 * (1 - k);
     for (const l of legs) l.thigh.position.y = 0.95 + lift * 0.75;
     trunk.position.y = lift;
-    trunk.rotation.set(0.06, cos(p) * 0.13, sin(p + 0.4) * 0.03);
+    trunk.rotation.set(0.06 * k, cos(p) * 0.13 * k, sin(p + 0.4) * 0.03 * k);
     torso.scale.set(1 - squash * 0.015, 1 + squash * 0.022, 1 - squash * 0.015);
-    head.position.y = 2.5 + sin(p * 2 - 2) * 0.03;
-    head.rotation.x = sin(p * 2 - 2) * 0.04 - 0.04;
-    head.rotation.z = sin(p - 0.6) * 0.06;
+    head.position.y = 2.5 + sin(p * 2 - 2) * 0.03 * k;
+    head.rotation.x = sin(p * 2 - 2) * 0.04 * k - 0.04;
+    head.rotation.z = sin(p - 0.6) * 0.06 * k + sin(t * 1.3) * 0.05 * (1 - k);
     for (const { upper, fore, side } of arms) {
-      upper.rotation.x = cos(p + (side > 0 ? PI : 0)) * 0.6;
-      fore.rotation.x = -0.45 - max(0, -upper.rotation.x) * 0.6;
+      upper.rotation.set(cos(p + (side > 0 ? PI : 0)) * 0.6 * k, 0, side * 0.24);
+      fore.rotation.set(-0.2 - 0.25 * k - max(0, -upper.rotation.x) * 0.6, 0, 0);
     }
-    if (swing) swing.rotation.set(sin(p * 2 - 2.4) * 0.22, 0, sin(p - 1.2) * 0.4);
-    if (name === 'puffs') { arms[0].upper.rotation.set(-0.35, 0, -2.45); arms[0].fore.rotation.set(0, 0, 0.1 + sin(t * 9) * 0.42); }
-    if (name === 'pony') { arms[1].upper.rotation.set(-0.85, 0, 0.55); arms[1].fore.rotation.set(-0.7, 0, 0); staff.position.y = max(0, sin(p)) * 0.16; staff.rotation.x = cos(p) * 0.05; }
+    if (swing) swing.rotation.set(sin(p * 2 - 2.4) * 0.22 * k, 0, sin(p - 1.2) * 0.4 * k + sin(t * 1.7) * 0.12 * (1 - k));
+    if (name === 'puffs') wave(arms[0], t);
+    if (name === 'pony') { arms[1].upper.rotation.set(-0.85, 0, 0.55); arms[1].fore.rotation.set(-0.7, 0, 0); staff.position.y = max(0, sin(p)) * 0.16 * k; staff.rotation.x = cos(p) * 0.05 * k; }
     if (name === 'bottle') { arms[1].upper.rotation.set(-0.75 + sin(p * 2) * 0.05, 0, 0.12); arms[1].fore.rotation.set(-0.75, 0, 0); }
   } };
 };
-
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
-let sharp = min(devicePixelRatio, 2);
-stage.append(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.5;
-scene.add(new THREE.HemisphereLight(0xffffff, 0xfff0cf, 1.15));
-const sun = new THREE.DirectionalLight(0xfffaf0, 2.2);
-sun.position.set(-5, 9, 7);
-sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
-Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 5, bottom: -4, near: 1, far: 26 });
-sun.shadow.radius = 5;
-sun.shadow.bias = -0.0006;
-sun.shadow.normalBias = 0.03;
-scene.add(sun);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 40).rotateX(-PI / 2), new THREE.ShadowMaterial({ color: 0x9a5d00, opacity: 0.3 }));
-ground.receiveShadow = true;
-scene.add(ground);
-
-const cast = [
-  { ...makeKid('bottle'), x: -2.75, z: -0.7, beat: 1 },
-  { ...makeKid('puffs'), x: -0.95, z: -0.9, beat: 1.04 },
-  { ...makeKid('pack'), x: 0.85, z: -0.8, beat: 0.97 },
-  { ...makeKid('pony'), x: 2.5, z: -0.7, beat: 1.02 },
-  { ...makeLamb(0xf6ec8c, 0xf2789f), x: -1.95, z: 1.15, beat: 1.3 },
-  { ...makeLamb(0xf8c8d4, 0x1f9d99), x: -0.1, z: 1.35, beat: 1.36 },
-  { ...makeLamb(0xc5e2ee, 0xf2789f), x: 1.75, z: 1.15, beat: 1.27 },
-].map((c, i) => ({ ...c, phase: i * 1.7, hop: -9 }));
-cast.forEach((c) => { c.holder = join(new THREE.Group(), c.root); scene.add(c.holder); });
-
-const WAVE = 3.2;
-const cut = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), thread = matte.clone();
-thread.clippingPlanes = [cut];
-renderer.localClippingEnabled = true;
-const strand = node([rope(0xf2789f, Array.from({ length: 81 }, (_, i) => [-16 + i * 0.4, 0.05, sin((i * 0.4 / WAVE) * PI * 2) * 0.16]), 0.05)], 0, 0, 1.95, thread);
-const yarn = node([blob(0xf2789f, 0, 0, 0, 0.36), ...[[0, 0], [0.5, 0.3], [1.1, 0.9], [1.6, 0.2], [2.2, 1.3], [2.7, 0.6]].flatMap(([a, b]) => [-0.1, 0, 0.1].map((o) => place(new THREE.TorusGeometry(sqrt(0.1369 - o * o), 0.03, 8, 40), 0xe65f8b, sin(a) * cos(b) * o, sin(b) * o, cos(a) * cos(b) * o, 1, 1, 1, -b, a, 0)))], 0, 0.38, 1.95);
-scene.add(strand, yarn);
-const LAP = 20;
-const daisies = Array.from({ length: 11 }, (_, i) => {
-  const petals = Array.from({ length: 6 }, (_, j) => small(i % 2 ? 0xf9a9c0 : WHITE, cos(j * PI / 3) * 0.12, 0.34 + sin(j * PI / 3) * 0.12, 0, 0.075, 0.075, 0.03));
-  const d = node([...petals, small(i % 2 ? WHITE : 0xf2789f, 0, 0.34, 0.03, 0.06, 0.06, 0.035), limb(0x4f9d55, 0.022, 0.28, 0, 0.3, -0.03), small(0x4f9d55, 0.07, 0.1, 0, 0.08, 0.03, 0.04, 0, 0, 0.5)], 0, 0, [-2.6, -3.6, -2.1, -3][i % 4]);
-  d.home = i * LAP / 11;
-  scene.add(d);
-  return d;
-});
-
-const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 100);
-let spread = 1;
-const fit = () => {
-  const w = stage.clientWidth, h = stage.clientHeight, aspect = w / h, half = Math.tan(THREE.MathUtils.degToRad(11));
-  renderer.setPixelRatio(sharp);
-  renderer.setSize(w, h, false);
-  spread = clamp(aspect / 1.7, 1, 1.5);
-  const far = max(2.35 / half, 3.75 / (half * aspect));
-  camera.aspect = aspect;
-  camera.position.set(0.12, 1.75 + far * 0.13, far);
-  camera.lookAt(0.12, 1.75, 0);
-  camera.updateProjectionMatrix();
-};
-
-const jump = (u) => {
-  if (u <= 0 || u >= 1) return [0, 0];
-  if (u < 0.2) return [0, -0.2 * sin((u / 0.2) * PI / 2)];
-  if (u < 0.62) { const a = (u - 0.2) / 0.42; return [sin(a * PI), 0.16 * cos(a * PI * 0.9) * (1 - a * 0.4)]; }
-  const b = (u - 0.62) / 0.38;
-  return [0, -0.2 * cos(b * PI * 2.5) * (1 - b) ** 2];
-};
-
-const look = { x: 0, y: 0 };
-let last = 0, time = 0, walk = 0, nextHop = 3.2, slow = 0, frames = 0;
-const draw = (now) => {
-  const gap = min((now - last) / 1000 || 0, 0.05);
-  if (++frames > 20 && !calm) {
-    slow = slow * 0.95 + (now - last) * 0.05;
-    if (slow > 26 && sharp > 1) { sharp = max(1, sharp - 0.4); slow = 0; frames = 0; fit(); }
-  }
-  last = now;
-  time += gap;
-  walk += gap * 6.4;
-  if (time > nextHop) { cast[Math.floor(Math.random() * cast.length)].hop = time; nextHop = time + 1.6 + Math.random() * 1.6; }
-  cast.forEach((c, i) => {
-    const p = walk * c.beat + c.phase, [lift, press] = jump((time - c.hop) / 0.95);
-    c.pose(p, time);
-    const arrive = calm ? 0 : (1 - clamp((time - 0.15 * (6 - i)) / 1.7, 0, 1)) ** 3 * -11;
-    c.holder.position.set(c.x * spread + arrive, lift * 0.85 * (c.tall < 1 ? 1.15 : 0.75), c.z);
-    c.holder.scale.set(1 - press * 0.55, 1 + press, 1 - press * 0.55);
-    c.holder.rotation.y = 0.6 - c.x * 0.085;
-    c.head.rotation.y = -0.34 + look.x * 0.22 + sin(time * 0.6 + i) * 0.1;
-    const wink = (time + i * 0.83) % 3.9, lid = wink < 0.16 ? abs(wink - 0.08) / 0.08 : 1;
-    for (const { eye, pupil } of c.eyes) {
-      eye.scale.y = 0.1 + lid * 0.9;
-      pupil.position.set(-0.012 + look.x * 0.02, look.y * -0.02, 0);
-    }
-  });
-  const run = walk * 0.24;
-  strand.position.x = -(run % WAVE) - 6;
-  cut.constant = 2.8 * spread;
-  yarn.position.set(2.8 * spread, 0.38 + abs(sin(walk * 0.7)) * 0.05, 1.95);
-  yarn.rotation.z = -run / 0.38;
-  for (const d of daisies) d.position.x = ((d.home - run) % LAP + LAP) % LAP - LAP / 2;
-  renderer.render(scene, camera);
-};
-
-fit();
-new ResizeObserver(() => { fit(); if (calm) draw(0); }).observe(stage);
-if (calm) draw(0);
-else {
-  new IntersectionObserver(([e]) => { last = performance.now(); renderer.setAnimationLoop(e.isIntersecting ? draw : null); }).observe(stage);
-  addEventListener('pointermove', (e) => { look.x = e.clientX / innerWidth * 2 - 1; look.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  const spot = new THREE.Vector3();
-  stage.addEventListener('click', (e) => {
-    const box = stage.getBoundingClientRect();
-    const near = cast.map((c) => {
-      spot.set(c.holder.position.x, c.tall < 1 ? 0.95 : 2.1, c.z).project(camera);
-      return { c, far: Math.hypot((spot.x + 1) / 2 * box.width - (e.clientX - box.left), (1 - spot.y) / 2 * box.height - (e.clientY - box.top)) };
-    }).sort((a, b) => a.far - b.far)[0];
-    if (near.far < box.height * 0.35 && time - near.c.hop > 0.7) near.c.hop = time;
-  });
-}
+export const torus = (colour, r, tube, ...at) => place(new THREE.TorusGeometry(r, tube, 8, 40), colour, ...at);
