@@ -1289,3 +1289,10 @@ a.tab{text-decoration:none}
 .form .plist{position:static;box-shadow:none}
 .fview.work>img,.fview.work iframe,.fview.work .fpages{max-height:46vh}.fview.work iframe{height:46vh}
 .row .s{overflow-wrap:anywhere}
+
+.fk{display:contents}.chip:has(input:focus-visible){outline:2px solid var(--em);outline-offset:2px}.ones .chip,.fs .chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:48px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}.nums .in{width:100%;min-width:0}
+.fmore>summary{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-size:14px;font-weight:500;list-style:none}.fmore>summary::-webkit-details-marker{display:none}.fmore[open]>summary .ic{rotate:180deg}.fmore>.form{padding-top:8px}
+.tapf .chips{margin-top:2px}.chip[hidden]{display:none!important}
+.gtabs{align-items:center;gap:6px;margin-bottom:18px}.gtabs>span{font-weight:500;margin-right:4px}.gtabs .chip{min-width:42px;padding:6px 10px}
+.fs .chip,.pal,.phs label,.phf .btn{position:relative}

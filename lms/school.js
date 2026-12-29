@@ -154,9 +154,17 @@ const SUR=['Mokoena','Nkosi','Khumalo','Molefe','Sithole','van der Merwe','Ndlov
 const KNOWN={'8A':['Johan van der Merwe'],'9A':['Lindiwe Zulu'],'10B':['Hannah van der Merwe','Hannah Pretorius'],'11A':['Karabo Molefe','Bongani Zulu'],'11B':['Ayanda Mokoena','Kabelo Molefe'],'12A':['Aaliyah Naidoo'],'12B':['Ruan Pretorius','Ruan Nel']};
 const USED=new Set(Object.values(KNOWN).flat());
 const mates=(n,seed,k)=>{const l=[...(KNOWN[k]||[])];for(let i=0;l.length<n;i++){let j=i*5+seed*3,x;do x=FIRST[(i*7+seed)%FIRST.length]+' '+SUR[j++%SUR.length];while(USED.has(x));USED.add(x);l.push(x)}return l.sort()};
-const CLASSES={'8A':['Mrs L. Venter','Room 1',31,9],'8B':['Mr Smit','Workshop',29,12],'9A':['Mr Mokoena','Lab 3',32,15],'9D':['Ms Ferreira','Room 3',33,5],'10A':['Mrs B. Ndlovu','Lab 1',30,18],'10B':['Mnr P. de Bruyn','Room 9',28,21],'11A':['Mr K. Pillay','Room 14',36,24],'11B':['Ms T. Mahlangu','Room 7',30,2],'12A':['Mrs L. Venter','Lab 2',27,27],'12B':['Ms Botha','Art room',25,30]};
+const GN=g=>+g===-1?'RR':+g===0?'R':String(g);
+const gOf=c=>{const m=/^(RR(?=[A-Z])|R|\d+)/.exec(c||'');return m?m[1]==='RR'?-1:m[1]==='R'?0:+m[1]:NaN};
+const byCls=(a,b)=>gOf(a)-gOf(b)||a.localeCompare(b);
+const clsAll=()=>Object.keys(CLASSES).sort(byCls);
+const ALLG=Array.from({length:14},(_,i)=>i-1);
+const SUBJ={'English Home Language':['English HL','#735eb1','eng'],'Afrikaans First Additional':['Afrikaans FAL','#925135','afr'],'Mathematics':['','#3e60ab','mat'],'Life Skills':['','#84333d','art'],'Natural Sciences and Technology':['Science and Tech','#226775','nat'],'Social Sciences':['','#2e6b47','geo'],'Natural Sciences':['','#226775','nat'],'Technology':['','#424c59','tec'],'Economic and Management Sciences':['EMS','#7a6a2f','acc'],'Life Orientation':['','#2e6b47','lif'],'Creative Arts':['','#84333d','art'],'Mathematical Literacy':['Maths Lit','#3e60ab','mat'],'Physical Sciences':['','#226775','phy'],'Life Sciences':['','#2e6b47','lif'],'Accounting':['','#7a6a2f','acc'],'Business Studies':['','#424c59','acc'],'Economics':['','#7a6a2f','acc'],'Geography':['','#925135','geo'],'History':['','#735eb1','geo'],'Computer Applications Technology':['CAT','#424c59','tec'],'Tourism':['','#226775','geo'],'Consumer Studies':['','#925135','art'],'Visual Arts':['','#84333d','art']};
+const CORE=['English Home Language','Afrikaans First Additional','Mathematics'];
+const GSUB=g=>g<1?['English Home Language','Mathematics','Life Skills']:g<4?[...CORE,'Life Skills']:g<7?[...CORE,'Natural Sciences and Technology','Social Sciences','Life Skills']:g<10?[...CORE,'Natural Sciences','Social Sciences','Technology','Economic and Management Sciences','Life Orientation','Creative Arts']:[...CORE,'Life Orientation','Mathematical Literacy','Physical Sciences','Life Sciences','Accounting','Business Studies','Economics','Geography','History','Computer Applications Technology','Tourism','Consumer Studies','Visual Arts'];
+const CLASSES={'8A':['Mrs L. Venter','Room 1',31,9],'8B':['Mr Smit','Workshop',29,12],'9A':['Mr Mokoena','Lab 3',32,15],'9D':['Ms Ferreira','Room 3',33,5],'10A':['Mrs B. Ndlovu','Lab 1',30,18],'10B':['Mnr P. de Bruyn','Room 9',28,21],'11A':['Mr K. Pillay','Room 14',36,24],'11B':['Ms T. Mahlangu','Room 7',30,2],'12A':['Mrs L. Venter','Lab 2',27,27],'12B':['Ms Botha','Art room',25,30],'7A':['Mrs Z. Cele','Room 12',30,14]};
 Object.entries(CLASSES).forEach(([k,v])=>{CLASSES[k]={name:'Class '+k,teacher:v[0],room:v[1],mates:mates(v[2],v[3],k),tt:[]}});
-const BASE=c=>parseInt(c)>9?SCHOOL:SIPHO;
+const BASE=c=>gOf(c)>9?SCHOOL:SIPHO;
 const dataOf=c=>c==='11B'?SCHOOL:c==='9D'?SIPHO:CLASSES[c].d;
 const partCls=c=>c==='11B'?'lerato':c==='9D'?'sipho':'classes';
 const PERIODS=[['07:45','08:30'],['08:30','09:15'],['09:15','10:00'],['10:00','10:45'],['10:45','11:30'],['11:30','12:15'],['12:15','13:00']];
@@ -164,7 +172,7 @@ const meets=(a,b,c,d)=>a<d&&c<b;
 const blankClass=c=>{const b=BASE(c);return{courses:b.courses.map(x=>({...x,id:c+x.id,done:0})),tasks:[],units:Object.fromEntries(b.courses.map(x=>[c+x.id,b.units[x.id].map(u=>[u[0],u[1],0])])),classes:[],exams:[]}};
 const TASKDOC={};
 {const busy=[];[SCHOOL,SIPHO].forEach(b=>b.classes.forEach(r=>busy.push([b.courses.find(c=>c.id===r[1]).lid,r[0],r[2],r[3]])));
-Object.keys(CLASSES).forEach((k,ki)=>{if(['11B','9D'].includes(k))return;const b=BASE(k),d=CLASSES[k].d=blankClass(k),sets=b===SCHOOL?[['mat'],['phy','acc'],['eng'],['afr'],['lif','geo']]:b.courses.map(c=>[c.id]),got=[];
+Object.keys(CLASSES).forEach((k,ki)=>{if(['11B','9D'].includes(k))return;const b=BASE(k),d=CLASSES[k].d=blankClass(k);if(k==='7A')Object.assign(d.courses[0],{lid:'cele',lect:'Mrs Z. Cele',venue:'Room 12'});const sets=b===SCHOOL?[['mat'],['phy','acc'],['eng'],['afr'],['lif','geo']]:b.courses.map(c=>[c.id]),got=[];
 [0,1].forEach(w=>sets.forEach((l,si)=>{const cs=l.map(id=>d.courses.find(c=>c.id===k+id));for(let i=0;i<35;i++){const day=(si+w*2+ki+i)%5+1,[a,z]=PERIODS[(Math.floor(i/5)+si)%7];if(got.some(g=>g[0]===day&&(g[1]===si||g[2]===a))||cs.some(c=>busy.some(y=>y[0]===c.lid&&y[1]===day&&meets(a,z,y[2],y[3]))))continue;got.push([day,si,a]);cs.forEach(c=>{busy.push([c.lid,day,a,z]);d.classes.push([day,c.id,a,z,c.pic==='afr'?'Les':'Lesson'])});break}}));
 d.classes.sort((x,y)=>x[0]-y[0]||x[2].localeCompare(y[2]));
 d.courses.forEach((c,i)=>{const us=d.units[c.id],af=c.pic==='afr',add=(id,name,type,w,due,u,rel)=>{d.tasks.push({id:c.id+id,c:c.id,name,type,w,mark:null,due,...(rel?{released:true,rel,status:'overdue'}:{status:'todo'})});TASKDOC[c.id+id]=[u]};
@@ -172,6 +180,17 @@ add('-t1',af?'Toets':'Control test','test',60,dt(2026,8,24+(i+ki)%5,8,0),us[0][0
 add('-a1','Assignment: '+us[1][0],'assignment',40,dt(2026,9,7+(i+ki)%5,8,0),us[1][0],dt(2026,9,17+(i+ki)%5,12,0));
 if(i===ki%d.courses.length)add('-hw','Homework: '+us[1][0],'assignment',0,dt(2026,11,3+ki%4,7,30),us[1][0])});
 d.exams=b.exams.filter(e=>e[5]!=='test').map(e=>[k+e[0],e[1],e[2],e[3],''])})}
+const YOUNG={RRA:['Mrs A. Fourie','fourie','Rainbow room',16,3],RA:['Ms N. Sithebe','sithebe','Sunshine room',20,7],'1A':['Mrs P. Maluleke','maluleke','Room 20',24,11],'1B':['Ms C. Jansen','jansen','Room 21',23,19],'2A':['Mrs D. Mahlangu','dmahlangu','Room 22',25,22],'3A':['Ms R. Govender','govender','Room 23',26,6],'4A':['Mr T. Modise','modise','Room 24',27,10],'5A':['Mrs E. Swart','swart','Room 25',26,16],'6A':['Mr V. Zwane','zwane','Room 26',28,28]};
+const TOPICS0={r:{'English Home Language':[['Listening to stories',6],['Sounds and rhymes',8],['My name',4]],'Mathematics':[['Counting to 10',8],['Shapes around us',5],['Big and small',5]],'Life Skills':[['All about me',6],['Healthy food',4],['Playing together',5]]},
+f:{'English Home Language':[['Phonics',10],['Reading together',8],['Writing sentences',6]],'Afrikaans First Additional':[['Klanke',6],['My gesin',5],['Kleure en diere',5]],'Mathematics':[['Counting and number names',8],['Adding and taking away',9],['Time and money',6]],'Life Skills':[['My body',5],['Weather and seasons',5],['Road safety',4]]},
+i:{'English Home Language':[['Reading for meaning',7],['Nouns, verbs and adjectives',6],['Writing a story',6]],'Afrikaans First Additional':[['Luister en praat',5],['Lees met begrip',6],['Woordeskat',5]],'Mathematics':[['Whole numbers',8],['Common fractions',8],['Measuring length',5]],'Natural Sciences and Technology':[['Plants and animals',7],['Matter and materials',6],['Energy around us',6]],'Social Sciences':[['Maps and directions',6],['Local history',6],['Transport through time',5]],'Life Skills':[['Feelings and friends',5],['Staying safe',5],['Music and movement',6]]}};
+Object.entries(YOUNG).forEach(([k,[lect,lid,venue,n,seed]],ki)=>{const g=gOf(k),ph=g<1?'r':g<4?'f':'i',top=TOPICS0[ph],names=GSUB(g),
+courses=names.map((name,i)=>{const[short,hue,pic]=SUBJ[name];return{id:k+'y'+i,name,...(short?{short}:{}),hue,pic,lect,lid,venue,done:0,total:top[name].reduce((a,u)=>a+u[1],0)}}),d={courses,tasks:[],units:Object.fromEntries(courses.map(c=>[c.id,top[c.name].map(u=>[...u,0])])),classes:[],exams:[]};
+CLASSES[k]={name:'Class '+k,teacher:lect,room:venue,mates:mates(n,seed,k),tt:[],d};
+[1,2,3,4,5].forEach(day=>PERIODS.slice(0,g<1?4:g<4?5:6).forEach(([a,z],p)=>{const c=courses[(p+(ph==='i'?day:0))%courses.length];d.classes.push([day,c.id,a,z,c.pic==='afr'?'Les':'Lesson'])}));
+if(g>0)courses.forEach((c,i)=>{const us=d.units[c.id];[['-t1',ph==='f'?'Class activity: ':'Class test: ',ph==='f'?'practical':'test',60,24,9,4],['-a1','Worksheet: ','assignment',40,7,9,17]].forEach(([x,l,type,w,day,rm,rd],j)=>{const id=c.id+x;d.tasks.push({id,c:c.id,name:l+us[j][0],type,w,mark:null,due:dt(2026,j?9:8,day+(i+ki)%5,8,0),released:true,rel:dt(2026,rm,rd+(i+ki)%5,12,0),status:'overdue'});TASKDOC[id]=[us[j][0]]});
+if(i===ki%courses.length){d.tasks.push({id:c.id+'-hw',c:c.id,name:'Homework: '+us[1][0],type:'assignment',w:0,mark:null,due:dt(2026,11,3+ki%4,7,30),status:'todo'});TASKDOC[c.id+'-hw']=[us[1][0]]}
+if(ph==='i')d.exams.push([c.id,dt(2026,11,[12,16,18,20,24,25][i],9,0),'1 h',venue,''])})});
 const mask=n=>{const p=n.split(' '),f=p.shift(),s=p.join(' ');return f+' '+s.slice(0,3)+'•'.repeat(Math.max(2,s.length-3))};
 
 const KIDS=[{id:'lerato',name:'Lerato',grade:'Grade 11 · 11B',cls:'11B',data:SCHOOL,abs:[9],why:{9:'Sick note received'},lates:[],report:'A hard-working term. Keep the same focus in Physical Sciences.',rank:{cls:[4,31],gr:[6,67],star:'Top 10% of Grade 11'},honours:['colours','top']},
@@ -368,7 +387,7 @@ const payRef=(r,name)=>r.parts.map(x=>x[3]+'-'+refCode(name)).join(', ');
 const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['up','Moving learners up a grade'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
 const REACH=['classes','learners','subjects','marks','up','plan','news','talk','gallery','forms','access','reports'];
 const LEVELS=[['','Off'],['own','Own'],['dept','Department'],['all','School']];
-const DEPTS=['Languages','Maths and science','Arts and technology','Sport'];
+const DEPTS=['Languages','Maths and science','Arts and technology','Sport','Foundation phase','Intermediate phase'];
 const upto=(v,...l)=>Object.fromEntries(l.map(p=>[p,REACH.includes(p)?v:'all']));
 const ROLES={principal:{n:'Principal',p:upto('all',...PERMS.map(x=>x[0]))},
 hod:{n:'Head of department',p:upto('dept','classes','learners','subjects','marks','up','plan','news','talk','gallery','extra','access','auto','reports')},
@@ -379,30 +398,30 @@ shop:{n:'Shop and cafe',p:upto('all','shop','orders')},
 coach:{n:'Sport and culture',p:upto('own','learners','plan','news','gallery','forms','talk')}};
 const OWNFROM=()=>store.get('ownfrom',7);
 const signOutAll=h=>{const t=store.get('trust',{});t[h]=0;store.set('trust',t);store.set('kick',{h,at:Date.now()});return t};
-const ownSign=k=>parseInt(k.cls)>=OWNFROM();
-const GRADES=()=>[...new Set(Object.keys(CLASSES).map(c=>parseInt(c)))].sort((a,b)=>a-b);
-const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod',dept:'Maths and science'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach',dept:'Sport'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher',dept:DEPTS[['mahlangu','bruyn'].includes(id)?0:['botha','smit'].includes(id)?2:1]}))];
+const ownSign=k=>gOf(k.cls)>=OWNFROM();
+const GRADES=()=>[...new Set(clsAll().map(gOf))].sort((a,b)=>a-b);
+const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod',dept:'Maths and science'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach',dept:'Sport'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher',dept:DEPTS[['mahlangu','bruyn'].includes(id)?0:['botha','smit'].includes(id)?2:1]})),...Object.entries(YOUNG).map(([k,[n,id]])=>({id,n,r:'teacher',dept:DEPTS[gOf(k)<4?4:5]})),{id:'cele',n:'Mrs Z. Cele',r:'teacher',dept:DEPTS[1]}];
 const HOMECLS={lerato:'11B',sipho:'9D'};
 const cardFile=(n,c)=>c.file||(c.doc?{n:`Report card, ${n}, Term ${c.t} ${c.y}`,u:'doc/'+c.doc,p:1,t:'application/pdf'}:null);
 const personOf=k=>(k.id==='lerato'?SCHOOL:SIPHO).person;
 const KIDNAME=k=>personOf(k).first+' '+personOf(k).last;
 const hash=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const roster=c=>[...KIDS.filter(k=>k.cls===c).map(KIDNAME),...CLASSES[c].mates].sort();
-const everyone=()=>Object.keys(CLASSES).flatMap(roster);
+const everyone=()=>clsAll().flatMap(roster);
 const kidOf=n=>KIDS.find(k=>KIDNAME(k)===n);
 let CLSMAP=null;
 const clsOf=n=>(CLSMAP=CLSMAP||new Map(Object.keys(CLASSES).flatMap(c=>roster(c).map(x=>[x,c])))).get(n);
-const TEAMS=[['Choir','star','Ms Botha','Wed 14:00',9],['Hockey','flag','Mrs L. Venter','Tue and Thu 14:30',13],['Rugby','flag','Mr Mokoena','Mon and Wed 15:00',11],['Athletics','trend','Coach L. Tau','Fri 14:00',10],['Debating','msg','Ms T. Mahlangu','Tue 14:00',17],['Transport users','bus','Ms S. Mbele','Every school day',4]].map(([n,icon,lead,when,k])=>({n,icon,lead,when,kind:icon==='bus'?'service':'activity',m:everyone().filter(x=>kidOf(x)?({Choir:'lerato',Hockey:'lerato',Rugby:'sipho',Athletics:'sipho'}[n]||kidOf(x).id)===kidOf(x).id&&n!=='Debating':hash(x+n)%k===0)}));
+const TEAMS=[['Choir','star','Ms Botha','Wed 14:00',9],['Hockey','flag','Mrs L. Venter','Tue and Thu 14:30',13],['Rugby','flag','Mr Mokoena','Mon and Wed 15:00',11],['Athletics','trend','Coach L. Tau','Fri 14:00',10],['Debating','msg','Ms T. Mahlangu','Tue 14:00',17],['Transport users','bus','Ms S. Mbele','Every school day',4]].map(([n,icon,lead,when,k])=>({n,icon,lead,when,kind:icon==='bus'?'service':'activity',m:everyone().filter(x=>kidOf(x)?({Choir:'lerato',Hockey:'lerato',Rugby:'sipho',Athletics:'sipho'}[n]||kidOf(x).id)===kidOf(x).id&&n!=='Debating':(icon==='bus'||gOf(clsOf(x))>7)&&hash(x+n)%k===0)}));
 const UP={rule:{year:40,must:false,exam:40},stay:{},moved:{}};
-const WEIGHT={1:100,2:100,3:100,4:75,5:75,6:75,7:40,8:40,9:40,10:25,11:25,12:25};
+const WEIGHT={'-1':100,0:100,1:100,2:100,3:100,4:75,5:75,6:75,7:40,8:40,9:40,10:25,11:25,12:25};
 const finalOf=(g,y,e)=>(y*WEIGHT[g]+e*(100-WEIGHT[g]))/100;
-const splitBar=g=>`<div class="wsp"><span>Year work <b class="num">${WEIGHT[g]}%</b></span><span>Exam <b class="num">${100-WEIGHT[g]}%</b></span><i><u style="width:${WEIGHT[g]}%"></u></i></div>`;
+const splitBar=g=>`<div class="wsp"><span>Year work <b class="num">${WEIGHT[g]}%</b></span><span>${WEIGHT[g]===100?'No exam':`Exam <b class="num">${100-WEIGHT[g]}%</b>`}</span><i><u style="width:${WEIGHT[g]}%"></u></i></div>`;
 const yearCls=n=>UP.moved[n]?.from||clsOf(n);
 const TAKE={};
 const takes=(n,c)=>!c.el||(TAKE[n]?.some(x=>x===c.name)??hash(n+c.el)%2===(['phy','lif'].includes(c.pic)?1:0));
 const CHOICES=[];
 const CHANGES=[];
-const choiceSets=g=>{const cs=Object.keys(CLASSES).filter(c=>parseInt(c)===g).flatMap(c=>dataOf(c).courses);return[...new Set(cs.filter(c=>c.el).map(c=>c.el))].sort().map(e=>({e,l:[...new Set(cs.filter(c=>c.el===e).map(c=>c.name))]}))};
+const choiceSets=g=>{const cs=clsAll().filter(c=>gOf(c)===g).flatMap(c=>dataOf(c).courses);return[...new Set(cs.filter(c=>c.el).map(c=>c.el))].sort().map(e=>({e,l:[...new Set(cs.filter(c=>c.el===e).map(c=>c.name))]}))};
 const viewOf=k=>{const n=KIDNAME(k),c=yearCls(n)||HOMECLS[k.id],d=dataOf(c),own=HOMECLS[k.id]===c,courses=d.courses.filter(x=>takes(n,x)),has=new Set(courses.map(x=>x.id)),tasks=d.tasks.filter(t=>has.has(t.c));
 return{person:personOf(k),cls:c,courses,units:d.units,classes:d.classes.filter(x=>has.has(x[1])),exams:d.exams.filter(x=>has.has(x[0])),events:EVENTS.filter(e=>!e[4]||namesIn(e[4]).includes(n)),
 tasks:own?tasks:tasks.map(t=>{const m=MARKS[t.id]?.[n];return t.released&&m?.m!=null?{...t,mark:m.m,fb:m.fb,status:'marked'}:{...t,mark:null}})}};
@@ -421,16 +440,17 @@ const careOf=n=>{const c=CLASSES[clsOf(n)];c.care=c.care||{};return c.care[n]=c.
 const famSync=f=>f.m.forEach(n=>{const c=careOf(n);c.home={...c.home,name:f.n,email:f.email,parents:f.parents||c.home?.parents||[]}});
 const team=n=>TEAMS.find(t=>t.n===n);
 [['Choir','Spring concert',dt(2026,9,12),'School hall',['choir1','choir5','choir4','choir2','choir3','choir7','choir6']],['Hockey','1st team vs St Mary\'s',dt(2026,8,9),'St Mary\'s (away)',['hockey2','hockey4','hockey3','hockey5','hockey6','hockey7']],['Rugby','U14 festival',dt(2026,5,2),'Ridgeview (home)',['huddle','line','fend','pickup','maul','ruck']]].forEach(([g,t,d,place,p])=>team(g).m.filter(n=>!kidOf(n)&&hash(n)%5<2).forEach(n=>{const i=hash(n+g)%p.length;FAMILY.albums.push({cat:'extra',act:g,who:n,t,d,place,imgs:[p[i],p[(i+2)%p.length]]})}));
-const namesIn=w=>Array.isArray(w)?w:w==='All learners'?everyone():/^Grade \d+$/.test(w)?Object.keys(CLASSES).filter(c=>parseInt(c)===+w.slice(6)).flatMap(roster):/^Class /.test(w)?CLASSES[w.slice(6)]?roster(w.slice(6)):[]:team(w)?team(w).m:[w];
+const namesIn=w=>Array.isArray(w)?w:w==='All learners'?everyone():/^Grade (RR|R|\d+)$/.test(w)?clsAll().filter(c=>GN(gOf(c))===w.slice(6)).flatMap(roster):/^Class /.test(w)?CLASSES[w.slice(6)]?roster(w.slice(6)):[]:team(w)?team(w).m:[w];
 const kidsIn=w=>{const l=new Set(namesIn(w));return KIDS.filter(k=>l.has(KIDNAME(k))).map(k=>k.id)};
 const whoText=w=>Array.isArray(w)?w.length>2?w.length+' learners':w.join(' and '):w;
-const FEES=[{id:'t4',t:'Term 4 2026',at:dt(2026,10,6),due:dt(2026,11,30),g:{8:1100,9:1100,10:1250,11:1250,12:1400},sib:0}];
+const FEE0={'-1':850,0:900,1:950,2:950,3:950,4:1000,5:1000,6:1000,7:1050,8:1100,9:1100,10:1250,11:1250,12:1400};
+const FEES=[{id:'t4',t:'Term 4 2026',at:dt(2026,10,6),due:dt(2026,11,30),g:{...FEE0},sib:0}];
 const LEDGER={};
 const accounts=()=>{const f=[{id:'home',n:HOME.name,m:KIDS.map(KIDNAME)},...FAMS],in_=new Set(f.flatMap(x=>x.m));return[...f,...[...everyone(),...Object.keys(UP.moved).filter(n=>!UP.moved[n].to)].filter(n=>!in_.has(n)).map(n=>({id:n,n:n.split(' ').slice(1).join(' '),m:[n]}))]};
 const payDay=w=>w.startsWith('Today')?NOW:new Date(w.replace(/^[A-Z][a-z]{2} /,'')+' 2026');
-const feeLines=x=>{const h=hash(x.id+'fees')%100,l=FEES.flatMap(f=>x.m.flatMap((n,i)=>{const c=parseInt(yearCls(n)),a=f.g[c]||0,o=[{t:f.t+' · '+n.split(' ')[0],a,d:f.at}];if(i&&f.sib)o.push({t:'Sibling discount · '+n.split(' ')[0],a:-Math.round(a*f.sib/100),d:f.at});return o}));
+const feeLines=x=>{const h=hash(x.id+'fees')%100,l=FEES.flatMap(f=>x.m.flatMap((n,i)=>{const c=gOf(yearCls(n)),a=f.g[c]||0,o=[{t:f.t+' · '+n.split(' ')[0],a,d:f.at}];if(i&&f.sib)o.push({t:'Sibling discount · '+n.split(' ')[0],a:-Math.round(a*f.sib/100),d:f.at});return o}));
 if(x.id==='home')store.get('pay7',SEEDPAY).filter(r=>r.status==='paid').forEach(r=>r.parts.filter(p=>p[0]==='fees').forEach(p=>l.push({t:'Paid online',a:-p[1],d:payDay(r.when),how:'Card'})));
-else{const t=x.m.reduce((a,n)=>a+({8:1100,9:1100,10:1250,11:1250,12:1400}[parseInt(yearCls(n))]||0),0),d=schoolDay(1+hash(x.id+'day')%(TERMDAYS-2));if(h<56)l.push({t:'Paid online',a:-t,d,how:'Card'});else if(h<74)l.push({t:'Bank transfer',a:-t/2,d,how:'EFT'});else if(h<80)l.push({t:'Bursary',a:-t/2,d:dt(2026,10,7)});else if(h>91)l.unshift({t:'Term 3 balance',a:t/2,d:dt(2026,7,21),old:1})}
+else{const t=x.m.reduce((a,n)=>a+(FEE0[gOf(yearCls(n))]||0),0),d=schoolDay(1+hash(x.id+'day')%(TERMDAYS-2));if(h<56)l.push({t:'Paid online',a:-t,d,how:'Card'});else if(h<74)l.push({t:'Bank transfer',a:-t/2,d,how:'EFT'});else if(h<80)l.push({t:'Bursary',a:-t/2,d:dt(2026,10,7)});else if(h>91)l.unshift({t:'Term 3 balance',a:t/2,d:dt(2026,7,21),old:1})}
 return[...l,...(LEDGER[x.id]||[])].sort((a,b)=>a.d-b.d)};
 const feeOwed=x=>feeLines(x).reduce((a,l)=>a+l.a,0);
 const feeDue=()=>FEES.at(-1).due;
@@ -454,11 +474,11 @@ const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b]
 const DB={parts:{lerato:SCHOOL,sipho:SIPHO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
-load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db4.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
+load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db5.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
 KIDS.forEach(k=>Object.defineProperty(k,'data',{configurable:true,get:()=>viewOf(k)}));
 FAMILY.albums.forEach(x=>{if(x.who)x.k=kidsIn(x.who)});[...FORMS,...DUES].forEach(x=>{x.kids=kidsIn(x.who)});
 Object.entries(PHOTOS).forEach(([k,v])=>{IMG[k]={id:k,tall:v.tall,src:()=>v.d,full:()=>v.d}});paint()},
-save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>LS.set('db4.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
-reset(){LS.keys().filter(k=>k.startsWith('db4.')).forEach(k=>LS.del(k));this.load()}};
+save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>LS.set('db5.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
+reset(){LS.keys().filter(k=>k.startsWith('db5.')).forEach(k=>LS.del(k));this.load()}};
 Object.entries(DB.parts).forEach(([k,p])=>{DB.seed[k]=DB.text(p)});
 DB.load();
