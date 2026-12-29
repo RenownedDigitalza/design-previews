@@ -128,8 +128,8 @@ const acts = {
     act(cast.yellow, { spring: 0, yaw: -0.98, roll: 0.2 + sin(time * 1.4) * 0.03, turn: 0.42, x: 0.08 });
     cast.yellow.legs.forEach(({ joint }, i) => { joint.rotation.x = i < 2 ? -0.75 : 0.25 + sin(time * 7 + i * PI) * 0.45; });
   } },
-  up: { up: 0.05, y: 1.45, half: 0.85, who: ['blue'], frame(v) {
-    act(cast[v.el.dataset.who], { spring: 0, y: sin(time * 1.6) * 0.04, yaw: sin(time * 0.7) * 0.12 });
+  up: { up: 0.05, y: 1.45, half: 0.85, who: ['pink'], frame() {
+    act(cast.pink, { spring: 0, y: sin(time * 1.6) * 0.04, yaw: sin(time * 0.7) * 0.12 });
   } },
   grip: { up: 0, y: -0.06, half: 0.21, frame() {
     paws.visible = true;
@@ -321,3 +321,9 @@ main.addEventListener('click', (e) => {
   if (time - near.c.hop > 0.7) near.c.hop = time;
 });
 document.querySelector('.menu').addEventListener('click', (e) => { if (e.target.closest('a')) e.currentTarget.hidePopover(); });
+document.querySelector('.map button').addEventListener('click', (e) => {
+  const map = document.createElement('iframe');
+  map.title = 'Google map showing 2 Sering Street, Die Heuwel';
+  map.src = 'https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&output=embed';
+  e.target.parentElement.replaceChildren(map);
+});
