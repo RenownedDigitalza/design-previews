@@ -49,6 +49,7 @@ layers:["M3.500 12.300l7.600 3.800a2 2 0 0 0 1.800 0l7.600-3.800M3.500 16.500l7.
 inbox:["M7.200 4.500h9.600a2.500 2.500 0 0 1 2.300 1.600L21 12v4.500a3.500 3.500 0 0 1-3.500 3.500h-11A3.500 3.500 0 0 1 3 16.500V12l1.900-5.900a2.500 2.500 0 0 1 2.300-1.600zM3 12.500h4.500a1 1 0 0 1 .9.600 3.900 3.900 0 0 0 7.200 0 1 1 0 0 1 .9-.6H21"],
 trend:["M3.500 17l5.300-5.300a1 1 0 0 1 1.400 0l2.600 2.600a1 1 0 0 0 1.400 0L20.500 8M15.500 7.500H21V13"],
 building:["M3 20.500h18M5.500 20.500V8a2 2 0 0 1 1.200-1.800l4.500-2a2 2 0 0 1 1.600 0l4.500 2A2 2 0 0 1 18.500 8v12.500M9.300 9.800h.01M14.700 9.800h.01","M9.700 20.500v-4a2.300 2.300 0 0 1 4.600 0v4z"],
+camera:["M4 8.500h3.200l1.600-2.500h6.400l1.600 2.500H20v10H4z","M8.800 13.300a3.200 3.200 0 1 0 6.400 0a3.200 3.200 0 1 0-6.400 0"],
 mic:["M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3","M12 3a3.200 3.200 0 0 1 3.200 3.200v5a3.200 3.200 0 0 1-6.400 0v-5A3.200 3.200 0 0 1 12 3z"],
 link:["M10 13.500a4.500 4.500 0 0 0 6.500.300l3-3a4.500 4.500 0 0 0-6.400-6.400l-1.300 1.300M14 10.500a4.500 4.500 0 0 0-6.500-.3l-3 3a4.500 4.500 0 0 0 6.400 6.400l1.300-1.300"],
 copy:["M11.500 8.500h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM5.500 15.300a2 2 0 0 1-2-2V6.500a3 3 0 0 1 3-3h6.800a2 2 0 0 1 2 2"],
@@ -141,10 +142,20 @@ db:()=>new Promise((ok,no)=>{const r=indexedDB.open('lantern-files',1);r.onupgra
 async run(mode,fn){const db=await this.db();try{return await new Promise((ok,no)=>{const t=db.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
 async put(f,mb=20){const n=f.name;if(/^image\//.test(f.type))f=(await squash(f))?.blob||f;if(f.size>mb*1e6){toast(`Files up to ${mb} MB`,'alert');return null}const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await this.run('readwrite',s=>s.put(f,id))}catch(e){toast('This device has no space for that file','alert');return null}return{id,n:f.name||n.replace(/\.\w+$/,''),t:f.type,kb:Math.max(1,Math.round(f.size/1024))}},
 wipe(){return this.run('readwrite',s=>s.clear())}};
-const fsize=f=>f.kb>1024?(f.kb/1024).toFixed(1)+' MB':f.kb+' KB';
+const fsize=f=>f.p?f.p+(f.p===1?' page':' pages'):f.kb>1024?(f.kb/1024).toFixed(1)+' MB':f.kb+' KB';
 const fileB=(f,l='Open')=>f?`<button type="button" class="btn sm" data-act="openfile" data-f="${esc(JSON.stringify(f))}">${ic('file','sm')} ${l}</button>`:'';
-const showFile=async(f,box)=>{const b=await Files.run('readonly',s=>s.get(f.id)).catch(()=>null);if(!b){box.innerHTML='<p class="muted">This file is on another device</p>';return}const u=URL.createObjectURL(b);
-box.innerHTML=/^image\/(png|jpe?g|webp|gif)$/.test(f.t)?`<img src="${u}" alt="${esc(f.n)}">`:/^video\//.test(f.t)?`<video src="${u}" controls playsinline></video>`:f.t==='application/pdf'?`<iframe src="${u}" title="${esc(f.n)}"></iframe>`:`<a class="btn pri" href="${u}" download="${esc(f.n)}">${ic('download','sm')} Download</a>`};
+const showFile=async(f,box)=>{if(f.u){box.innerHTML=`<div class="fpages">${Array.from({length:f.p},(_,i)=>`<img src="${f.u}-${i+1}.webp" alt="${esc(f.n)}, page ${i+1}" loading="lazy">`).join('')}</div>${f.t==='application/pdf'?`<div class="btnrow fdl"><a class="btn sm" href="${f.u}.pdf" target="_blank" rel="noopener">${ic('file','sm')} Open the PDF</a><a class="btn sm" href="${f.u}.pdf" download="${esc(f.n)}.pdf">${ic('download','sm')} Download</a></div>`:''}`;return}const b=await Files.run('readonly',s=>s.get(f.id)).catch(()=>null);if(!b){box.innerHTML='<p class="muted">This file is on another device</p>';return}const u=URL.createObjectURL(b);
+box.innerHTML=/^image\/(png|jpe?g|webp|gif)$/.test(f.t)?`<img src="${u}" alt="${esc(f.n)}">`:/^video\//.test(f.t)?`<video src="${u}" controls playsinline></video>`:f.t==='application/pdf'?`<iframe src="${u}" title="${esc(f.n)}"></iframe><div class="btnrow fdl"><a class="btn sm" href="${u}" download="${esc(f.n)}.pdf">${ic('download','sm')} Download</a></div>`:`<a class="btn pri" href="${u}" download="${esc(f.n)}">${ic('download','sm')} Download</a>`};
+const camera=done=>{const el=modal(`${dlgHead('Take a photo')}<div class="cam"><video autoplay playsinline muted></video><p class="muted" hidden></p></div><div class="camb"><button class="iconbtn" id="camf" aria-label="Turn the camera around">${ic('refresh')}</button><button class="snapb" id="cams" aria-label="Take the photo" disabled></button><button class="btn pri" id="camd" hidden>Done</button></div>`,{wide:true}),v=$('video',el),n=$('p',el);let st=null,face='environment',took=[];
+const stop=()=>st?.getTracks().forEach(t=>t.stop()),go=async()=>{stop();try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1920}},audio:false});if(!el.isConnected){stop();return}v.srcObject=st;$('#cams',el).disabled=false}catch(e){v.hidden=true;n.hidden=false;n.textContent='The camera is blocked or missing. Allow it in your browser, or choose a photo instead.'}};
+const gone=new MutationObserver(()=>{if(!el.isConnected){stop();gone.disconnect()}});gone.observe(document.body,{childList:true});
+$('#camf',el).onclick=()=>{face=face==='user'?'environment':'user';go()};
+$('#cams',el).onclick=async()=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const b=await new Promise(k=>c.toBlob(k,'image/jpeg',.9));took.push(new File([b],`Photo ${took.length+1}.jpg`,{type:'image/jpeg'}));$('.cam',el).classList.remove('snap');void v.offsetWidth;$('.cam',el).classList.add('snap');const d=$('#camd',el);d.hidden=false;d.textContent=`Use ${took.length} ${took.length===1?'photo':'photos'}`};
+$('#camd',el).onclick=()=>{stop();closeLayer(true);done(took)};go()};
+const capAt={};
+const slideCap=()=>$$('.ftabs[data-cap]').forEach(w=>{if($('.fcap',w))return;const on=$('button.on',w),c=document.createElement('i'),k=w.dataset.cap,was=capAt[k],put=(x,z)=>{c.style.left=x+'px';c.style.width=z+'px'};if(!on)return;c.className='fcap';w.prepend(c);const x=on.offsetLeft,z=on.offsetWidth;if(was&&!calm()&&(was[0]!==x)){put(...was);void c.offsetWidth;c.classList.add('go')}put(x,z);Object.keys(capAt).forEach(y=>delete capAt[y]);capAt[k]=[x,z]});
+new MutationObserver(slideCap).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',()=>$$('.fcap').forEach(c=>{const on=$('button.on',c.parentElement);c.classList.remove('go');c.style.left=on.offsetLeft+'px';c.style.width=on.offsetWidth+'px'}));
 App.acts.openfile=a=>{const f=JSON.parse(a.dataset.f),el=modal(`${dlgHead(f.n,fsize(f))}<div class="fview"></div>`,{wide:true});showFile(f,$('.fview',el))};
 App.acts.ask=()=>Guide.ask();
 App.acts.close=()=>closeLayer();
@@ -155,7 +166,7 @@ function announce(m){const l=$('#live');if(l){l.textContent='';setTimeout(()=>l.
 function closeLayer(now){$$('.scrim,.sheet,.drawer').forEach(x=>{if(now||calm()){x.remove();return}x.classList.remove('in');setTimeout(()=>x.remove(),200)});if(App.onClose){const f=App.onClose;App.onClose=null;f()}}
 function layer(cls,html,opt={}){
 closeLayer(true);
-const s=document.createElement('div');s.className='scrim';s.addEventListener('click',e=>{if(e.target===s)closeLayer()});
+const s=document.createElement('div');s.className='scrim';let on;s.addEventListener('pointerdown',e=>{on=e.target===s});s.addEventListener('click',e=>{if(on&&e.target===s)closeLayer()});
 let el;
 if(cls==='dlg'){el=document.createElement('div');el.className='dlg'+(opt.wide?' wide':'')+(opt.cls?' '+opt.cls:'');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.innerHTML=html;s.append(el);document.body.append(s)}
 else{el=document.createElement('div');el.className=cls;el.setAttribute('role','dialog');el.innerHTML=(cls==='sheet'?'<div class="grab"></div>':'')+html;s.style.background='rgba(8,12,10,.3)';document.body.append(s,el)}
