@@ -17,6 +17,7 @@
 <link rel="modulepreload" href="models.js">
 <link rel="preload" as="image" href="media/lambs.webp" fetchpriority="high">
 <script type="module">
+if (document.referrer.includes('/gallery.html')) document.documentElement.classList.add('back');
 const lambs = new Image();
 lambs.src = 'media/lambs.webp';
 window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita One"')]).then(() => { document.querySelector('.intro').classList.add('play'); return performance.now(); });
@@ -29,11 +30,11 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 <header>
   <div class="wrap">
     <a class="logo" href="#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My Lambs<small>Nursery School</small></span></a>
-    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="#safe">Safety</a><a href="#map">Find us</a></nav>
+    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a></nav>
     <a class="btn main" href="#visit">Book a visit</a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="#safe">Safety</a><a href="#map">Find us</a><a href="#visit">Book a visit</a></nav>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="#visit">Book a visit</a></nav>
 </header>
 
 <main id="main">
@@ -65,9 +66,9 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 </ul>
 </div></div>
 
-<section id="classes">
+<section class="turn" id="classes">
   <div class="wrap">
-    <div class="head" data-side="r" data-way="76"><h2>Follow the lambs to your class</h2></div>
+    <div class="head right" data-side="l" data-way="30"><h2>Follow the lambs to your class</h2></div>
     <div class="stops">
       <article class="stop" data-side="r" data-way="76">
         <div class="aside"><canvas class="peep" data-act="peep" aria-hidden="true"></canvas>
@@ -81,72 +82,59 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 </section>
 
 <section class="turn" id="join">
-  <div class="wrap"><div data-side="r">
-    <div class="row"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
-    <ol class="steps"><li><h3>Book a visit</h3></li><li><h3>Fill in the form</h3></li><li><h3>Settle in</h3></li></ol>
-  </div></div>
+  <div class="wrap">
+    <div class="row" data-side="r"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
+    <ol class="steps cross" data-side="l"><li><h3>Book a visit</h3></li><li><h3>Fill in the form</h3></li><li><h3>Settle in</h3></li></ol>
+    <div class="photos pair half cross" data-side="r" data-way="66"><img src="media/photos/room.webp" alt="Small yellow chairs in a bright classroom" width="560" height="560" loading="lazy"><img src="media/photos/shelf.webp" alt="Toys on low classroom shelves" width="560" height="560" loading="lazy"></div>
+  </div>
 </section>
 
-<section id="day">
-  <div class="wrap"><div data-side="r">
-    <div class="row"><div class="head"><h2>A day with the flock</h2></div><canvas class="scene" data-act="feed" role="img" aria-label="A boy giving a little yellow lamb its milk bottle"></canvas></div>
-  </div></div>
-  <div class="wrap"><ul class="day">
+<section class="turn" id="day">
+  <div class="wrap">
+    <div class="row" data-side="l"><div class="head"><h2>A day with the flock</h2></div><canvas class="scene" data-act="feed" role="img" aria-label="A boy giving a little yellow lamb its milk bottle"></canvas></div>
+    <ul class="day cross">
     <li data-side="r" data-way="66"><h3>Morning ring</h3><p>Prayer, songs and the day’s theme.</p></li>
     <li data-side="l" data-way="34"><h3>Learn and create</h3><p>Art, letters, numbers and puzzles.</p></li>
     <li data-side="r" data-way="66"><h3>Outdoor play</h3><p>Running, climbing and fresh air.</p></li>
     <li data-side="l" data-way="34"><h3>Lunch, nap and stories</h3><p>A hot meal, a rest, then story time.</p></li>
-  </ul></div>
+  </ul>
+  </div>
 </section>
 
-<section id="life">
-  <div class="wrap"><div data-side="l">
-    <div class="head right"><h2>Life at our school</h2></div>
-    <div class="photos">
+<section class="turn" id="life">
+  <div class="wrap"><div data-side="r">
+    <div class="head"><h2>Life at our school</h2></div>
+    <div class="photos few">
       <img class="big" src="media/photos/play.webp" alt="Children playing on the classroom floor" width="820" height="620" loading="lazy">
       <img class="long" src="media/photos/hello.webp" alt="A girl waving a painted hand beside her teacher" width="480" height="700" loading="lazy">
-      <img class="long" src="media/photos/draw.webp" alt="A child drawing" width="480" height="700" loading="lazy">
-      <img class="broad" src="media/photos/run.webp" alt="Two girls running outside with arms out" width="760" height="380" loading="lazy">
-      <img class="broad" src="media/photos/snack.webp" alt="Children sharing a snack at a round table" width="760" height="380" loading="lazy">
       <img src="media/photos/drum.webp" alt="A little girl holding a wooden toy" width="480" height="400" loading="lazy">
-      <img src="media/photos/floor.webp" alt="Children sitting on the floor with their teacher" width="480" height="400" loading="lazy">
-      <img class="broad" src="media/photos/race.webp" alt="Children running on the grass" width="760" height="380" loading="lazy">
+      <img src="media/photos/snack.webp" alt="Children sharing a snack at a round table" width="760" height="380" loading="lazy">
     </div>
+    <a class="more" href="gallery.html"><span><i></i><i></i><i></i></span>See all the photos</a>
   </div></div>
 </section>
 
 <section class="turn" id="faith">
-  <div class="wrap"><div data-side="r">
-    <div class="row"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas></div>
-  </div></div>
+  <div class="wrap">
+    <div class="row" data-side="l"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas></div>
+  </div>
 </section>
 
 <section class="turn" id="safe">
-  <div class="wrap"><div data-side="l">
-    <div class="head"><h2>Safe hands, all day</h2></div>
-    <div class="row care">
-      <div class="peek"><canvas class="up" data-act="up" aria-hidden="true"></canvas><img src="media/photos/story.webp" alt="A teacher reading a story to a group of children" width="860" height="560" loading="lazy"><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div>
-      <ul class="ticks"><li>Registered early childhood centre</li><li>First-aid trained teachers</li><li>Children leave only with adults you approve</li><li>Fresh meals, allergies noted</li></ul>
-    </div>
-  </div></div>
-</section>
-
-<section id="map">
-  <div class="wrap"><div data-side="l">
-    <div class="head"><h2>Find us in Die Heuwel</h2></div>
-    <iframe class="map" src="https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&amp;output=embed" title="Google map showing 2 Sering Street, Die Heuwel" loading="lazy"></iframe>
-    <div class="photos pair"><img src="media/photos/room.webp" alt="Small yellow chairs in a bright classroom" width="560" height="560" loading="lazy"><img src="media/photos/shelf.webp" alt="Toys on low classroom shelves" width="560" height="560" loading="lazy"></div>
-  </div></div>
+  <div class="wrap">
+    <div class="half" data-side="r" data-way="66"><h2>Safe hands, all day</h2><div class="peek"><canvas class="up" data-act="up" aria-hidden="true"></canvas><img src="media/photos/story.webp" alt="A teacher reading a story to a group of children" width="860" height="560" loading="lazy"><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div></div>
+    <ul class="ticks half cross" data-side="l" data-way="34"><li>Registered early childhood centre</li><li>First-aid trained teachers</li><li>Children leave only with adults you approve</li><li>Fresh meals, allergies noted</li></ul>
+  </div>
 </section>
 
 <section class="turn" id="staff">
-  <div class="wrap"><div data-side="r">
-    <div class="head"><h2>Meet the shepherds</h2></div>
+  <div class="wrap">
+    <div class="half" data-side="r" data-way="66"><h2>Meet the shepherds</h2>
     <ul class="leads">
       <li><span class="face">S</span><h3>Ma’am Seipati</h3><p>Founder</p></li>
       <li><span class="face">B</span><h3>Ma’am Bontle</h3><p>Principal</p></li>
-    </ul>
-    <ul class="team" tabindex="0" aria-label="Our teachers">
+    </ul></div>
+    <div class="cross" data-side="l"><ul class="team" tabindex="0" aria-label="Our teachers">
       <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
       <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
       <li><span class="face" style="--n: 2"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
@@ -155,7 +143,14 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
       <li><span class="face" style="--n: 2"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
       <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
       <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
-    </ul>
+    </ul></div>
+  </div>
+</section>
+
+<section class="turn" id="map">
+  <div class="wrap"><div data-side="r">
+    <div class="head"><h2>Find us in Die Heuwel</h2></div>
+    <iframe class="map" src="https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&amp;output=embed" title="Google map showing 2 Sering Street, Die Heuwel" loading="lazy"></iframe>
   </div></div>
 </section>
 
@@ -169,7 +164,6 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
     </ul>
   </div></div>
 </section>
-
 
 <section class="visit" id="visit">
   <div class="wrap">

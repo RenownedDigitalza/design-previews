@@ -234,26 +234,43 @@ const gentle = (dx, dy) => {
 };
 const lay = () => {
   const box = main.getBoundingClientRect(), w = box.width, W = road, margin = max(20, (w - 1180) / 2);
-  const lane = parseFloat(getComputedStyle(main).getPropertyValue('--lane')), edge = max(lane / 2, margin - lane / 2 - 10);
+  const lane = parseFloat(getComputedStyle(main).getPropertyValue('--lane')), edge = max(lane - W * 0.6 - 4, margin - lane / 2 - 10);
   const slab = round(W * 0.52), gapWide = 3, one = slab + gapWide;
   beat = one * 6;
   const feet = (v) => { const r = v.el.getBoundingClientRect(); return herd.map(({ name }) => { const [x, y] = seat(v, cast[name].x * v.spread, 1.15); return [r.left - box.left + x, r.top - box.top + y]; }); };
   const from = feet(start), to = feet(end), yh = from[0][1], yf = to[0][1];
   const blocks = [...document.querySelectorAll('[data-side]')].map((el) => {
     const r = el.getBoundingClientRect(), { side, way } = el.dataset;
-    return { x: way && w > 1000 ? w * way / 100 : side === 'r' ? w - edge : edge, top: r.top - box.top, bottom: r.bottom - box.top };
+    return { free: way && w > 1000, x: way && w > 1000 ? w * way / 100 : side === 'r' ? w - edge : edge, top: r.top - box.top, bottom: r.bottom - box.top };
   });
   const R = min(170, W * 1.15), D = R * 1.75, first = blocks[0].x, fold = max(innerHeight - main.offsetTop + 80, yh + D), away = -W * 1.2;
   const lines = [[`M${-W} ${yh}H${first - R}`, yh, yh], [`M${first - R} ${yh}C${first - R * 0.35} ${yh} ${first} ${yh + D * 0.42} ${first} ${yh + D}V${fold}`, yh, fold]];
   let x = first, y = fold;
   const bend = (nx, ny) => {
+    if (abs(nx - x) > W * 5.6) {
+      const far = nx - x, drop = ny - y, ax = x + far * 0.29, ay = y + drop * 0.64, bx = nx - far * 0.29, by = ny - drop * 0.64, lean = far * 0.2;
+      lines.push([`M${x} ${y}C${x} ${y + drop * 0.42} ${ax - far * 0.15} ${ay} ${ax} ${ay}C${ax + lean} ${ay} ${bx - lean} ${by} ${bx} ${by}C${bx + far * 0.15} ${by} ${nx} ${ny - drop * 0.42} ${nx} ${ny}`, y, ny]);
+      [x, y] = [nx, ny];
+      return;
+    }
     const dx = nx - x, dy = ny - y, [a, b] = gentle(abs(dx), dy), mx = x + dx / 2, my = y + dy / 2;
     lines.push([`M${x} ${y}C${x} ${y + dy * a} ${mx - dx * b} ${my} ${mx} ${my}S${nx} ${ny - dy * a} ${nx} ${ny}`, y, ny]);
     [x, y] = [nx, ny];
   };
+  const sway = ({ bottom, free }) => {
+    const tall = bottom - y, waves = tall < 130 ? 0 : max(1, round(tall / W / 4)), half = tall / waves / 2, q = half * 0.5;
+    let d = `M${x} ${y}`, out = (x > w / 2 ? 1 : -1) * min(free ? W * 0.6 : edge - W * 0.44, W * 0.6, half * half / W / 6);
+    for (let i = 0; i < waves; i++) {
+      const top = y + i * half * 2;
+      d += `C${x} ${top + q} ${x + out} ${top + half - q} ${x + out} ${top + half}S${x} ${top + half * 2 - q} ${x} ${top + half * 2}`;
+      if (free) out = -out;
+    }
+    lines.push([waves ? d : `${d}V${bottom}`, y, bottom]);
+    y = bottom;
+  };
   for (const b of blocks) {
     if (b.x !== x) bend(b.x, max(b.top, y + 120));
-    if (b.bottom > y) { lines.push([`M${x} ${y}V${b.bottom}`, y, b.bottom]); y = b.bottom; }
+    if (b.bottom > y) sway(b);
   }
   bend(away, y + 150);
   lines.push([`M${away} ${y}V${yf - R}Q${away} ${yf} ${away + R} ${yf}`, y, yf]);
@@ -311,7 +328,7 @@ const lay = () => {
 };
 
 const plant = (w, W, roof, base) => {
-  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .stop, .steps, .scene, .day li, .photos, .peek, .ticks, .map, .leads, .team, .swipe, .trio')].map((el) => {
+  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .stop, .steps, .scene, .day li, .photos, .peek, .more, .ticks, .map, .leads, .team, .swipe, .trio')].map((el) => {
     const r = el.getBoundingClientRect(), pad = el.matches('canvas') ? r.width * -0.1 : 10;
     return [r.left - box.left - pad, r.top - box.top - 10, r.right - box.left + pad, r.bottom - box.top + 10];
   });
