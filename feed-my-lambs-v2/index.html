@@ -71,10 +71,10 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
     <div class="stops">
       <article class="stop" data-side="r" data-way="76">
         <div class="aside"><canvas class="peep" data-act="peep" aria-hidden="true"></canvas>
-        <div class="card rose"><span class="age">Grade RRR</span><h3>Little explorers</h3><p>Colours, counting, songs and making friends.</p><span class="fee">From R0,000 a month</span></div></div>
+        <div class="card rose"><img src="media/photos/blocks.webp" alt="A boy building with wooden blocks" width="760" height="400" loading="lazy"><span class="age">Grade RRR</span><h3>Little explorers</h3><p>Colours, counting, songs and making friends.</p><span class="fee">From R0,000 a month</span></div></div>
       </article>
       <article class="stop turn" data-side="l" data-way="23">
-        <div class="card sky"><span class="age">Grade RR</span><h3>Growing in confidence</h3><p>Stories, first letters and numbers, and getting ready for Grade R.</p><span class="fee">From R0,000 a month</span></div>
+        <div class="card sky"><img src="media/photos/paint.webp" alt="Three girls painting at a table" width="760" height="400" loading="lazy"><span class="age">Grade RR</span><h3>Growing in confidence</h3><p>Stories, first letters and numbers, and getting ready for Grade R.</p><span class="fee">From R0,000 a month</span></div>
       </article>
     </div>
   </div>
@@ -83,68 +83,83 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 <section class="turn" id="join">
   <div class="wrap"><div data-side="r">
     <div class="row"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
-    <ol class="steps">
-      <li class="rose"><h3>Book a visit</h3><p>See the classrooms while the children are busy.</p></li>
-      <li class="sky"><h3>Fill in the form</h3><p>We send it after your visit, with a list of what to bring.</p></li>
-      <li class="butter"><h3>Settle in</h3><p>Short first days, until your little one feels at home.</p></li>
-    </ol>
+    <ol class="steps"><li><h3>Book a visit</h3></li><li><h3>Fill in the form</h3></li><li><h3>Settle in</h3></li></ol>
   </div></div>
 </section>
 
 <section id="day">
   <div class="wrap"><div data-side="r">
     <div class="row"><div class="head"><h2>A day with the flock</h2></div><canvas class="scene" data-act="feed" role="img" aria-label="A boy giving a little yellow lamb its milk bottle"></canvas></div>
-    <ul class="day">
-      <li><h3>Morning ring</h3><p>We start together with prayer, songs and the day’s theme.</p></li>
-      <li><h3>Learn and create</h3><p>Art, letters, numbers and puzzles in small groups.</p></li>
-      <li><h3>Outdoor play</h3><p>Running, climbing and fresh air, always supervised.</p></li>
-      <li><h3>Lunch, nap and stories</h3><p>A hot meal, quiet rest, then story time before home.</p></li>
-    </ul>
   </div></div>
+  <div class="wrap"><ul class="day">
+    <li data-side="r" data-way="66"><h3>Morning ring</h3><p>Prayer, songs and the day’s theme.</p></li>
+    <li data-side="l" data-way="34"><h3>Learn and create</h3><p>Art, letters, numbers and puzzles.</p></li>
+    <li data-side="r" data-way="66"><h3>Outdoor play</h3><p>Running, climbing and fresh air.</p></li>
+    <li data-side="l" data-way="34"><h3>Lunch, nap and stories</h3><p>A hot meal, a rest, then story time.</p></li>
+  </ul></div>
 </section>
 
-<section class="turn" id="faith">
+<section id="life">
   <div class="wrap"><div data-side="l">
-    <div class="row flip"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas></div>
+    <div class="head right"><h2>Life at our school</h2></div>
     <div class="photos">
-      <img src="https://images.unsplash.com/photo-1614690431089-afb0de81d184?w=900&q=75&auto=format&fit=crop" alt="Three young children resting on the lawn" width="900" height="600" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1769720204621-40b4b891dab3?w=700&q=75&auto=format&fit=crop" alt="A young girl painting at a table" width="700" height="467" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1760992004036-1dba2d4511fb?w=700&q=75&auto=format&fit=crop" alt="Children busy together at nursery school" width="700" height="467" loading="lazy">
+      <img class="big" src="media/photos/play.webp" alt="Children playing on the classroom floor" width="820" height="620" loading="lazy">
+      <img class="long" src="media/photos/hello.webp" alt="A girl waving a painted hand beside her teacher" width="480" height="700" loading="lazy">
+      <img class="long" src="media/photos/draw.webp" alt="A child drawing" width="480" height="700" loading="lazy">
+      <img class="broad" src="media/photos/run.webp" alt="Two girls running outside with arms out" width="760" height="380" loading="lazy">
+      <img class="broad" src="media/photos/snack.webp" alt="Children sharing a snack at a round table" width="760" height="380" loading="lazy">
+      <img src="media/photos/drum.webp" alt="A little girl holding a wooden toy" width="480" height="400" loading="lazy">
+      <img src="media/photos/floor.webp" alt="Children sitting on the floor with their teacher" width="480" height="400" loading="lazy">
+      <img class="broad" src="media/photos/race.webp" alt="Children running on the grass" width="760" height="380" loading="lazy">
     </div>
   </div></div>
 </section>
 
-<section class="turn" id="safe">
+<section class="turn" id="faith">
   <div class="wrap"><div data-side="r">
-    <div class="head right"><h2>Safe hands, all day</h2></div>
-    <div class="tiles">
-      <div class="tile"><div><h3>Registered</h3><p>A registered early childhood centre.</p></div></div>
-      <div class="tile"><canvas class="up" data-act="up" aria-hidden="true"></canvas><div><h3>First-aid trained</h3><p>Every teacher is first-aid trained and police-cleared.</p></div><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div>
-      <div class="tile"><div><h3>Secure gate</h3><p>Children only go home with adults on your approved list.</p></div></div>
-      <div class="tile"><div><h3>Healthy meals</h3><p>Fresh food, with every child’s allergies noted.</p></div></div>
+    <div class="row"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas></div>
+  </div></div>
+</section>
+
+<section class="turn" id="safe">
+  <div class="wrap"><div data-side="l">
+    <div class="head"><h2>Safe hands, all day</h2></div>
+    <div class="row care">
+      <div class="peek"><canvas class="up" data-act="up" aria-hidden="true"></canvas><img src="media/photos/story.webp" alt="A teacher reading a story to a group of children" width="860" height="560" loading="lazy"><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div>
+      <ul class="ticks"><li>Registered early childhood centre</li><li>First-aid trained teachers</li><li>Children leave only with adults you approve</li><li>Fresh meals, allergies noted</li></ul>
     </div>
   </div></div>
 </section>
 
 <section id="map">
-  <div class="wrap"><div data-side="r">
-    <div class="head right"><h2>Find us in Die Heuwel</h2></div>
+  <div class="wrap"><div data-side="l">
+    <div class="head"><h2>Find us in Die Heuwel</h2></div>
     <iframe class="map" src="https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&amp;output=embed" title="Google map showing 2 Sering Street, Die Heuwel" loading="lazy"></iframe>
+    <div class="photos pair"><img src="media/photos/room.webp" alt="Small yellow chairs in a bright classroom" width="560" height="560" loading="lazy"><img src="media/photos/shelf.webp" alt="Toys on low classroom shelves" width="560" height="560" loading="lazy"></div>
   </div></div>
 </section>
 
 <section class="turn" id="staff">
-  <div class="wrap"><div data-side="l">
+  <div class="wrap"><div data-side="r">
     <div class="head"><h2>Meet the shepherds</h2></div>
-    <ul class="team">
+    <ul class="leads">
       <li><span class="face">S</span><h3>Ma’am Seipati</h3><p>Founder</p></li>
       <li><span class="face">B</span><h3>Ma’am Bontle</h3><p>Principal</p></li>
-      <li class="soon"><span class="face"></span><h3>Our teachers</h3><p>Names to come</p></li>
+    </ul>
+    <ul class="team" tabindex="0" aria-label="Our teachers">
+      <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
+      <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
+      <li><span class="face" style="--n: 2"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
+      <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
+      <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
+      <li><span class="face" style="--n: 2"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
+      <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
+      <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
     </ul>
   </div></div>
 </section>
 
-<section id="reviews">
+<section class="turn" id="reviews">
   <div class="wrap"><div data-side="l">
     <div class="head right"><h2>What parents say</h2></div>
     <ul class="swipe">
@@ -181,7 +196,7 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 <footer>
   <div class="wrap">
     <strong>Feed My Lambs Nursery School</strong>
-    <p>Draft for review. Hours, fees, meals, registration and staff clearances still need to be confirmed. The Google rating, teachers’ names and parent reviews are placeholders. Photos are Unsplash stand-ins.</p>
+    <p>Draft for review. Hours, fees, meals, registration and staff clearances still need to be confirmed. The Google rating, teachers’ names and parent reviews are placeholders. Photos are Pexels stand-ins.</p>
   </div>
 </footer>
 </body>

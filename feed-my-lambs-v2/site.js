@@ -131,7 +131,7 @@ const acts = {
   pray: { up: 0.14, y: 2.35, half: 2.75, wide: 3.05, who: ['puffs', 'pink'], auto: ['pink'], frame() {
     ground.visible = cross.visible = true;
     cross.position.set(1.6, 0, -1.7);
-    act(cast.jesus, { x: 0.2, z: -0.35, size: 1.22, yaw: -0.12, turn: -0.12 });
+    act(cast.jesus, { x: 0.2, z: -0.35, size: 1.36, yaw: -0.12, turn: -0.12 });
     const [far, near] = cast.jesus.arms;
     far.upper.rotation.set(-0.5, 0, -0.75);
     far.fore.rotation.set(-0.5, 0, 0.1);
@@ -215,7 +215,7 @@ const svgNode = (tag, attrs, ...inside) => {
   el.append(...inside);
   return el;
 };
-let spots = [], route, moving = [], strip, beat = 1, ahead = [], movers = [];
+let spots = [], route, moving = [], paving = [], strip, beat = 1, shown = -1, settled = false, ahead = [], movers = [];
 const gentle = (dx, dy) => {
   let best = [0, 0, 0];
   for (let a = 0.16; a < 0.6; a += 0.04) {
@@ -261,12 +261,15 @@ const lay = () => {
 
   let length = 0, lastFlat = 0;
   spots = [];
+  paving = [];
+  shown = -1;
   const pieces = lines.map(([d, a, b], i) => {
     const line = svgNode('path', { d: i ? d : `M${-W} ${yh}H${first - R + beat}` }), len = line.getTotalLength() - (i ? 0 : beat), phase = length % beat, tall = b - a + W * 2 + 40;
     const layer = (kind, width, dash) => svgNode('path', { d: line.getAttribute('d'), class: kind, 'stroke-width': width, ...(dash && { 'stroke-dasharray': dash, 'stroke-dashoffset': phase }), ...(kind === 'under' && { transform: 'translate(0 3)' }) });
     const dashed = [layer('under', W, `${slab} ${gapWide}`), layer('slab', W, `${slab} ${gapWide}`), layer('tint', W, `0 ${one} ${slab} ${one * 2 - slab}`), layer('seam', 3, `${slab} ${one * 2 - slab}`)];
     const svg = svgNode('svg', { viewBox: `0 ${a - W - 20} ${w + (i ? 0 : beat)} ${tall}`, style: `${i ? '' : `width:${w + beat}px;`}top:${a - W - 20}px;height:${tall}px` }, layer('verge', W * 1.2), layer('bed', W + 6), ...dashed);
     if (i === 1) moving = dashed;
+    if (i > 1) paving.push(...dashed.map((m) => [m, phase]));
     if (i === lines.length - 1) lastFlat = length;
     for (let l = (STEP - length % STEP) % STEP; l < len; l += STEP) { const p = line.getPointAtLength(l); spots.push([p.x, p.y]); }
     length += len;
@@ -280,28 +283,35 @@ const lay = () => {
   });
   trail.replaceChildren(...pieces);
 
-  const top = main.offsetTop, eye = innerHeight * 0.6 - top, limit = document.documentElement.scrollHeight - innerHeight;
-  const early = max(140, yh - eye), late = max(60, min(170, limit + eye - yf - 10));
-  route = { bend: (first - R + W) % beat, eye, early, late, yh, yf, unit: W * 2.1 / (WALK * 2),
-    from: from.map(([fx]) => min(fx, first - R) + W), turn: first - R + W, last: lastFlat, to: to.map(([tx]) => lastFlat + tx - away - R) };
-  const lo = floor(route.turn / STEP), hi = floor(lastFlat / STEP), reach = [];
-  for (let y = 0, i = lo; y <= yf - yh; y += STEP) {
-    while (i < hi && spots[i][1] < yh + y) i++;
+  const top = main.offsetTop, limit = document.documentElement.scrollHeight - innerHeight, turn = first - R + W;
+  route = { bend: turn % beat, unit: W * 2.1 / (WALK * 2), from: from.map(([fx]) => min(fx, first - R) + W), to: to.map(([tx]) => lastFlat + tx - away - R) };
+  const lo = floor(turn / STEP), hi = floor(lastFlat / STEP), eye = innerHeight * 0.6 - top, sets = min(420, innerHeight * 0.55);
+  const home = min(limit, yf - end.el.clientHeight * 0.4 + top - innerHeight * 0.7), rush = home - max(700, innerHeight * 0.95);
+  const reach = [];
+  for (let px = 0, i = lo; px <= limit + STEP; px += STEP) {
+    while (i < hi && spots[i][1] < px + eye) i++;
     reach.push(i * STEP);
   }
-  const wide = round(min(240, w * 0.2) / STEP);
-  ahead = reach.map((_, i) => {
-    const n = min(wide, i, reach.length - 1 - i);
+  const at = (px) => reach[clamp(round(px / STEP), 0, reach.length - 1)], leave = at(sets), hurry = at(rush);
+  let far = 0;
+  const plan = reach.map((l, i) => {
+    const px = i * STEP;
+    far = max(far, px < sets ? lerp(route.from[0], leave, px / sets) : px > rush ? lerp(hurry, route.to[0], min(1, (px - rush) / (home - rush))) : l);
+    return far;
+  });
+  const wide = round(min(200, w * 0.2) / STEP);
+  ahead = plan.map((_, i) => {
+    const n = min(wide, i, plan.length - 1 - i);
     let sum = 0;
-    for (let k = -n; k <= n; k++) sum += reach[i + k];
+    for (let k = -n; k <= n; k++) sum += plan[i + k];
     return sum / (n * 2 + 1);
   });
-  movers = [...document.querySelectorAll('.stop, .steps li, .tile, .day, .team li')].map((el) => ({ el, top: el.closest('.team, .steps, .tiles') ? el.offsetTop + el.offsetParent.getBoundingClientRect().top - box.top : el.getBoundingClientRect().top - box.top }));
+  movers = [...document.querySelectorAll('.stop, .photos img, .peek')].map((el) => ({ el, top: el.getBoundingClientRect().top - box.top }));
   plant(w, W, yh + W * 1.4, yf);
 };
 
 const plant = (w, W, roof, base) => {
-  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .stop, .steps, .scene, .row + .day, .photos, .tiles, .map, .team, .swipe, .trio')].map((el) => {
+  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .stop, .steps, .scene, .day li, .photos, .peek, .ticks, .map, .leads, .team, .swipe, .trio')].map((el) => {
     const r = el.getBoundingClientRect(), pad = el.matches('canvas') ? r.width * -0.1 : 10;
     return [r.left - box.left - pad, r.top - box.top - 10, r.right - box.left + pad, r.bottom - box.top + 10];
   });
@@ -327,29 +337,23 @@ const plant = (w, W, roof, base) => {
 };
 
 const spot = (l) => spots[clamp(round(l / STEP), 0, spots.length - 1)];
-const goal = () => {
-  const { eye, early, late, yh, yf, from, turn, last, to } = route, s = calm ? 0 : max(0, scrollY);
-  if (s < early) return lerp(from[0], turn, s / early);
-  const y = s + eye + (yh - early - eye) * (1 - smoothstep(s, early, early + 400));
-  if (y >= yf) return lerp(last, to[0], min(1, (y - yf) / late));
-  return ahead[clamp(round((y - yh) / STEP), 0, ahead.length - 1)];
-};
+const goal = () => ahead[clamp(round((calm ? 0 : scrollY) / STEP), 0, ahead.length - 1)];
 const heading = (l) => { const [ax, ay] = spot(l + 14), [cx, cy] = spot(l - 14); return atan2(ax - cx, max(0.1, ay - cy)); };
 
 let at = 0, speed = 0;
 const follow = (gap) => {
   const before = at, aim = goal();
-  at += (aim - at) * (1 - exp(-gap / 0.13));
+  at += (aim - at) * (1 - exp(-gap / 0.08));
   if (abs(aim - at) < 1) at = aim;
   const moved = at - before;
-  speed = lerp(speed, moved / gap > 15 ? 1 : 0, 1 - exp(-gap / 0.12));
-  const { from, to, unit } = route, home = 1 - smoothstep(at, from[0] + 20, from[0] + 320), done = smoothstep(at, to[0] - 320, to[0]);
+  speed = lerp(speed, moved / gap > 15 ? 1 : 0, 1 - exp(-gap / 0.06));
+  const { from, to, unit } = route, home = 1 - smoothstep(at, from[0], from[0] + 260), done = smoothstep(at, to[0] - 320, to[0]);
   walkers.forEach((v, i) => {
     const h = herd[i], c = cast[h.name];
     const behind = lerp(lerp(i * unit * 1.75, from[0] - from[i], home), to[0] - to[i], done), l = at - behind, [x, y] = spot(l);
     const scale = lerp(lerp(unit, start.unit, home), end.unit, done) / unit, flat = max(home, done);
     stand(v, lerp(0.42, 0.13, flat));
-    const facing = lerp(lerp(heading(l) * 0.68, 0.6 - c.x * 0.085, home * stride), c.x * -0.09, done);
+    const facing = lerp(lerp(heading(l) * 0.68, 0.6 - c.x * 0.085, home), c.x * -0.09, done);
     h.yaw += (facing - h.yaw) * (1 - exp(-gap / 0.1));
     h.step = l / unit * 3.2;
     h.pace = max(speed, stride);
@@ -375,12 +379,19 @@ const loop = (now) => {
   stride = lerp(stride, still ? 0 : 1, 1 - exp(-gap / 0.18));
   if (stride < 0.01) stride = 0;
   walk += gap * 6.4 * stride;
-  if (still) flow += (Math.ceil(flow / beat - 0.001) * beat - flow) * (1 - exp(-gap / 0.12));
-  else flow += gap * 1.54 * start.unit;
+  flow += gap * 1.54 * start.unit * stride;
   if (start.on) {
-    const slid = (flow % beat).toFixed(1);
-    strip.style.transform = `translateX(${-slid}px)`;
-    moving.forEach((m) => m.setAttribute('stroke-dashoffset', +slid + route.bend));
+    const slid = +(flow % beat).toFixed(1);
+    if (slid !== shown) {
+      strip.style.transform = `translateX(${-slid}px)`;
+      moving.forEach((m) => m.setAttribute('stroke-dashoffset', slid + route.bend));
+    }
+    if (stride || slid !== shown) settled = false;
+    else if (!settled) {
+      paving.forEach(([m, phase]) => m.setAttribute('stroke-dashoffset', phase + slid));
+      settled = true;
+    }
+    shown = slid;
   }
   follow(gap);
   const live = views.filter((v) => v.on);

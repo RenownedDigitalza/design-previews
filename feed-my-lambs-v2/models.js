@@ -158,11 +158,13 @@ const looks = {
     tail: (h) => [blob(h, 0, 0.02, -0.14, 0.2, 0.2, 0.2), blob(h, 0, -0.14, -0.3, 0.25, 0.3, 0.22, 0.5), blob(h, 0, -0.42, -0.4, 0.23, 0.32, 0.2, 0.15), blob(h, 0, -0.72, -0.4, 0.15, 0.27, 0.13, -0.2)],
   },
   jesus: {
-    skin: 0xc48c60, hair: 0x4b2d1e, sleeve: 0xfdf5e4, shorts: null, sock: 0xc48c60, shoe: 0x8a5a34, open: false,
-    outfit: () => [turned(0xfdf5e4, [[0.6, 0.12], [0.6, 0.2], [0.5, 0.7], [0.42, 1.2], [0.39, 1.55], [0.22, 1.76], [0, 1.78]]),
+    skin: 0xc48c60, hair: 0x5d3a24, sleeve: 0xfdf5e4, shorts: null, sock: 0xc48c60, shoe: 0x8a5a34, open: false, gaze: 0.8, grown: true,
+    outfit: () => [turned(0xfdf5e4, [[0.6, 0.12], [0.6, 0.2], [0.5, 0.7], [0.42, 1.2], [0.4, 1.55], [0.24, 1.76], [0, 1.78]]),
       rope(0x4f86c6, [[-0.3, 1.68, -0.1], [-0.27, 1.66, 0.24], [-0.02, 1.36, 0.43], [0.26, 1.02, 0.42], [0.46, 0.84, 0.08], [0.2, 1, -0.44], [-0.2, 1.45, -0.38]], 0.1, true)],
-    crown: (h) => [hairCap(h, (d) => max(nape(d, 0.5 + (abs(d.x) < 0.5 ? abs(d.x) * -0.35 : -0.175 - (abs(d.x) - 0.5) * 1.5)), d.z > 0 ? min(-0.27 - d.y + d.x * d.x * 0.7, sqrt(d.x * d.x * 0.8 + (d.y + 0.41) ** 2 * 2.4) - 0.2) : -1)),
-      blob(h, 0, -0.42, -0.42, 0.66, 0.62, 0.36), ...[-1, 1].map((s) => blob(h, s * 0.7, -0.42, -0.08, 0.2, 0.52, 0.27, 0, 0, s * 0.1))],
+    crown: (h) => [hairCap(h, (d) => max(nape(d, 0.66 - abs(d.x) * 0.34 - d.x * d.x * 0.75), d.z > 0 ? (-0.62 - d.y + d.x * d.x * 0.95) * 0.8 : -1)),
+      ...[-1, 1].flatMap((s) => [blob(h, s * 0.1, -0.255, 0.77, 0.125, 0.032, 0.04, 0, s * 0.15, s * -0.28),
+        blob(h, s * 0.7, -0.05, -0.12, 0.19, 0.5, 0.34, 0, 0, s * 0.06), blob(h, s * 0.7, -0.5, -0.14, 0.2, 0.55, 0.3, 0, 0, s * 0.08), blob(h, s * 0.66, -0.86, -0.1, 0.19, 0.36, 0.26, 0, 0, s * -0.12)]),
+      blob(h, 0, -0.5, -0.46, 0.68, 0.72, 0.32)],
   },
   bottle: {
     skin: SKIN.tan, hair: 0x1f1a1c, sleeve: 0x58ab5e, shorts: 0x24366a, sock: WHITE, shoe: WHITE, open: false,
@@ -190,8 +192,8 @@ export const makeKid = (name) => {
     return { thigh: join(thigh, shin), shin, phase: s > 0 ? 0 : PI };
   });
   const arms = [-1, 1].map((s) => {
-    const fore = node([limb(k.skin, 0.1, 0.24), blob(k.skin, 0, -0.32, 0, 0.13, 0.135, 0.12), small(k.skin, s * -0.1, -0.29, 0.05, 0.05, 0.075, 0.05)], 0, -0.32, 0);
-    const upper = node([limb(k.sleeve, 0.145, 0.14, 0, 0.02), limb(k.skin, 0.105, 0.3)], s * 0.42, 1.56, 0);
+    const fore = node([k.grown ? limb(k.sleeve, 0.155, 0.12, 0, 0.02) : limb(k.skin, 0.1, 0.24), blob(k.skin, 0, -0.32, 0, 0.13, 0.135, 0.12), small(k.skin, s * -0.1, -0.29, 0.05, 0.05, 0.075, 0.05)], 0, -0.32, 0);
+    const upper = node([limb(k.sleeve, 0.145, k.grown ? 0.32 : 0.14, 0, 0.02), limb(k.skin, 0.105, 0.3)], s * 0.42, 1.56, 0);
     upper.rotation.z = s * 0.24;
     return { upper: join(upper, fore), fore, side: s };
   });
@@ -199,14 +201,15 @@ export const makeKid = (name) => {
     small(dark, 0, -0.13, onHead(0, -0.13) + 0.02, 0.07, 0.055, 0.06)];
   const eyes = [];
   for (const s of [-1, 1]) {
-    face.push(blob(k.skin, s * 0.83, -0.08, -0.02, 0.13, 0.17, 0.1), small(dark, s * 0.87, -0.08, 0.05, 0.065, 0.1, 0.04),
-      small(BLUSH, s * 0.47, -0.25, onHead(0.47, -0.25) - 0.005, 0.12, 0.085, 0.035, 0, s * 0.62),
+    if (!k.grown) face.push(blob(k.skin, s * 0.83, -0.08, -0.02, 0.13, 0.17, 0.1), small(dark, s * 0.87, -0.08, 0.05, 0.065, 0.1, 0.04));
+    face.push(small(k.grown ? 0xd0906a : BLUSH, s * 0.47, -0.25, onHead(0.47, -0.25) - 0.005, 0.12, 0.085, 0.035, 0, s * 0.62),
       arc(k.hair, 0.17, 0.026, PI * 0.5, s * 0.29, 0.13, onHead(0.29, 0.2) - 0.01, 1, 1, 1, -0.2, s * 0.36, PI * 0.25));
-    eyes.push(eyeball(s * 0.29, 0, onHead(0.29, 0) - 0.03, s, 1.08, false));
+    eyes.push(eyeball(s * 0.29, 0, onHead(0.29, 0) - 0.03, s, k.gaze ?? 1.08, false));
   }
   if (k.open) face.push(place(new THREE.SphereGeometry(1, 28, 16, 0, PI * 2, PI / 2, PI / 2), 0x7c2330, 0, -0.26, onHead(0, -0.33) - 0.01, 0.17, 0.18, 0.07), small(0xf08a8a, 0, -0.39, onHead(0, -0.38) + 0.005, 0.095, 0.05, 0.045));
   else face.push(arc(0x7c2330, 0.19, 0.028, PI * 0.72, 0, -0.2, onHead(0, -0.34) + 0.012, 1, 1, 1, 0.3, 0, PI * 1.14));
   const head = join(node(face, 0, 2.5, 0), node(k.crown(k.hair)), ...eyes.map((e) => e.holder));
+  if (k.grown) head.scale.setScalar(0.8);
   const swing = k.tail && node(k.tail(k.hair), 0, 0.42, -0.86);
   if (swing) head.add(swing);
   root.add(join(trunk, torso, head, ...arms.map((a) => a.upper)), ...legs.map((l) => l.thigh));
