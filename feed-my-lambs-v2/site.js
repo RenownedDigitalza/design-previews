@@ -128,7 +128,7 @@ const acts = {
     act(cast.yellow, { x: 0.98, z: 0.35, yaw: -0.95, turn: 0.15 });
     cast.yellow.head.rotation.x = -0.24 + sin(time * 5) * 0.05;
   } },
-  pray: { up: 0.14, y: 2.35, half: 2.75, wide: 2.8, who: ['puffs', 'pink'], auto: ['pink'], frame() {
+  pray: { up: 0.14, y: 2.35, half: 2.75, wide: 3.05, who: ['puffs', 'pink'], auto: ['pink'], frame() {
     ground.visible = cross.visible = true;
     cross.position.set(1.6, 0, -1.7);
     act(cast.jesus, { x: 0.2, z: -0.35, size: 1.22, yaw: -0.12, turn: -0.12 });
