@@ -1,20 +1,22 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { matte, small, blob, limb, rope, node, join, wave, makeLamb, makeKid, makePaws, torus } from './models.js';
+import { small, limb, node, join, wave, makeLamb, makeKid, makePaws, makeTree, makeCross } from './models.js';
 
-const { sin, cos, abs, max, min, PI, sqrt, atan2, hypot, round, floor } = Math;
-const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
+const { sin, cos, abs, max, min, PI, atan2, hypot, round, floor, exp } = Math;
+const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const main = document.querySelector('main'), hero = document.querySelector('.hero');
+const pick = (q) => document.querySelector(q);
+const main = pick('main'), intro = pick('.intro');
 const HALF = Math.tan(THREE.MathUtils.degToRad(11));
+const rest = () => new Promise((r) => { requestAnimationFrame(() => setTimeout(r)); });
+const hello = await window.hello;
+await rest();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.shadowMap.enabled = true;
-renderer.localClippingEnabled = true;
 renderer.setScissorTest(true);
 const gl = renderer.domElement;
-
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.5;
@@ -22,46 +24,47 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0xfff0cf, 1.15));
 const sun = new THREE.DirectionalLight(0xfffaf0, 2.2);
 sun.position.set(-5, 9, 7);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.mapSize.set(768, 768);
 Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 5, bottom: -4, near: 1, far: 26 });
 sun.shadow.radius = 5;
 sun.shadow.bias = -0.0006;
 sun.shadow.normalBias = 0.03;
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 40).rotateX(-PI / 2), new THREE.ShadowMaterial({ color: 0x9a5d00, opacity: 0.3 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 40).rotateX(-PI / 2), new THREE.ShadowMaterial({ color: 0x7a4a00, opacity: 0.3 }));
 ground.receiveShadow = true;
 scene.add(sun, ground);
 
-const cast = {
-  bottle: { ...makeKid('bottle'), x: -2.75, z: -0.7, beat: 1 },
-  puffs: { ...makeKid('puffs'), x: -0.95, z: -0.9, beat: 1.04 },
-  pack: { ...makeKid('pack'), x: 0.85, z: -0.8, beat: 0.97 },
-  pony: { ...makeKid('pony'), x: 2.5, z: -0.7, beat: 1.02 },
-  yellow: { ...makeLamb(0xf6ec8c, 0xf2789f), x: -1.95, z: 1.15, beat: 1.3 },
-  pink: { ...makeLamb(0xf8c8d4, 0x1f9d99), x: -0.1, z: 1.35, beat: 1.36 },
-  blue: { ...makeLamb(0xc5e2ee, 0xf2789f), x: 1.75, z: 1.15, beat: 1.27 },
-};
-const everyone = Object.values(cast);
-everyone.forEach((c, i) => {
-  Object.assign(c, { phase: i * 1.7, order: i, hop: -9, holder: join(new THREE.Group(), c.root) });
+const cast = {};
+const enter = async (name, make, x, z, beat) => {
+  const c = Object.assign(make(), { name, x, z, beat, order: Object.keys(cast).length });
+  c.phase = c.order * 1.7;
+  c.holder = join(new THREE.Group(), c.root);
   c.holder.rotation.order = 'ZYX';
+  cast[name] = c;
   scene.add(c.holder);
-});
+  await rest();
+};
+await enter('bottle', () => makeKid('bottle'), -2.75, -0.7, 1);
+await enter('puffs', () => makeKid('puffs'), -0.95, -0.9, 1.04);
+await enter('pack', () => makeKid('pack'), 0.85, -0.8, 0.97);
+await enter('pony', () => makeKid('pony'), 2.5, -0.7, 1.02);
+await enter('blue', () => makeLamb(0xc5e2ee, 0xf2789f), 1.75, 1.15, 1.27);
+await enter('pink', () => makeLamb(0xf8c8d4, 0x1f9d99), -0.1, 1.15, 1.36);
+await enter('yellow', () => makeLamb(0xf6ec8c, 0xf2789f), -1.95, 1.15, 1.3);
+await enter('jesus', () => makeKid('jesus'), 0, 0, 1);
+const kids = ['bottle', 'puffs', 'pack', 'pony'], herd = ['blue', 'pink', 'yellow'].map((name) => ({ name, yaw: 0, hops: {} }));
+
 const paws = makePaws();
 paws.scale.setScalar(0.56);
-
-const WAVE = 3.2, LAP = 20;
-const cut = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), thread = matte.clone();
-thread.clippingPlanes = [cut];
-const strand = node([rope(0xf2789f, Array.from({ length: 81 }, (_, i) => [-16 + i * 0.4, 0.05, sin((i * 0.4 / WAVE) * PI * 2) * 0.16]), 0.05)], 0, 0, 1.95, thread);
-const yarn = node([blob(0xf2789f, 0, 0, 0, 0.36), ...[[0, 0], [0.5, 0.3], [1.1, 0.9], [1.6, 0.2], [2.2, 1.3], [2.7, 0.6]].flatMap(([a, b]) => [-0.1, 0, 0.1].map((o) => torus(0xe65f8b, sqrt(0.1369 - o * o), 0.03, sin(a) * cos(b) * o, sin(b) * o, cos(a) * cos(b) * o, 1, 1, 1, -b, a, 0)))]);
-const daisies = Array.from({ length: 11 }, (_, i) => {
+const cross = makeCross();
+const meadow = join(new THREE.Group(), ...Array.from({ length: 16 }, (_, i) => {
   const petals = Array.from({ length: 6 }, (_, j) => small(i % 2 ? 0xf9a9c0 : 0xffffff, cos(j * PI / 3) * 0.12, 0.34 + sin(j * PI / 3) * 0.12, 0, 0.075, 0.075, 0.03));
-  const d = node([...petals, small(i % 2 ? 0xffffff : 0xf2789f, 0, 0.34, 0.03, 0.06, 0.06, 0.035), limb(0x4f9d55, 0.022, 0.28, 0, 0.3, -0.03), small(0x4f9d55, 0.07, 0.1, 0, 0.08, 0.03, 0.04, 0, 0, 0.5)], 0, 0, [-2.6, -3.6, -2.1, -3][i % 4]);
-  d.home = i * LAP / 11;
-  return d;
-});
-const meadow = join(new THREE.Group(), strand, ...daisies);
-scene.add(meadow, yarn, paws);
+  const plant = i % 4 === 3 ? makeTree(floor(i / 4) % 3)
+    : node([...petals, small(i % 2 ? 0xffffff : 0xf2789f, 0, 0.34, 0.03, 0.06, 0.06, 0.035), limb(0x4f9d55, 0.022, 0.28, 0, 0.3, -0.03), small(0x4f9d55, 0.07, 0.1, 0, 0.08, 0.03, 0.04, 0, 0, 0.5)]);
+  if (i % 4 === 3) plant.scale.setScalar(1.2);
+  plant.position.z = i % 4 === 3 ? -4.6 : [-2.6, -3.4, -2.2][i % 4];
+  return plant;
+}));
+scene.add(paws, cross, meadow);
 
 const jump = (u) => {
   if (u <= 0 || u >= 1) return [0, 0];
@@ -71,70 +74,52 @@ const jump = (u) => {
   return [0, -0.2 * cos(b * PI * 2.5) * (1 - b) ** 2];
 };
 const look = { x: 0, y: 0 };
-let time = 0, walk = 0;
+let time = 0, walk = 0, flow = 0, stride = calm ? 0 : 1, doors = calm ? -9 : Infinity, hops = {};
 
-const clear = () => {
-  for (const c of everyone) c.holder.visible = false;
-  meadow.visible = yarn.visible = paws.visible = ground.visible = false;
-};
-const act = (c, { x = 0, y = 0, z = 0, yaw = 0, roll = 0, turn = 0, p = 0, k = 0, asleep = false, grounded = false, spring = 1 }) => {
-  const [lift, press] = grounded ? [0, 0] : jump((time - c.hop) / 0.95);
+const act = (c, { x = 0, y = 0, z = 0, yaw = 0, roll = 0, turn = 0, p = 0, k = 0, size = 1, asleep = false, spring = 1 }) => {
+  const [lift, press] = jump((time - (hops[c.name] ?? -9)) / 0.95);
   c.pose(p, time, k);
   c.holder.visible = true;
   c.holder.position.set(x, y + lift * spring * 0.85 * (c.tall < 1 ? 1.15 : 0.75), z);
-  c.holder.scale.set(1 - press * 0.55, 1 + press, 1 - press * 0.55);
+  c.holder.scale.set((1 - press * 0.55) * size, (1 + press) * size, (1 - press * 0.55) * size);
   c.holder.rotation.set(0, yaw, roll);
   c.head.rotation.y = turn + look.x * 0.18 + sin(time * 0.6 + c.order) * 0.08;
   const wink = (time + c.order * 0.83) % 3.9, lid = asleep ? 0 : wink < 0.16 ? abs(wink - 0.08) / 0.08 : 1;
-  for (const { eye, pupil } of c.eyes) {
-    eye.scale.y = 0.1 + lid * 0.9;
+  for (const { eye, pupil, shut } of c.eyes) {
+    eye.visible = lid > 0.2;
+    shut.visible = !eye.visible;
+    eye.scale.y = lid;
     pupil.position.set(-0.012 + look.x * 0.02, look.y * -0.02, 0);
   }
 };
+const arrival = (i) => calm ? 0 : (1 - clamp((time - doors - 0.13 * i) / 1.7, 0, 1)) ** 3 * -11;
 
-const herd = [cast.pink, cast.yellow, cast.blue].map((c) => ({ c, yaw: 0, dist: 0 }));
-const ball = { heading: 0, spin: new THREE.Quaternion() };
-let pace = 0;
-
+let road = 62;
 const acts = {
-  hero: { up: 0.13, y: 2.08, x: 0.12, half: 2.68, wide: 3.75, who: Object.keys(cast), frame(v) {
-    const spread = clamp(v.cam.aspect / 1.7, 1, 1.5), run = walk * 0.24;
-    ground.visible = meadow.visible = yarn.visible = true;
-    everyone.forEach((c, i) => {
-      const arrive = calm ? 0 : (1 - clamp((time - 0.15 * (6 - i)) / 1.7, 0, 1)) ** 3 * -11;
-      act(c, { x: c.x * spread + arrive, z: c.z, yaw: 0.6 - c.x * 0.085, turn: -0.34, p: walk * c.beat + c.phase, k: 1 });
+  hero: { up: 0.13, wide: 3.75, top: 4.65, who: kids, auto: kids, frame(v) {
+    const run = flow / v.unit, lap = max(20, v.el.clientWidth / v.unit + 6);
+    ground.visible = meadow.visible = true;
+    kids.forEach((name, i) => {
+      const c = cast[name];
+      act(c, { x: c.x * v.spread + arrival(3 - i), z: c.z, yaw: lerp(0.1, 0.6, stride) - c.x * 0.085, turn: -0.34 * stride, p: walk * c.beat + c.phase, k: stride });
     });
-    strand.position.x = -(run % WAVE) - 6;
-    cut.constant = 2.8 * spread;
-    yarn.position.set(2.8 * spread, 0.38 + abs(sin(walk * 0.7)) * 0.05, 1.95);
-    yarn.rotation.set(0, 0, -run / 0.38);
-    for (const d of daisies) d.position.x = ((d.home - run) % LAP + LAP) % LAP - LAP / 2;
+    if (stride < 0.5) wave(cast.pack.arms[1], time);
+    meadow.children.forEach((d, i) => { d.position.x = ((i * lap / 16 - run) % lap + lap) % lap - lap / 2; });
   } },
-  walker: { up: 0.42, y: 0.8, half: 1.18, frame(v) {
-    const { c, yaw, dist } = herd[v.el.dataset.n];
+  walker: { frame(v) {
+    const h = herd[v.el.dataset.n], c = cast[h.name];
     ground.visible = true;
-    act(c, { yaw, turn: yaw * -0.3, p: dist, k: pace, grounded: true });
+    act(c, { yaw: h.yaw, turn: h.yaw * -0.35, p: h.step + walk * c.beat + c.phase, k: h.pace, spring: 0.8 });
   } },
-  ball: { up: 0.42, y: 0.36, half: 0.56, frame() {
-    ground.visible = yarn.visible = true;
-    yarn.position.set(0, 0.38, 0);
-    yarn.quaternion.copy(ball.spin);
-  } },
-  peep: { up: 0.1, y: 0.95, half: 1.2, who: ['pink'], frame() {
+  peep: { up: 0.1, y: 0.95, half: 1.2, who: ['pink'], auto: ['pink'], frame() {
     const lean = sin(time * 1.5);
     act(cast.pink, { spring: 0.2, x: -0.12 + lean * 0.07, y: -0.05, yaw: 0.2, roll: -0.2 - lean * 0.05, turn: -0.1 });
   } },
-  over: { up: 0.12, y: 0.95, half: 1.3, who: ['yellow'], frame() {
-    act(cast.yellow, { spring: 0, yaw: -0.98, roll: 0.2 + sin(time * 1.4) * 0.03, turn: 0.42, x: 0.08 });
-    cast.yellow.legs.forEach(({ joint }, i) => { joint.rotation.x = i < 2 ? -0.75 : 0.25 + sin(time * 7 + i * PI) * 0.45; });
-  } },
-  up: { up: 0.05, y: 1.45, half: 0.85, who: ['pink'], frame() {
+  up: { up: 0.05, y: 1.45, half: 0.85, who: ['pink'], auto: ['pink'], frame() {
     act(cast.pink, { spring: 0, y: sin(time * 1.6) * 0.04, yaw: sin(time * 0.7) * 0.12 });
   } },
-  grip: { up: 0, y: -0.06, half: 0.21, frame() {
-    paws.visible = true;
-  } },
-  feed: { up: 0.14, y: 2.1, half: 2.43, wide: 2.1, who: ['bottle', 'yellow'], frame() {
+  grip: { up: 0, y: -0.06, half: 0.21, frame() { paws.visible = true; } },
+  feed: { up: 0.14, y: 2.1, half: 2.43, wide: 2.1, who: ['bottle', 'yellow'], auto: ['yellow'], frame() {
     ground.visible = true;
     act(cast.bottle, { x: -0.95, yaw: 0.85, turn: -0.2 });
     cast.bottle.arms[1].upper.rotation.set(-0.55 + sin(time * 5) * 0.03, 0, 0.1);
@@ -143,22 +128,29 @@ const acts = {
     act(cast.yellow, { x: 0.98, z: 0.35, yaw: -0.95, turn: 0.15 });
     cast.yellow.head.rotation.x = -0.24 + sin(time * 5) * 0.05;
   } },
-  pray: { up: 0.14, y: 2.1, half: 2.43, wide: 2, who: ['puffs', 'pink'], frame() {
-    ground.visible = true;
-    act(cast.puffs, { x: -0.75, yaw: 0.3, asleep: true });
+  pray: { up: 0.14, y: 2.35, half: 2.75, wide: 2.8, who: ['puffs', 'pink'], auto: ['pink'], frame() {
+    ground.visible = cross.visible = true;
+    cross.position.set(1.6, 0, -1.7);
+    act(cast.jesus, { x: 0.2, z: -0.35, size: 1.22, yaw: -0.12, turn: -0.12 });
+    const [far, near] = cast.jesus.arms;
+    far.upper.rotation.set(-0.5, 0, -0.75);
+    far.fore.rotation.set(-0.5, 0, 0.1);
+    near.upper.rotation.set(-0.35, 0, 0.95 + sin(time * 1.2) * 0.04);
+    near.fore.rotation.set(-0.35, 0, 0.35);
+    act(cast.puffs, { x: -1.72, z: 0.5, yaw: 0.5, asleep: true });
     for (const { upper, fore, side } of cast.puffs.arms) { upper.rotation.set(-0.75, 0, side * -0.05); fore.rotation.set(-1.25, 0, side * -0.62); }
     cast.puffs.head.rotation.x = 0.16;
-    act(cast.pink, { x: 0.95, z: 0.3, yaw: -0.35, asleep: true });
+    act(cast.pink, { x: 1.75, z: 0.6, yaw: -0.4, asleep: true });
     cast.pink.head.rotation.x = 0.16;
   } },
-  off: { up: 0.14, y: 2.1, half: 2.45, wide: 2.1, who: ['pack', 'blue'], frame() {
+  off: { up: 0.14, y: 2.1, half: 2.45, wide: 2.1, who: ['pack', 'blue'], auto: ['blue'], frame() {
     ground.visible = true;
-    act(cast.pack, { x: 0.65, yaw: 0.6, turn: -0.3, p: walk, k: 1 });
-    act(cast.blue, { x: -0.95, z: 0.4, yaw: 0.7, turn: -0.35, p: walk * 1.3, k: 1 });
+    act(cast.pack, { x: 0.65, yaw: 0.6, turn: -0.3, p: time * 6.4, k: 1 });
+    act(cast.blue, { x: -0.95, z: 0.4, yaw: 0.7, turn: -0.35, p: time * 8.3, k: 1 });
   } },
-  finale: { up: 0.07, y: 2.24, half: 2.46, wide: 3.75, who: Object.keys(cast), frame(v) {
-    const spread = clamp(v.cam.aspect / 2.1, 0.94, 1.3);
-    everyone.forEach((c) => act(c, { x: c.x * spread, z: c.z * 0.6, yaw: c.x * -0.09 }));
+  finale: { up: 0.13, wide: 3.75, top: 4.65, who: kids, auto: kids, frame(v) {
+    ground.visible = true;
+    for (const name of kids) act(cast[name], { x: cast[name].x * v.spread, z: cast[name].z, yaw: cast[name].x * -0.09 });
     wave(cast.bottle.arms[0], time);
     wave(cast.puffs.arms[0], time + 0.3);
     wave(cast.pack.arms[1], time + 0.6);
@@ -166,29 +158,48 @@ const acts = {
   } },
 };
 
-const views = [...document.querySelectorAll('canvas[data-act]')].map((el) => ({ el, ctx: el.getContext('2d'), act: acts[el.dataset.act], name: el.dataset.act, cam: new THREE.PerspectiveCamera(22, 1, 0.1, 100), on: false }));
+const views = [...document.querySelectorAll('canvas[data-act]')].map((el) => ({ el, ctx: el.getContext('2d'), act: acts[el.dataset.act], name: el.dataset.act, cam: new THREE.PerspectiveCamera(22, 1, 0.1, 100), hops: {}, on: false }));
+const walkers = views.filter((v) => v.name === 'walker'), [start, end] = ['hero', 'finale'].map((n) => views.find((v) => v.name === n));
+walkers.forEach((v, i) => { v.hops = herd[i].hops; v.on = true; });
+const spotted = new THREE.Vector3();
+const seat = (v, x, z) => {
+  spotted.set(x, 0, z).project(v.cam);
+  return [(spotted.x + 1) / 2 * v.el.clientWidth, (1 - spotted.y) / 2 * v.el.clientHeight];
+};
+const aimAt = (v, x, y, half, up) => {
+  const far = half / HALF;
+  v.cam.position.set(x, y + far * up, far);
+  v.cam.lookAt(x, y, 0);
+  v.cam.updateMatrixWorld();
+};
+const WALK = 1.75;
+const stand = (v, up) => { aimAt(v, 0, 1.28, WALK, up); v.foot = seat(v, 0, 0)[1]; };
 let sharp = min(devicePixelRatio, 2);
 const measure = () => {
   let w = 1, h = 1;
+  road = parseFloat(getComputedStyle(main).getPropertyValue('--path'));
   for (const v of views) {
-    const cw = v.el.clientWidth, ch = v.el.clientHeight, { up, x = 0, y, half, wide = 0 } = v.act;
+    const cw = v.el.clientWidth, ch = v.el.clientHeight, { up, y, half, wide = 0, top } = v.act;
     v.el.width = max(1, round(cw * sharp));
     v.el.height = max(1, round(ch * sharp));
     w = max(w, v.el.width);
     h = max(h, v.el.height);
     v.cam.aspect = cw / ch || 1;
-    const far = max(half / HALF, wide / (HALF * v.cam.aspect));
-    v.cam.position.set(x, y + far * up, far);
-    v.cam.lookAt(x, y, 0);
     v.cam.updateProjectionMatrix();
-    v.cam.updateMatrixWorld();
-    v.foot = (1 - new THREE.Vector3(0, 0, 0).project(v.cam).y) / 2 * ch;
+    if (top) {
+      const floorGap = road * 0.62 + 14;
+      v.unit = min(cw / (wide * 2), (ch - floorGap) / top);
+      v.spread = clamp(cw / v.unit / 9, 1, 1.4);
+      aimAt(v, 0, ch / 2 / v.unit - floorGap / v.unit, ch / 2 / v.unit, up);
+    } else if (v.name !== 'walker') aimAt(v, 0, y, max(half, wide / v.cam.aspect), up);
   }
   renderer.setSize(w, h, false);
 };
 const shoot = (v) => {
   const { width: w, height: h } = v.el;
-  clear();
+  for (const name in cast) cast[name].holder.visible = false;
+  meadow.visible = paws.visible = cross.visible = ground.visible = false;
+  hops = v.hops;
   v.act.frame(v);
   renderer.setViewport(0, 0, w, h);
   renderer.setScissor(0, 0, w, h);
@@ -197,133 +208,229 @@ const shoot = (v) => {
   v.ctx.drawImage(gl, 0, gl.height - h, w, h, 0, 0, w, h);
 };
 
-const wool = document.querySelector('.yarn'), team = document.querySelector('.herd'), STEP = 6;
-const ballView = views.find((v) => v.name === 'ball'), walkers = views.filter((v) => v.name === 'walker');
-const svgNode = (tag, attrs, ...kids) => {
+const trail = pick('.path'), grove = pick('.grove'), STEP = 6;
+const svgNode = (tag, attrs, ...inside) => {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  el.append(...kids);
+  el.append(...inside);
   return el;
 };
-const finale = document.querySelector('.trio');
-let pieces = [], spots = [], at = 0, home = 0;
-
-const lay = () => {
-  const box = main.getBoundingClientRect(), w = box.width;
-  let px = w * 0.9, py = hero.offsetHeight - 4, from = 0;
-  spots = [];
-  pieces = [...document.querySelectorAll('[data-way]')].map((el) => {
-    const r = el.getBoundingClientRect(), x = w * (w < 700 && el.matches('.head') ? 95 : el.dataset.way) / 100, y = r.top - box.top + r.height * (el.dataset.at ?? 50) / 100;
-    const h = (y - py) * 0.62, d = `M${px} ${py}C${px} ${py + h} ${x} ${y - h} ${x} ${y}`, line = svgNode('path', { d, class: 'mid' });
-    const svg = svgNode('svg', { viewBox: `0 ${py - 10} ${w} ${y - py + 20}`, style: `top:${py - 10}px;height:${y - py + 20}px` }, svgNode('path', { d, class: 'low' }), line, svgNode('path', { d, class: 'shine' }));
-    const len = line.getTotalLength(), piece = { svg, from, len };
-    for (let l = (STEP - from % STEP) % STEP; l < len; l += STEP) { const p = line.getPointAtLength(l); spots.push([p.x, p.y]); }
-    svg.style.strokeDasharray = `${len} ${len + 20}`;
-    from += len;
-    [px, py] = [x, y];
-    return piece;
-  });
-  home = finale.getBoundingClientRect().top - box.top + finale.clientHeight * 0.15;
-  wool.replaceChildren(...pieces.map((p) => p.svg));
+let spots = [], route, moving = [], strip, beat = 1, ahead = [], movers = [];
+const gentle = (dx, dy) => {
+  let best = [0, 0, 0];
+  for (let a = 0.16; a < 0.6; a += 0.04) {
+    for (let b = 0.06; b < 0.5; b += 0.04) {
+      let bend = 0;
+      const ax = 3 * (dx / 2 - dx * b), ay = 3 * (dy / 2 - dy * a), sx = 3 * dx * b, sy = 3 * dy * a;
+      for (let t = 0; t <= 1; t += 0.04) {
+        const u = 1 - t, vx = 2 * u * t * ax + t * t * sx, vy = u * u * sy + 2 * u * t * ay;
+        const wx = 2 * (u * ax + t * (sx - ax)), wy = 2 * (u * (ay - sy) - t * ay);
+        bend = max(bend, abs(vx * wy - vy * wx) / (hypot(vx, vy) ** 3 + 1e-6));
+      }
+      if (1 / bend > best[2]) best = [a, b, 1 / bend];
+    }
+  }
+  return best;
 };
+const lay = () => {
+  const box = main.getBoundingClientRect(), w = box.width, W = road, margin = max(20, (w - 1180) / 2);
+  const lane = parseFloat(getComputedStyle(main).getPropertyValue('--lane')), edge = max(lane / 2, margin - lane / 2 - 10);
+  const slab = round(W * 0.52), gapWide = 3, one = slab + gapWide;
+  beat = one * 6;
+  const feet = (v) => { const r = v.el.getBoundingClientRect(); return herd.map(({ name }) => { const [x, y] = seat(v, cast[name].x * v.spread, 1.15); return [r.left - box.left + x, r.top - box.top + y]; }); };
+  const from = feet(start), to = feet(end), yh = from[0][1], yf = to[0][1];
+  const blocks = [...document.querySelectorAll('[data-side]')].map((el) => {
+    const r = el.getBoundingClientRect(), { side, way } = el.dataset;
+    return { x: way && w > 1000 ? w * way / 100 : side === 'r' ? w - edge : edge, top: r.top - box.top, bottom: r.bottom - box.top };
+  });
+  const R = min(170, W * 1.15), D = R * 1.75, first = blocks[0].x, fold = max(innerHeight - main.offsetTop + 80, yh + D), away = -W * 1.2;
+  const lines = [[`M${-W} ${yh}H${first - R}`, yh, yh], [`M${first - R} ${yh}C${first - R * 0.35} ${yh} ${first} ${yh + D * 0.42} ${first} ${yh + D}V${fold}`, yh, fold]];
+  let x = first, y = fold;
+  const bend = (nx, ny) => {
+    const dx = nx - x, dy = ny - y, [a, b] = gentle(abs(dx), dy), mx = x + dx / 2, my = y + dy / 2;
+    lines.push([`M${x} ${y}C${x} ${y + dy * a} ${mx - dx * b} ${my} ${mx} ${my}S${nx} ${ny - dy * a} ${nx} ${ny}`, y, ny]);
+    [x, y] = [nx, ny];
+  };
+  for (const b of blocks) {
+    if (b.x !== x) bend(b.x, max(b.top, y + 120));
+    if (b.bottom > y) { lines.push([`M${x} ${y}V${b.bottom}`, y, b.bottom]); y = b.bottom; }
+  }
+  bend(away, y + 150);
+  lines.push([`M${away} ${y}V${yf - R}Q${away} ${yf} ${away + R} ${yf}`, y, yf]);
+  lines.push([`M${away + R} ${yf}H${w + W}`, yf, yf]);
+
+  let length = 0, lastFlat = 0;
+  spots = [];
+  const pieces = lines.map(([d, a, b], i) => {
+    const line = svgNode('path', { d: i ? d : `M${-W} ${yh}H${first - R + beat}` }), len = line.getTotalLength() - (i ? 0 : beat), phase = length % beat, tall = b - a + W * 2 + 40;
+    const layer = (kind, width, dash) => svgNode('path', { d: line.getAttribute('d'), class: kind, 'stroke-width': width, ...(dash && { 'stroke-dasharray': dash, 'stroke-dashoffset': phase }), ...(kind === 'under' && { transform: 'translate(0 3)' }) });
+    const dashed = [layer('under', W, `${slab} ${gapWide}`), layer('slab', W, `${slab} ${gapWide}`), layer('tint', W, `0 ${one} ${slab} ${one * 2 - slab}`), layer('seam', 3, `${slab} ${one * 2 - slab}`)];
+    const svg = svgNode('svg', { viewBox: `0 ${a - W - 20} ${w + (i ? 0 : beat)} ${tall}`, style: `${i ? '' : `width:${w + beat}px;`}top:${a - W - 20}px;height:${tall}px` }, layer('verge', W * 1.2), layer('bed', W + 6), ...dashed);
+    if (i === 1) moving = dashed;
+    if (i === lines.length - 1) lastFlat = length;
+    for (let l = (STEP - length % STEP) % STEP; l < len; l += STEP) { const p = line.getPointAtLength(l); spots.push([p.x, p.y]); }
+    length += len;
+    if (i) return svg;
+    strip = svg;
+    const clip = document.createElement('div');
+    clip.style.width = `${first - R}px`;
+    clip.style.height = `${yh + W * 2}px`;
+    clip.append(svg);
+    return clip;
+  });
+  trail.replaceChildren(...pieces);
+
+  const top = main.offsetTop, eye = innerHeight * 0.6 - top, limit = document.documentElement.scrollHeight - innerHeight;
+  const early = max(140, yh - eye), late = max(60, min(170, limit + eye - yf - 10));
+  route = { bend: (first - R + W) % beat, eye, early, late, yh, yf, unit: W * 2.1 / (WALK * 2),
+    from: from.map(([fx]) => min(fx, first - R) + W), turn: first - R + W, last: lastFlat, to: to.map(([tx]) => lastFlat + tx - away - R) };
+  const lo = floor(route.turn / STEP), hi = floor(lastFlat / STEP), reach = [];
+  for (let y = 0, i = lo; y <= yf - yh; y += STEP) {
+    while (i < hi && spots[i][1] < yh + y) i++;
+    reach.push(i * STEP);
+  }
+  const wide = round(min(240, w * 0.2) / STEP);
+  ahead = reach.map((_, i) => {
+    const n = min(wide, i, reach.length - 1 - i);
+    let sum = 0;
+    for (let k = -n; k <= n; k++) sum += reach[i + k];
+    return sum / (n * 2 + 1);
+  });
+  movers = [...document.querySelectorAll('.stop, .steps li, .tile, .day, .team li')].map((el) => ({ el, top: el.closest('.team, .steps, .tiles') ? el.offsetTop + el.offsetParent.getBoundingClientRect().top - box.top : el.getBoundingClientRect().top - box.top }));
+  plant(w, W, yh + W * 1.4, yf);
+};
+
+const plant = (w, W, roof, base) => {
+  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .stop, .steps, .scene, .row + .day, .photos, .tiles, .map, .team, .swipe, .trio')].map((el) => {
+    const r = el.getBoundingClientRect(), pad = el.matches('canvas') ? r.width * -0.1 : 10;
+    return [r.left - box.left - pad, r.top - box.top - 10, r.right - box.left + pad, r.bottom - box.top + 10];
+  });
+  const grown = [], hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const tw = W * 1.15, th = tw * 1.25, near = spots.filter((_, i) => i % 4 === 0);
+  for (let y = roof + th; y < base - W; y += 18) {
+    const row = near.filter(([, sy]) => abs(sy - y) < W * 2.4);
+    for (let i = 0; i <= 16; i++) {
+      const x = w * (grown.length % 2 ? 16 - i : i) / 16, kind = (grown.length * 2 + 1) % 3, tall = kind === 2 ? th * 0.36 : th * 0.92;
+      const spot = [x - tw * 0.38, y - tall, x + tw * 0.38, y];
+      const away = min(...row.map(([sx, sy]) => hypot(max(spot[0] - sx, 0, sx - spot[2]), max(spot[1] - sy, 0, sy - spot[3]))));
+      if (away < W / 2 + 13 || away > W * 0.95 || solid.some((q) => hit(spot, q)) || grown.some((g) => hypot(g.cx - x, g.cy - y) < th * 1.25)) continue;
+      grown.push({ kind, cx: x, cy: y, x: x - tw / 2, y: y - th * 0.97 });
+    }
+  }
+  grove.replaceChildren(...grown.map(({ kind, x, y }) => {
+    const tree = new Image(240, 300);
+    tree.src = `media/tree-${kind}.webp`;
+    tree.alt = '';
+    tree.style.transform = `translate(${x}px, ${y}px)`;
+    return tree;
+  }));
+};
+
 const spot = (l) => spots[clamp(round(l / STEP), 0, spots.length - 1)];
 const goal = () => {
-  const y = scrollY + innerHeight * 0.6 - main.offsetTop;
-  let lo = 0, hi = spots.length - 1;
-  while (lo < hi) { const mid = (lo + hi) >> 1; if (spots[mid][1] < y) lo = mid + 1; else hi = mid; }
-  return lo * STEP;
+  const { eye, early, late, yh, yf, from, turn, last, to } = route, s = calm ? 0 : max(0, scrollY);
+  if (s < early) return lerp(from[0], turn, s / early);
+  const y = s + eye + (yh - early - eye) * (1 - smoothstep(s, early, early + 400));
+  if (y >= yf) return lerp(last, to[0], min(1, (y - yf) / late));
+  return ahead[clamp(round((y - yh) / STEP), 0, ahead.length - 1)];
 };
 const heading = (l) => { const [ax, ay] = spot(l + 14), [cx, cy] = spot(l - 14); return atan2(ax - cx, max(0.1, ay - cy)); };
-const axis = new THREE.Vector3(), step = new THREE.Quaternion();
 
+let at = 0, speed = 0;
 const follow = (gap) => {
-  if (!gap) return;
-  const before = at, left = goal() - at;
-  at += left * (1 - Math.exp(-gap / 0.13));
-  if (abs(left) < 1) at = goal();
+  const before = at, aim = goal();
+  at += (aim - at) * (1 - exp(-gap / 0.13));
+  if (abs(aim - at) < 1) at = aim;
   const moved = at - before;
-  pace = lerp(pace, moved / gap > 15 ? 1 : 0, 1 - Math.exp(-gap / 0.12));
-  for (const p of pieces) {
-    const rest = max(0, min(p.len, calm ? 0 : p.from + p.len - at));
-    if (rest === p.rest) continue;
-    p.rest = rest;
-    p.svg.style.strokeDashoffset = rest;
-    p.svg.style.visibility = rest === p.len ? 'hidden' : '';
-  }
-  const size = ballView.el.clientWidth, [bx, by] = spot(at), way = heading(at);
-  axis.set(cos(way), 0, -sin(way));
-  ball.spin.premultiply(step.setFromAxisAngle(axis, moved / size * 2.6));
-  ballView.el.style.transform = `translate(${bx - size / 2}px, ${by - ballView.foot}px)`;
-  const wide = walkers[0].el.clientWidth;
+  speed = lerp(speed, moved / gap > 15 ? 1 : 0, 1 - exp(-gap / 0.12));
+  const { from, to, unit } = route, home = 1 - smoothstep(at, from[0] + 20, from[0] + 320), done = smoothstep(at, to[0] - 320, to[0]);
   walkers.forEach((v, i) => {
-    const l = at - wide * (0.62 + i * 0.74), [x, y] = spot(l), h = herd[i];
-    h.yaw += (heading(l) - h.yaw) * (1 - Math.exp(-gap / 0.1));
-    h.dist = l / wide * 7.5;
-    v.el.style.transform = `translate(${x - wide / 2}px, ${y - v.foot}px)`;
-    v.el.style.opacity = l > 10 && y < home ? '' : 0;
-    v.el.style.zIndex = round(y);
+    const h = herd[i], c = cast[h.name];
+    const behind = lerp(lerp(i * unit * 1.75, from[0] - from[i], home), to[0] - to[i], done), l = at - behind, [x, y] = spot(l);
+    const scale = lerp(lerp(unit, start.unit, home), end.unit, done) / unit, flat = max(home, done);
+    stand(v, lerp(0.42, 0.13, flat));
+    const facing = lerp(lerp(heading(l) * 0.68, 0.6 - c.x * 0.085, home * stride), c.x * -0.09, done);
+    h.yaw += (facing - h.yaw) * (1 - exp(-gap / 0.1));
+    h.step = l / unit * 3.2;
+    h.pace = max(speed, stride);
+    h.x = x + arrival(i) * unit * scale;
+    h.y = y;
+    h.scale = scale;
+    v.el.style.transform = `translate(${h.x - v.el.clientWidth / 2 * scale}px, ${y - v.foot * scale}px) scale(${scale})`;
+    v.el.style.zIndex = round(y) + i;
   });
-  team.classList.toggle('out', at > 20);
+  for (const { el, top } of movers) el.classList.toggle('clear', calm || herd[0].y > top - 170);
 };
 
-let last = 0, slow = 0, frames = 0, nextHop = 3.2;
+let last = 0, slow = 0, frames = 0, nextHop = 0;
 const loop = (now) => {
-  const gap = min((now - last) / 1000 || 0, 0.05);
-  if (++frames > 40) {
+  const gap = min((now - last) / 1000, 0.05) || 0.016;
+  if (time > doors + 3 && ++frames > 60) {
     slow = slow * 0.95 + (now - last) * 0.05;
-    if (slow > 26 && sharp > 1) { sharp = max(1, sharp - 0.4); slow = frames = 0; measure(); }
+    if (slow > 30 && sharp > 1.5) { sharp = max(1.5, sharp - 0.25); slow = frames = 0; measure(); }
   }
   last = now;
   time += gap;
-  walk += gap * 6.4;
-  const live = views.filter((v) => v.on);
-  if (time > nextHop) {
-    const who = live.flatMap((v) => v.act.who ?? []);
-    if (who.length) cast[who[floor(Math.random() * who.length)]].hop = time;
-    nextHop = time + 1.6 + Math.random() * 1.6;
+  const still = scrollY > 6;
+  stride = lerp(stride, still ? 0 : 1, 1 - exp(-gap / 0.18));
+  if (stride < 0.01) stride = 0;
+  walk += gap * 6.4 * stride;
+  if (still) flow += (Math.ceil(flow / beat - 0.001) * beat - flow) * (1 - exp(-gap / 0.12));
+  else flow += gap * 1.54 * start.unit;
+  if (start.on) {
+    const slid = (flow % beat).toFixed(1);
+    strip.style.transform = `translateX(${-slid}px)`;
+    moving.forEach((m) => m.setAttribute('stroke-dashoffset', +slid + route.bend));
   }
   follow(gap);
-  const roaming = pace > 0.02 || abs(goal() - at) > 1;
-  live.forEach((v, i) => {
-    const path = v.name === 'walker' || v.name === 'ball';
-    if (path && at <= 20) return;
-    if (v.name === 'hero' || (frames + i) % (path && !roaming ? 4 : 2) === 0) shoot(v);
-  });
+  const live = views.filter((v) => v.on);
+  if (time > max(nextHop, doors + 2.6)) {
+    const ready = live.flatMap((v) => v.name === 'walker' ? [[v, herd[v.el.dataset.n].name]] : (v.act.auto ?? []).map((name) => [v, name]));
+    const [v, name] = ready[floor(Math.random() * ready.length)];
+    v.hops[name] = time;
+    nextHop = time + 1.6 + Math.random() * 1.6;
+  }
+  const busy = speed > 0.02 || stride > 0;
+  live.forEach((v, i) => { if (v === start || (v.name === 'walker' && busy) || (frames + i) % 2) shoot(v); });
   requestAnimationFrame(loop);
 };
+const pose = () => { time = 5; stride = 0; at = goal(); follow(1); views.filter((v) => v.on).forEach(shoot); };
 
-const still = () => { time = 5; follow(1); views.filter((v) => v.on).forEach(shoot); };
 const seen = new IntersectionObserver((list) => {
   for (const e of list) views.find((v) => v.el === e.target).on = e.isIntersecting;
-  if (calm && spots.length) still();
+  if (calm && route) pose();
 }, { rootMargin: '60px' });
+views.filter((v) => v.name !== 'walker').forEach((v) => seen.observe(v.el));
+
+await document.fonts.ready;
 new ResizeObserver(() => {
-  const first = !spots.length;
+  const opening = !route;
   measure();
   lay();
-  if (calm) still();
-  else if (first) requestAnimationFrame(loop);
+  if (calm) return pose();
+  if (!opening) return;
+  at = goal();
+  shoot(start);
+  requestAnimationFrame(loop);
+  setTimeout(() => { intro.classList.add('go'); doors = time + 0.15; }, max(0, 1700 - performance.now() + hello));
 }).observe(main);
-views.forEach((v) => seen.observe(v.el));
 
 addEventListener('pointermove', (e) => { look.x = e.clientX / innerWidth * 2 - 1; look.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-const aim = new THREE.Vector3();
 main.addEventListener('click', (e) => {
+  if (e.target.closest('a, button')) return;
+  const poke = (v, name) => { if (time - (v.hops[name] ?? -9) > 0.7) v.hops[name] = time; };
+  const box = main.getBoundingClientRect(), px = e.clientX - box.left, py = e.clientY - box.top;
+  const lamb = walkers.findIndex((v, i) => hypot(herd[i].x - px, herd[i].y - route.unit * 0.6 - py) < route.unit * 0.85);
+  if (lamb >= 0) return poke(walkers[lamb], herd[lamb].name);
   const v = views.find((o) => o.el === e.target && o.act.who);
   if (!v) return;
-  clear();
-  v.act.frame(v);
-  const box = v.el.getBoundingClientRect();
-  const [near] = everyone.filter((c) => c.holder.visible).map((c) => {
-    aim.copy(c.holder.position).setY(c.tall < 1 ? 0.95 : 2.1).project(v.cam);
-    return { c, far: hypot((aim.x + 1) / 2 * box.width - (e.clientX - box.left), (1 - aim.y) / 2 * box.height - (e.clientY - box.top)) };
+  shoot(v);
+  const r = v.el.getBoundingClientRect();
+  const [near] = v.act.who.map((name) => {
+    const c = cast[name];
+    spotted.copy(c.holder.position).setY(c.tall < 1 ? 0.95 : 2.1).project(v.cam);
+    return { name, far: hypot((spotted.x + 1) / 2 * r.width - (e.clientX - r.left), (1 - spotted.y) / 2 * r.height - (e.clientY - r.top)) };
   }).sort((a, b) => a.far - b.far);
-  if (time - near.c.hop > 0.7) near.c.hop = time;
+  poke(v, near.name);
 });
-document.querySelector('.menu').addEventListener('click', (e) => { if (e.target.closest('a')) e.currentTarget.hidePopover(); });
-document.querySelector('.map button').addEventListener('click', (e) => {
-  const map = document.createElement('iframe');
-  map.title = 'Google map showing 2 Sering Street, Die Heuwel';
-  map.src = 'https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&output=embed';
-  e.target.parentElement.replaceChildren(map);
-});
+pick('.menu').addEventListener('click', (e) => { if (e.target.closest('a')) e.currentTarget.hidePopover(); });

@@ -15,18 +15,25 @@
 <script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.min.js", "three/addons/": "./js/vendor/three/addons/" } }</script>
 <link rel="modulepreload" href="js/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="models.js">
+<link rel="preload" as="image" href="media/lambs.webp" fetchpriority="high">
+<script type="module">
+const lambs = new Image();
+lambs.src = 'media/lambs.webp';
+window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita One"')]).then(() => { document.querySelector('.intro').classList.add('play'); return performance.now(); });
+</script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="intro" aria-hidden="true"><div><i></i><i></i><i></i></div><strong>Feed My Lambs</strong></div>
 <header>
   <div class="wrap">
     <a class="logo" href="#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My Lambs<small>Nursery School</small></span></a>
-    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="#safe">Safety</a><a href="#faq">Parents ask</a></nav>
+    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="#safe">Safety</a><a href="#map">Find us</a></nav>
     <a class="btn main" href="#visit">Book a visit</a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="#safe">Safety</a><a href="#faq">Parents ask</a><a href="#visit">Book a visit</a></nav>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="#safe">Safety</a><a href="#map">Find us</a><a href="#visit">Book a visit</a></nav>
 </header>
 
 <main id="main">
@@ -41,132 +48,118 @@
     <p>A place where your little one is known by name, kept safe and loved.</p>
     <a class="btn main" href="#visit">Book a visit</a>
   </div>
-  <canvas class="stage" data-act="hero" role="img" aria-label="Four children and three little lambs walking along together, following a ball of pink wool"></canvas>
+  <canvas class="stage" data-act="hero" role="img" aria-label="Four children walking along a paved path with three little lambs"></canvas>
 </div>
 <div class="edge"></div>
 
-<div class="yarn" aria-hidden="true"></div>
-<div class="herd" aria-hidden="true">
-  <canvas class="ball" data-act="ball"></canvas>
-  <canvas data-act="walker" data-n="0"></canvas>
-  <canvas data-act="walker" data-n="1"></canvas>
-  <canvas data-act="walker" data-n="2"></canvas>
-</div>
+<div class="path" aria-hidden="true"></div>
+<div class="grove" aria-hidden="true"></div>
+<div class="herd" aria-hidden="true"><canvas data-act="walker" data-n="0"></canvas><canvas data-act="walker" data-n="1"></canvas><canvas data-act="walker" data-n="2"></canvas></div>
 
-<p class="rating wrap"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(24)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(48)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(72)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(96)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g></svg>Google rating to come</p>
-<ul class="facts wrap">
+<div class="wrap"><div data-side="r">
+<p class="rating"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(24)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(48)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(72)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g><g transform="translate(96)"><path d="M12 2.5l2.900 6.200 6.800.9-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.9z"/></g></svg>Google rating to come</p>
+<ul class="facts">
   <li><strong>2027 enrolments open</strong>Limited spaces per class</li>
   <li><strong>06:30 to 17:30</strong>Monday to Friday</li>
   <li><strong>Meals included</strong>Breakfast, lunch and snacks</li>
 </ul>
+</div></div>
 
 <section id="classes">
   <div class="wrap">
-    <div class="head" data-way="84"><h2>Follow the lambs to your class</h2></div>
+    <div class="head" data-side="r" data-way="76"><h2>Follow the lambs to your class</h2></div>
     <div class="stops">
-      <article class="stop" data-way="88">
+      <article class="stop" data-side="r" data-way="76">
         <div class="aside"><canvas class="peep" data-act="peep" aria-hidden="true"></canvas>
         <div class="card rose"><span class="age">Grade RRR</span><h3>Little explorers</h3><p>Colours, counting, songs and making friends.</p><span class="fee">From R0,000 a month</span></div></div>
       </article>
-      <article class="stop" data-way="12">
+      <article class="stop turn" data-side="l" data-way="23">
         <div class="card sky"><span class="age">Grade RR</span><h3>Growing in confidence</h3><p>Stories, first letters and numbers, and getting ready for Grade R.</p><span class="fee">From R0,000 a month</span></div>
-        <canvas class="over" data-act="over" aria-hidden="true"></canvas>
       </article>
     </div>
   </div>
 </section>
 
-<section id="join">
-  <div class="wrap">
-    <div class="row"><div class="head" data-way="94"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
-    <ol class="steps" data-way="3">
+<section class="turn" id="join">
+  <div class="wrap"><div data-side="r">
+    <div class="row"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
+    <ol class="steps">
       <li class="rose"><h3>Book a visit</h3><p>See the classrooms while the children are busy.</p></li>
       <li class="sky"><h3>Fill in the form</h3><p>We send it after your visit, with a list of what to bring.</p></li>
       <li class="butter"><h3>Settle in</h3><p>Short first days, until your little one feels at home.</p></li>
     </ol>
-  </div>
+  </div></div>
 </section>
 
-<section class="day" id="day">
-  <div class="wrap">
-    <div class="row"><div class="head" data-way="94"><h2>A day with the flock</h2></div><canvas class="scene" data-act="feed" role="img" aria-label="A boy giving a little yellow lamb its milk bottle"></canvas></div>
-    <ol>
-      <li data-way="74"><time>06:30</time><h3>Hello and breakfast</h3><p>A warm welcome and a good start.</p></li>
-      <li data-way="26"><time>08:30</time><h3>Morning ring</h3><p>Prayer, songs and the day’s theme.</p></li>
-      <li data-way="74"><time>09:30</time><h3>Learn and create</h3><p>Art, numbers, letters and puzzles.</p></li>
-      <li data-way="26"><time>11:00</time><h3>Outdoor play</h3><p>Running, climbing and fresh air.</p></li>
-      <li data-way="74"><time>12:00</time><h3>Lunch and nap</h3><p>A hot meal, then quiet rest.</p></li>
-      <li data-way="26"><time>14:30</time><h3>Stories and home</h3><p>Story time, a snack and pick-up.</p></li>
-    </ol>
-  </div>
+<section id="day">
+  <div class="wrap"><div data-side="r">
+    <div class="row"><div class="head"><h2>A day with the flock</h2></div><canvas class="scene" data-act="feed" role="img" aria-label="A boy giving a little yellow lamb its milk bottle"></canvas></div>
+    <ul class="day">
+      <li><h3>Morning ring</h3><p>We start together with prayer, songs and the day’s theme.</p></li>
+      <li><h3>Learn and create</h3><p>Art, letters, numbers and puzzles in small groups.</p></li>
+      <li><h3>Outdoor play</h3><p>Running, climbing and fresh air, always supervised.</p></li>
+      <li><h3>Lunch, nap and stories</h3><p>A hot meal, quiet rest, then story time before home.</p></li>
+    </ul>
+  </div></div>
 </section>
 
-<section id="faith">
-  <div class="wrap">
-    <div class="row flip"><div class="head" data-way="6"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="A girl and a pink lamb praying together"></canvas></div>
-    <div class="photos" data-way="96">
+<section class="turn" id="faith">
+  <div class="wrap"><div data-side="l">
+    <div class="row flip"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas></div>
+    <div class="photos">
       <img src="https://images.unsplash.com/photo-1614690431089-afb0de81d184?w=900&q=75&auto=format&fit=crop" alt="Three young children resting on the lawn" width="900" height="600" loading="lazy">
       <img src="https://images.unsplash.com/photo-1769720204621-40b4b891dab3?w=700&q=75&auto=format&fit=crop" alt="A young girl painting at a table" width="700" height="467" loading="lazy">
       <img src="https://images.unsplash.com/photo-1760992004036-1dba2d4511fb?w=700&q=75&auto=format&fit=crop" alt="Children busy together at nursery school" width="700" height="467" loading="lazy">
     </div>
-  </div>
+  </div></div>
 </section>
 
-<section id="safe">
-  <div class="wrap">
-    <div class="head right" data-way="14"><h2>Safe hands, all day</h2></div>
-    <div class="tiles" data-way="97">
+<section class="turn" id="safe">
+  <div class="wrap"><div data-side="r">
+    <div class="head right"><h2>Safe hands, all day</h2></div>
+    <div class="tiles">
       <div class="tile"><div><h3>Registered</h3><p>A registered early childhood centre.</p></div></div>
       <div class="tile"><canvas class="up" data-act="up" aria-hidden="true"></canvas><div><h3>First-aid trained</h3><p>Every teacher is first-aid trained and police-cleared.</p></div><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div>
       <div class="tile"><div><h3>Secure gate</h3><p>Children only go home with adults on your approved list.</p></div></div>
       <div class="tile"><div><h3>Healthy meals</h3><p>Fresh food, with every child’s allergies noted.</p></div></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section id="map">
-  <div class="wrap">
-    <div class="head right" data-way="4"><h2>Find us in Die Heuwel</h2></div>
-    <div class="map"><p>2 Sering Street, Die Heuwel, Emalahleni</p><button class="btn main" type="button">Show the map</button></div>
-  </div>
+  <div class="wrap"><div data-side="r">
+    <div class="head right"><h2>Find us in Die Heuwel</h2></div>
+    <iframe class="map" src="https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&amp;output=embed" title="Google map showing 2 Sering Street, Die Heuwel" loading="lazy"></iframe>
+  </div></div>
 </section>
 
-<section id="staff">
-  <div class="wrap">
-    <div class="head" data-way="95"><h2>Meet the shepherds</h2></div>
-    <ul class="swipe">
-      <li><span class="face"></span><h3>Teacher’s name</h3><p>Class to come</p></li>
-      <li><span class="face"></span><h3>Teacher’s name</h3><p>Class to come</p></li>
-      <li><span class="face"></span><h3>Teacher’s name</h3><p>Class to come</p></li>
+<section class="turn" id="staff">
+  <div class="wrap"><div data-side="l">
+    <div class="head"><h2>Meet the shepherds</h2></div>
+    <ul class="team">
+      <li><span class="face">S</span><h3>Ma’am Seipati</h3><p>Founder</p></li>
+      <li><span class="face">B</span><h3>Ma’am Bontle</h3><p>Principal</p></li>
+      <li class="soon"><span class="face"></span><h3>Our teachers</h3><p>Names to come</p></li>
     </ul>
-  </div>
+  </div></div>
 </section>
 
 <section id="reviews">
-  <div class="wrap">
-    <div class="head right" data-way="5"><h2>What parents say</h2></div>
+  <div class="wrap"><div data-side="l">
+    <div class="head right"><h2>What parents say</h2></div>
     <ul class="swipe">
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
     </ul>
-  </div>
+  </div></div>
 </section>
 
-<section id="faq">
-  <div class="wrap faq" data-way="95">
-    <h2>Parents ask</h2>
-    <details open><summary>What should my child bring?</summary><p>A labelled bag with a change of clothes, spare underwear, wipes, a water bottle and a blanket for nap time.</p></details>
-    <details><summary>What if my child is sick?</summary><p>Please keep children with a fever, vomiting or a runny tummy at home for 24 hours. We call you straight away if your child becomes ill at school.</p></details>
-    <details><summary>Do you help with potty training?</summary><p>Yes. We work with you, gently and at your child’s pace, so home and school do the same thing.</p></details>
-    <details><summary>Are you open during school holidays?</summary><p>We are open most of the year and close over Christmas and New Year.</p></details>
-  </div>
-</section>
 
 <section class="visit" id="visit">
   <div class="wrap">
-    <div class="box" data-way="50" data-at="4">
-      <canvas class="trio" data-act="finale" role="img" aria-label="The four children and three lambs waving hello"></canvas>
+    <div class="box">
+      <canvas class="trio" data-act="finale" role="img" aria-label="The four children waving hello as the lambs arrive"></canvas>
       <div>
         <h2>Come and meet us</h2>
         <p>WhatsApp us your child’s age and a morning that suits you, and we’ll confirm your visit.</p>
@@ -188,7 +181,7 @@
 <footer>
   <div class="wrap">
     <strong>Feed My Lambs Nursery School</strong>
-    <p>Draft for review. Hours, fees, meals, registration and staff clearances still need to be confirmed. The Google rating, teachers and parent reviews are placeholders. Photos are Unsplash stand-ins.</p>
+    <p>Draft for review. Hours, fees, meals, registration and staff clearances still need to be confirmed. The Google rating, teachers’ names and parent reviews are placeholders. Photos are Unsplash stand-ins.</p>
   </div>
 </footer>
 </body>
