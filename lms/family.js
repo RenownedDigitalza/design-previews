@@ -262,8 +262,8 @@ size();st.focus({preventScroll:true})};
 const albums=()=>FAMILY.albums.filter(x=>x.k.includes(S.kid)).sort((a,b)=>b.d-a.d);
 const aday=d=>fdate(d)+' '+d.getFullYear();
 const mem=(h,im,t,n)=>`<a class="mem" href="#gallery-${h}" data-g="gal-${h}"><img src="${IMG[im].full(700)}" alt=""><span><b>${t}</b><small>${n} ${n===1?'photo':'photos'}</small></span></a>`;
-const gallery=()=>{const as=albums(),favs=as.flatMap(x=>x.imgs).filter(p=>S.fav.includes(p)),cats=Object.entries(CATS).map(([k,v])=>[k,as.filter(x=>x.cat===k).flatMap(x=>x.imgs),v]);if(favs.length)cats.push(['fav',favs,'Favourites']);
-return `<h2 class="ptitle">Awards</h2><div class="medals">${FAMILY.awards.map((x,i)=>x.k===S.kid?`<button class="medal" data-act="cert" data-i="${i}"><i>${ic('award')}</i><b>${esc(x.t)}</b><small>${esc(x.d)}</small></button>`:'').join('')}</div><h2 class="ptitle">Gallery</h2><div class="mems" data-g="prof-moments">${cats.map(([k,ph,v])=>mem(k,ph[0],v,ph.length)).join('')}</div>`};
+const gallery=()=>{const as=albums(),favs=as.flatMap(x=>x.imgs).filter(p=>S.fav.includes(p)),cats=Object.entries(CATS).map(([k,v])=>[k,as.filter(x=>x.cat===k).flatMap(x=>x.imgs),v]).filter(c=>c[1].length);if(favs.length)cats.push(['fav',favs,'Favourites']);
+return `${FAMILY.awards.some(x=>x.k===S.kid)?`<h2 class="ptitle">Awards</h2><div class="medals">${FAMILY.awards.map((x,i)=>x.k===S.kid?`<button class="medal" data-act="cert" data-i="${i}"><i>${ic('award')}</i><b>${esc(x.t)}</b><small>${esc(x.d)}</small></button>`:'').join('')}</div>`:''}${cats.length?`<h2 class="ptitle">Gallery</h2><div class="mems" data-g="prof-moments">${cats.map(([k,ph,v])=>mem(k,ph[0],v,ph.length)).join('')}</div>`:''}`};
 App.acts.cert=a=>{const x=FAMILY.awards[+a.dataset.i],p=D.person;modal(`<div class="cert"><button class="iconbtn" data-act="close" aria-label="Close">${ic('x')}</button><img src="${crest()}" alt=""><small>${esc(INFO.full)}</small><h2>${esc(p.first+' '+p.last)}</h2><p>${esc(x.t)}</p><small>${esc(x.d)}</small><i>Principal</i></div>`)};
 R.gallery=a=>{let[k,n]=(a||'').split('-');const fav=k==='fav',own=FAMILY.albums[n],one=own?.k.includes(S.kid)&&own;if(!fav&&!CATS[k])k='events';App.title=fav?'Favourites':CATS[k];App.cur='profile';const as=one?[one]:albums().filter(x=>fav||x.cat===k);
 const groups=fav?[['',as]]:k==='extra'?[...new Set(as.map(x=>x.act))].map(a=>[a,as.filter(x=>x.act===a)]):[['',as]];
@@ -458,9 +458,9 @@ parents:{form:()=>dset('',dfld('name','Family name',HOME.name)+dfld('email','Sig
 save:g=>{Object.assign(HOME,{name:g('name'),email:g('email'),parents:['a','b'].filter(k=>g(k+'n0')).map(k=>({n:g(k+'n0'),r:g(k+'r0'),p:g(k+'p0')})).concat(HOME.parents.slice(2))});DB.save('home')},
 view:()=>[['Family name',HOME.name],['Sign-in email',HOME.email],...HOME.parents.map(p=>[p.r,p.n+' · '+p.p])]},
 home:{form:()=>dset('',dfld('addr','Street, suburb and postal code',KIDS[0].data.person.addr,{long:true})),
-save:g=>{KIDS.forEach(k=>{k.data.person.addr=g('addr')});DB.save('lerato','sipho')},view:()=>[['Address',KIDS[0].data.person.addr]]},
+save:g=>{KIDS.forEach(k=>{k.data.person.addr=g('addr')});DB.save('lerato','sipho','kamo')},view:()=>[['Address',KIDS[0].data.person.addr]]},
 child:{form:()=>KIDS.map(k=>{const p=k.data.person;return dset(k.name,dfld('id'+k.id,'ID number',p.id,{pat:'[0-9]{13}',tip:'13 digits'})+dfld('dob'+k.id,'Date of birth',p.dob)+dfld('ph'+k.id,'Cellphone',p.phone,{...TEL,free:true}))}).join(''),
-save:g=>{KIDS.forEach(k=>Object.assign(k.data.person,{id:g('id'+k.id),dob:g('dob'+k.id),phone:g('ph'+k.id)}));DB.save('lerato','sipho')},
+save:g=>{KIDS.forEach(k=>Object.assign(k.data.person,{id:g('id'+k.id),dob:g('dob'+k.id),phone:g('ph'+k.id)}));DB.save('lerato','sipho','kamo')},
 view:()=>KIDS.flatMap(k=>{const p=k.data.person;return[[k.name+', ID number',p.id.slice(0,2)+'•••••••••'+p.id.slice(-2)],[k.name+', date of birth',p.dob],[k.name+', cellphone',p.phone]]})},
 payer:{form:()=>dset('',dfld('n','Full name',HOME.payer.n)+dfld('p','Cellphone',HOME.payer.p,TEL)+dfld('e','Email for statements',HOME.payer.e,{type:'email'})),
 save:g=>{HOME.payer={n:g('n'),p:g('p'),e:g('e')};DB.save('home')},view:()=>[['Name',HOME.payer.n],['Cellphone',HOME.payer.p],['Email for statements',HOME.payer.e]]},
@@ -535,7 +535,7 @@ const NOTL=['eye','fees','payevents','fines','donate'];
 const destsLearner=()=>[...dests().filter(d=>!NOTL.includes(d.id)&&(d.id!=='quiz'||open().some(t=>t.type==='quiz'))),{id:'asks',title:'Your orders',phrases:['my orders','my request','ask parent','cafe code','pay'],steps:()=>[navPay(),step('my-orders','Orders','','Your <b>orders</b> and cafe codes')]},attend(),{id:'family',title:'Your parents/guardians',phrases:['parents','family','my parents','linked'],steps:()=>fam('fam-parents','Your parents/guardians','The <b>parents</b> linked to you')}];
 const NOTP=['ext','submit','quiz','continue','wa','low','details','export','extra'];
 const destsParent=()=>[...dests().filter(d=>!NOTP.includes(d.id)).map(d=>({...d,title:d.title.replace(/^Your (?!receipts|notifications)/,kid().name+'\'s ').replace('Work out your','Work out the')})),attend(),
-{id:'switch',title:'Switch between your children',phrases:['other child','switch child','change child','sipho','lerato','second child'],steps:()=>[step('nav-family','Family','Open Family'),step('prof-ranks','Children','','Tap a <b>child</b> to switch')]},
+{id:'switch',title:'Switch between your children',phrases:['other child','switch child','change child','sipho','lerato','kamo','second child'],steps:()=>[step('nav-family','Family','Open Family'),step('prof-ranks','Children','','Tap a <b>child</b> to switch')]},
 {id:'rank',title:'Rank in class and grade',phrases:['rank','position','top of class','how is my child doing','progress'],steps:()=>[step('nav-grades','Grades','Open Grades'),step('kid-rank','Rank','','<b>Rank</b> in class and grade')]},
 {id:'msg',title:'Message a teacher',phrases:['message teacher','contact teacher','talk to teacher','email teacher','message','chat'],steps:()=>[step('top-msg','Messages','','Tap <b>Messages</b>')]},
 {id:'classlist',title:'Class list',phrases:['class list','classmates','who is in','class teacher'],steps:()=>[step('course-'+D.courses[0].id,cname(D.courses[0]),'Open '+cname(D.courses[0])),step('ctab-people','People','Tap People'),step('class-mates','Class','','The <b>class list</b>')]},
