@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3D hero example · Feed My Lambs · Die Heuwel, Emalahleni</title>
+<meta name="description" content="A Christian nursery school in Die Heuwel, Emalahleni, for children from 0 to 6. Book a visit.">
+<meta name="theme-color" content="#fbd23c">
+<link rel="icon" href="media/lamb-pink.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Lilita+One&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero-3d.css">
+<script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.min.js", "three/addons/": "./js/vendor/three/addons/" } }</script>
+<link rel="modulepreload" href="js/vendor/three/three.module.min.js">
+<script type="module" src="hero-3d.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="children.html"><img src="media/lambs.svg" alt="" width="960" height="440"><span>Feed My Lambs<small>Nursery School</small></span></a>
+    <nav class="links" aria-label="Main"><a href="children.html#classes">Classes</a><a href="children.html#safe">Safety</a><a href="children.html#day">Our day</a><a href="children.html#join">Joining</a><a href="children.html#faq">Parents ask</a></nav>
+    <a class="btn main" href="children.html#visit">Book a visit</a>
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="children.html#classes">Classes</a><a href="children.html#safe">Safety</a><a href="children.html#day">Our day</a><a href="children.html#join">Joining</a><a href="children.html#faq">Parents ask</a><a href="children.html#visit">Book a visit</a></nav>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="title">
+    <h1><span>Little</span> <span>lambs,</span><br> <span>big steps</span></h1>
+    <span class="tag">Christian nursery school</span>
+    <span class="tag">0 to 6 years</span>
+    <span class="tag">Die Heuwel, Witbank</span>
+  </div>
+  <div class="say">
+    <p>A place where your little one is known by name, kept safe and loved.</p>
+    <a class="btn main" href="children.html#visit">Book a visit</a>
+  </div>
+  <div class="stage" role="img" aria-label="Four children and three little lambs walking along together, following a ball of pink wool"></div>
+</div>
+</main>
+</body>
+</html>
