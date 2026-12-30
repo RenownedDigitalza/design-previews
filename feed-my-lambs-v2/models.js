@@ -101,7 +101,7 @@ export const makeLamb = (wool, bow) => {
       joint.position.y = 0.82 + max(0, sin(p + phase)) * 0.14 * k;
     }
     const breath = sin(t * 2.6) * 0.014 * (1 - k);
-    trunk.position.y = abs(sin(p)) * 0.13 * k;
+    trunk.position.y = sin(p) ** 2 * 0.11 * k;
     trunk.rotation.z = cos(p) * 0.045 * k;
     trunk.scale.set(1 - breath, 1 + breath * 1.6, 1 - breath);
     body.scale.set(1 - sin(p * 2 + 0.6) * 0.018 * k, 1 + sin(p * 2 + 0.6) * 0.035 * k, 1 - sin(p * 2 + 0.6) * 0.018 * k);

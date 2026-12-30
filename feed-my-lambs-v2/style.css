@@ -4,7 +4,7 @@
   --big: 'Lilita One', system-ui, sans-serif; --head: 'Fredoka', system-ui, sans-serif; --body: 'Nunito', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--yellow); scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { background: var(--yellow); scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; color: var(--navy); font: 18px/1.55 var(--body); background: var(--cream) url(media/monogram.svg) 50% 0 / 240px; overflow-x: clip; }
 img, svg { display: block; }
 img { max-width: 100%; height: auto; }
@@ -19,7 +19,8 @@ p { text-wrap: pretty; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 8px 14px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 26px; border-radius: 99px; border: 2px solid var(--navy); font: 600 17px/1.2 var(--head); text-decoration: none; background: #fff; transition: transform .2s cubic-bezier(.23, 1, .32, 1); touch-action: manipulation; }
-.btn:active { transform: scale(.97); }
+.btn:active, .logo:active, .burger:active { transform: scale(.97); }
+:is(.btn, .logo, .burger, .more, .menu a) { user-select: none; -webkit-touch-callout: none; }
 .btn.main { background: var(--navy); color: #fff; }
 @media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
 
@@ -217,6 +218,26 @@ footer strong { font: 400 22px var(--big); }
 @keyframes up { from { transform: translateY(76%); } }
 @keyframes grip { from { transform: translateY(12px) scaleY(0); opacity: 0; } }
 
+.book form { max-width: 620px; margin: 34px auto 90px; }
+.book fieldset { display: grid; gap: 28px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.book fieldset[hidden] { display: none; }
+.book legend { padding: 0; margin-bottom: 24px; font: 400 40px/1 var(--big); outline: 0; }
+.ask label { display: block; margin-bottom: 10px; font: 600 20px/1.2 var(--head); }
+.ask small { margin-left: 6px; color: var(--muted); font: 600 15px var(--body); }
+.ask input { width: 100%; min-height: 56px; padding: 12px 20px; border: 2px solid var(--navy); border-radius: 18px; background: #fff; color: var(--navy); font: 600 18px var(--body); }
+.ask input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.chips button { min-height: 48px; padding: 10px 18px; border: 0; border-radius: 99px; background: var(--butter); color: var(--navy); font: 600 17px/1.1 var(--head); cursor: pointer; user-select: none; touch-action: manipulation; transition: scale .2s cubic-bezier(.3, 1.6, .5, 1); }
+.ask:nth-of-type(3n) .chips button { background: var(--rose); }
+.ask:nth-of-type(3n + 1) .chips button { background: var(--sky); }
+.chips button:active { scale: .94; }
+.ask .chips button[aria-pressed=true] { background: var(--navy); color: #fff; }
+.book fieldset .btn { width: 100%; min-height: 58px; font-size: 19px; cursor: pointer; }
+.book .ctas { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.road { display: flex; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+.road li { flex: 1; height: 14px; border-radius: 9px; background: #efe3cb; }
+.road .on { background: var(--teal); }
+
 @media (min-width: 701px) { .peek { translate: 0; } }
 @media (max-width: 1000px) {
   .links, header .btn { display: none; }
@@ -264,6 +285,12 @@ footer strong { font: 400 22px var(--big); }
   .photos { grid-auto-rows: 92px; margin-top: 24px; gap: 10px; --r: 20px; }
   .more { font-size: 20px; padding-inline: 28px; white-space: nowrap; }
   .album .photos { grid-auto-rows: 118px; }
+  .book .hello { padding-top: 22px; }
+  .book .line { margin-top: 14px; }
+  .book .line i { width: 72px; }
+  .book form { margin: 24px auto 60px; }
+  .book .ctas { grid-template-columns: auto 1fr; }
+  .book .ctas .btn { padding-inline: 20px; white-space: nowrap; }
   .few > :nth-child(3) { display: none; }
   .few .long { grid-row: auto; }
   .more { min-height: 60px; margin-top: 74px; }

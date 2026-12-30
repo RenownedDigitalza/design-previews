@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a visit · Feed My Lambs Nursery School</title>
+<meta name="description" content="Book a visit to Feed My Lambs Nursery School in Die Heuwel, Emalahleni.">
+<meta name="theme-color" content="#fbd23c">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Lilita+One&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="book.js"></script>
+</head>
+<body class="book">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My Lambs<small>Nursery School</small></span></a>
+    <nav class="links" aria-label="Main"><a href="index.html#classes">Classes</a><a href="index.html#join">Joining</a><a href="index.html#day">Our day</a><a href="gallery.html">Gallery</a><a href="index.html#staff">Teachers</a><a href="index.html#map">Find us</a></nav>
+    <a class="btn main" href="book.html" aria-current="page">Book a visit</a>
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="index.html#classes">Classes</a><a href="index.html#join">Joining</a><a href="index.html#day">Our day</a><a href="gallery.html">Gallery</a><a href="index.html#staff">Teachers</a><a href="index.html#map">Find us</a><a href="book.html" aria-current="page">Book a visit</a></nav>
+</header>
+<main id="main">
+<div class="hello">
+  <h1>Come and meet us</h1>
+  <div class="line" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+<div class="edge"></div>
+<div class="wrap">
+  <form>
+    <ol class="road" aria-hidden="true"><li></li><li></li></ol>
+    <fieldset>
+      <legend tabindex="-1">Your little one</legend>
+      <div class="ask">
+        <label for="child">First name</label>
+        <input id="child" name="child" type="text" maxlength="120" autocomplete="off" placeholder="Type a name" required>
+      </div>
+      <div class="ask">
+        <label for="age">Age</label>
+        <div class="chips"><button type="button">3 years</button><button type="button">4 years</button><button type="button">5 years</button></div>
+        <input id="age" name="age" type="text" maxlength="120" autocomplete="off" placeholder="Or type an age" required>
+      </div>
+      <div class="ask">
+        <label for="grade">Class</label>
+        <div class="chips"><button type="button">Grade RRR</button><button type="button">Grade RR</button><button type="button">Not sure yet</button></div>
+        <input id="grade" name="grade" type="text" maxlength="120" autocomplete="off" placeholder="Or type here" required>
+      </div>
+      <div class="ask">
+        <label for="begin">Starting</label>
+        <div class="chips"><button type="button">January 2027</button><button type="button">Later in 2027</button><button type="button">As soon as possible</button></div>
+        <input id="begin" name="begin" type="text" maxlength="120" autocomplete="off" placeholder="Or type a month" required>
+      </div>
+      <button class="btn main" type="button" data-go="1">Next</button>
+    </fieldset>
+    <fieldset hidden>
+      <legend tabindex="-1">Your visit</legend>
+      <div class="ask">
+        <label for="parent">Your name</label>
+        <input id="parent" name="parent" type="text" maxlength="120" autocomplete="name" placeholder="Type your name" required>
+      </div>
+      <div class="ask">
+        <label for="when">What suits you?</label>
+        <div class="chips"><button type="button">Any weekday</button><button type="button">Early morning</button><button type="button">Late morning</button><button type="button">Afternoon</button></div>
+        <input id="when" name="when" type="text" maxlength="120" autocomplete="off" placeholder="Or type a day and time" required>
+      </div>
+      <div class="ask">
+        <label for="note">Anything you’d like to ask? <small>Optional</small></label>
+        <div class="chips"><button type="button">Fees</button><button type="button">Meals</button><button type="button">Hours</button><button type="button">What to bring</button></div>
+        <input id="note" name="note" type="text" maxlength="120" autocomplete="off" placeholder="Or type a question">
+      </div>
+      <div class="ctas"><button class="btn" type="button" data-go="0">Back</button><button class="btn main" type="submit">Send on WhatsApp</button></div>
+    </fieldset>
+  </form>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <strong>Feed My Lambs Nursery School</strong>
+    <p>Draft for review.</p>
+  </div>
+</footer>
+</body>
+</html>

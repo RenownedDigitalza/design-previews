@@ -109,7 +109,7 @@ const acts = {
   walker: { frame(v) {
     const h = herd[v.el.dataset.n], c = cast[h.name];
     ground.visible = true;
-    act(c, { yaw: h.yaw, turn: h.yaw * -0.35, p: h.step + walk * c.beat + c.phase, k: h.pace, spring: 0.8 });
+    act(c, { yaw: h.yaw, turn: h.yaw * -0.35, p: trot + walk * c.beat + c.phase, k: h.pace, spring: 0.8 });
   } },
   peep: { up: 0.1, y: 0.95, half: 1.2, who: ['pink'], auto: ['pink'], frame() {
     const lean = sin(time * 1.5);
@@ -316,7 +316,7 @@ const lay = () => {
     far = max(far, px < sets ? lerp(route.from[0], leave, px / sets) : px > rush ? lerp(hurry, route.to[0], min(1, (px - rush) / (home - rush))) : l);
     return far;
   });
-  const wide = round(min(200, w * 0.2) / STEP);
+  const wide = round(min(240, w * 0.4) / STEP);
   ahead = plan.map((_, i) => {
     const n = min(wide, i, plan.length - 1 - i);
     let sum = 0;
@@ -353,18 +353,21 @@ const plant = (w, W, roof, base) => {
   }));
 };
 
-const spot = (l) => spots[clamp(round(l / STEP), 0, spots.length - 1)];
-const goal = () => ahead[clamp(round((calm ? 0 : scrollY) / STEP), 0, ahead.length - 1)];
+const along = (list, l, mix) => { const s = clamp(l / STEP, 0, list.length - 1), i = floor(s); return mix(list[i], list[min(i + 1, list.length - 1)], s - i); };
+const spot = (l) => along(spots, l, (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]);
+const goal = () => along(ahead, calm ? 0 : scrollY, lerp);
 const heading = (l) => { const [ax, ay] = spot(l + 14), [cx, cy] = spot(l - 14); return atan2(ax - cx, max(0.1, ay - cy)); };
 
-let at = 0, speed = 0;
+let at = 0, speed = 0, pull = 0, trot = 0;
 const follow = (gap) => {
   const before = at, aim = goal();
-  at += (aim - at) * (1 - exp(-gap / 0.08));
-  if (abs(aim - at) < 1) at = aim;
+  at += (aim - at) * (1 - exp(-gap / 0.1));
+  if (abs(aim - at) < 0.2) at = aim;
   const moved = at - before;
-  speed = lerp(speed, moved / gap > 15 ? 1 : 0, 1 - exp(-gap / 0.06));
   const { from, to, unit } = route, home = 1 - smoothstep(at, from[0], from[0] + 260), done = smoothstep(at, to[0] - 320, to[0]);
+  pull = lerp(pull, max(0, moved) / gap, 1 - exp(-gap / 0.12));
+  speed = lerp(speed, smoothstep(moved / gap, 4, 60), 1 - exp(-gap / 0.1));
+  trot += gap * 11 * (1 - exp(-pull / unit * 0.29));
   walkers.forEach((v, i) => {
     const h = herd[i], c = cast[h.name];
     const behind = lerp(lerp(i * unit * 1.75, from[0] - from[i], home), to[0] - to[i], done), l = at - behind, [x, y] = spot(l);
@@ -372,7 +375,6 @@ const follow = (gap) => {
     stand(v, lerp(0.42, 0.13, flat));
     const facing = lerp(lerp(heading(l) * 0.68, 0.6 - c.x * 0.085, home), c.x * -0.09, done);
     h.yaw += (facing - h.yaw) * (1 - exp(-gap / 0.1));
-    h.step = l / unit * 3.2;
     h.pace = max(speed, stride);
     h.x = x + arrival(i) * unit * scale;
     h.y = y;
@@ -383,12 +385,12 @@ const follow = (gap) => {
   for (const { el, top } of movers) el.classList.toggle('clear', calm || herd[0].y > top - 170);
 };
 
-let last = 0, slow = 0, frames = 0, nextHop = 0;
+let last = 0, slow = 0, frames = 0, turnOf = 0, redraw = false, nextHop = 0;
 const loop = (now) => {
   const gap = min((now - last) / 1000, 0.05) || 0.016;
   if (time > doors + 3 && ++frames > 60) {
     slow = slow * 0.95 + (now - last) * 0.05;
-    if (slow > 30 && sharp > 1.5) { sharp = max(1.5, sharp - 0.25); slow = frames = 0; measure(); }
+    if (slow > 30 && sharp > 1.5) { sharp = max(1.5, sharp - 0.25); slow = frames = 0; measure(); redraw = true; }
   }
   last = now;
   time += gap;
@@ -419,7 +421,10 @@ const loop = (now) => {
     nextHop = time + 1.6 + Math.random() * 1.6;
   }
   const busy = speed > 0.02 || stride > 0;
-  live.forEach((v, i) => { if (v === start || (v.name === 'walker' && busy) || (frames + i) % 2) shoot(v); });
+  const swift = gap < 0.012;
+  turnOf++;
+  live.forEach((v, i) => { if (redraw || (!swift && (v === start || (v.name === 'walker' && busy))) || (turnOf + i) % 2) shoot(v); });
+  redraw = false;
   requestAnimationFrame(loop);
 };
 const pose = () => { time = 5; stride = 0; at = goal(); follow(1); views.filter((v) => v.on).forEach(shoot); };
