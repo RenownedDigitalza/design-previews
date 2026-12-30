@@ -328,7 +328,7 @@ const lay = () => {
 };
 
 const plant = (w, W, roof, base) => {
-  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .stop, .steps, .scene, .day li, .photos, .peek, .more, .ticks, .map, .leads, .team, .swipe, .trio')].map((el) => {
+  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .told, .stop, .steps, .scene, .day li, .photos, .peek, .more, .ticks, .map, .leads, .team, .swipe, .trio')].map((el) => {
     const r = el.getBoundingClientRect(), pad = el.matches('canvas') ? r.width * -0.1 : 10;
     return [r.left - box.left - pad, r.top - box.top - 10, r.right - box.left + pad, r.bottom - box.top + 10];
   });

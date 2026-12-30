@@ -17,7 +17,7 @@
 <link rel="modulepreload" href="models.js">
 <link rel="preload" as="image" href="media/lambs.webp" fetchpriority="high">
 <script type="module">
-if (document.referrer.includes('/gallery.html')) document.documentElement.classList.add('back');
+if (/\/(gallery|book|questions)\.html/.test(document.referrer)) document.documentElement.classList.add('back');
 const lambs = new Image();
 lambs.src = 'media/lambs.webp';
 window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita One"')]).then(() => { document.querySelector('.intro').classList.add('play'); return performance.now(); });
@@ -30,11 +30,11 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 <header>
   <div class="wrap">
     <a class="logo" href="#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My Lambs<small>Nursery School</small></span></a>
-    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a></nav>
-    <a class="btn main" href="#visit">Book a visit</a>
+    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="questions.html">Questions</a></nav>
+    <a class="btn main" href="book.html">Book a visit</a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="#visit">Book a visit</a></nav>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="questions.html">Questions</a><a href="book.html">Book a visit</a></nav>
 </header>
 
 <main id="main">
@@ -47,7 +47,7 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   </div>
   <div class="say">
     <p>A place where your little one is known by name, kept safe and loved.</p>
-    <a class="btn main" href="#visit">Book a visit</a>
+    <a class="btn main" href="book.html">Book a visit</a>
   </div>
   <canvas class="stage" data-act="hero" role="img" aria-label="Four children walking along a paved path with three little lambs"></canvas>
 </div>
@@ -66,25 +66,48 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 </ul>
 </div></div>
 
+<section class="turn" id="safe">
+  <div class="wrap"><div data-side="l">
+    <h2>Safe hands, all day</h2>
+    <div class="row care">
+      <div class="peek"><canvas class="up" data-act="up" aria-hidden="true"></canvas><img src="media/photos/story.webp" alt="A teacher reading a story to a group of children" width="860" height="560" loading="lazy"><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div>
+      <ul class="ticks"><li>Registered centre</li><li>First-aid trained</li><li>Approved pick-ups only</li><li>Fresh, healthy meals</li></ul>
+    </div>
+  </div></div>
+</section>
+
 <section class="turn" id="classes">
   <div class="wrap">
-    <div class="head right" data-side="l" data-way="30"><h2>Follow the lambs to your class</h2></div>
+    <div class="head" data-side="r" data-way="70"><h2>Follow the lambs to your class</h2></div>
     <div class="stops">
-      <article class="stop" data-side="r" data-way="76">
-        <div class="aside"><canvas class="peep" data-act="peep" aria-hidden="true"></canvas>
-        <div class="card rose"><img src="media/photos/blocks.webp" alt="A boy building with wooden blocks" width="760" height="400" loading="lazy"><span class="age">Grade RRR</span><h3>Little explorers</h3><p>Colours, counting, songs and making friends.</p><span class="fee">From R0,000 a month</span></div></div>
+      <article class="stop" data-side="l" data-way="24">
+        <div class="card rose"><img src="media/photos/blocks.webp" alt="A boy building with wooden blocks" width="760" height="400" loading="lazy"><span class="age">Grade RRR</span><h3>Little explorers</h3><p>Colours, counting, songs and making friends.</p><span class="fee">From R0,000 a month</span></div>
       </article>
-      <article class="stop turn" data-side="l" data-way="23">
-        <div class="card sky"><img src="media/photos/paint.webp" alt="Three girls painting at a table" width="760" height="400" loading="lazy"><span class="age">Grade RR</span><h3>Growing in confidence</h3><p>Stories, first letters and numbers, and getting ready for Grade R.</p><span class="fee">From R0,000 a month</span></div>
+      <article class="stop turn" data-side="r" data-way="77">
+        <div class="aside"><canvas class="peep" data-act="peep" aria-hidden="true"></canvas>
+        <div class="card sky"><img src="media/photos/paint.webp" alt="Three girls painting at a table" width="760" height="400" loading="lazy"><span class="age">Grade RR</span><h3>Growing in confidence</h3><p>Stories, first letters and numbers, and getting ready for Grade R.</p><span class="fee">From R0,000 a month</span></div></div>
       </article>
     </div>
   </div>
 </section>
 
+<section class="turn" id="life">
+  <div class="wrap"><div data-side="l">
+    <div class="head"><h2>Life at our school</h2></div>
+    <div class="photos few">
+      <img class="big" src="media/photos/play.webp" alt="Children playing on the classroom floor" width="820" height="620" loading="lazy">
+      <img class="long" src="media/photos/hello.webp" alt="A girl waving a painted hand beside her teacher" width="480" height="700" loading="lazy">
+      <img src="media/photos/drum.webp" alt="A little girl holding a wooden toy" width="480" height="400" loading="lazy">
+      <img src="media/photos/snack.webp" alt="Children sharing a snack at a round table" width="760" height="380" loading="lazy">
+    </div>
+    <a class="more" href="gallery.html"><span><i></i><i></i><i></i></span>See all the photos</a>
+  </div></div>
+</section>
+
 <section class="turn" id="join">
   <div class="wrap"><div data-side="r">
     <div class="row"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
-    <ol class="steps"><li><h3>Book a visit</h3></li><li><h3>Fill in the form</h3></li><li><h3>Settle in</h3></li></ol>
+    <ol class="steps"><li><h3>Book a visit</h3></li><li><h3>Enrol your child</h3></li><li><h3>Settle in</h3></li></ol>
   </div></div>
 </section>
 
@@ -100,33 +123,15 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   </div>
 </section>
 
-<section class="turn" id="life">
-  <div class="wrap"><div data-side="r">
-    <div class="head"><h2>Life at our school</h2></div>
-    <div class="photos few">
-      <img class="big" src="media/photos/play.webp" alt="Children playing on the classroom floor" width="820" height="620" loading="lazy">
-      <img class="long" src="media/photos/hello.webp" alt="A girl waving a painted hand beside her teacher" width="480" height="700" loading="lazy">
-      <img src="media/photos/drum.webp" alt="A little girl holding a wooden toy" width="480" height="400" loading="lazy">
-      <img src="media/photos/snack.webp" alt="Children sharing a snack at a round table" width="760" height="380" loading="lazy">
-    </div>
-    <a class="more" href="gallery.html"><span><i></i><i></i><i></i></span>See all the photos</a>
-  </div></div>
-</section>
-
 <section class="turn" id="faith">
   <div class="wrap">
-    <div class="row" data-side="l"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas></div>
+    <div class="row faith" data-side="r"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas>
+    <div class="told">
+      <p>Our name comes from what Jesus asked Peter to do: “Feed my lambs” (John 21:15).</p>
+      <p>Mornings start with prayer and songs. At story time your child will meet Noah, David, and the shepherd who went back for one lost lamb. Then we practise what we heard: sharing, saying sorry, sitting with a friend who’s sad.</p>
+      <p><strong>We want every child to go home knowing two things: God loves me, and so do my teachers.</strong></p>
+    </div></div>
   </div>
-</section>
-
-<section class="turn" id="safe">
-  <div class="wrap"><div data-side="r">
-    <h2>Safe hands, all day</h2>
-    <div class="row care">
-      <div class="peek"><canvas class="up" data-act="up" aria-hidden="true"></canvas><img src="media/photos/story.webp" alt="A teacher reading a story to a group of children" width="860" height="560" loading="lazy"><canvas class="grip" data-act="grip" aria-hidden="true"></canvas></div>
-      <ul class="ticks"><li>Registered centre</li><li>First-aid trained</li><li>Approved pick-ups only</li><li>Fresh, healthy meals</li></ul>
-    </div>
-  </div></div>
 </section>
 
 <section class="turn" id="staff">
@@ -173,9 +178,10 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
       <canvas class="trio" data-act="finale" role="img" aria-label="The four children waving hello as the lambs arrive"></canvas>
       <div>
         <h2>Come and meet us</h2>
-        <p>WhatsApp us your child’s age and a morning that suits you, and we’ll confirm your visit.</p>
+        <p>Tell us about your child and when you’d like to come. We’ll confirm your visit on WhatsApp.</p>
         <div class="ctas">
-          <a class="btn main" href="https://wa.me/27786200878?text=Hi%2C%20I%27d%20like%20to%20book%20a%20visit%20to%20Feed%20My%20Lambs." target="_blank" rel="noopener">WhatsApp to book</a>
+          <a class="btn main" href="book.html">Book a visit</a>
+          <a class="btn" href="questions.html">Questions parents ask</a>
           <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=2%20Sering%20Street%2C%20Die%20Heuwel%2C%20Emalahleni" target="_blank" rel="noopener">Get directions</a>
         </div>
       </div>

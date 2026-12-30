@@ -19,11 +19,11 @@
 <header>
   <div class="wrap">
     <a class="logo" href="index.html#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My Lambs<small>Nursery School</small></span></a>
-    <nav class="links" aria-label="Main"><a href="index.html#classes">Classes</a><a href="index.html#join">Joining</a><a href="index.html#day">Our day</a><a href="gallery.html">Gallery</a><a href="index.html#staff">Teachers</a><a href="index.html#map">Find us</a></nav>
+    <nav class="links" aria-label="Main"><a href="index.html#classes">Classes</a><a href="index.html#join">Joining</a><a href="index.html#day">Our day</a><a href="gallery.html">Gallery</a><a href="index.html#staff">Teachers</a><a href="index.html#map">Find us</a><a href="questions.html">Questions</a></nav>
     <a class="btn main" href="book.html" aria-current="page">Book a visit</a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-  <nav class="menu" id="menu" popover aria-label="Menu"><a href="index.html#classes">Classes</a><a href="index.html#join">Joining</a><a href="index.html#day">Our day</a><a href="gallery.html">Gallery</a><a href="index.html#staff">Teachers</a><a href="index.html#map">Find us</a><a href="book.html" aria-current="page">Book a visit</a></nav>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="index.html#classes">Classes</a><a href="index.html#join">Joining</a><a href="index.html#day">Our day</a><a href="gallery.html">Gallery</a><a href="index.html#staff">Teachers</a><a href="index.html#map">Find us</a><a href="questions.html">Questions</a><a href="book.html" aria-current="page">Book a visit</a></nav>
 </header>
 <main id="main">
 <div class="hello">
@@ -52,7 +52,7 @@
       </div>
       <div class="ask">
         <label for="begin">Starting</label>
-        <div class="chips"><button type="button">January 2027</button><button type="button">Later in 2027</button><button type="button">As soon as possible</button></div>
+        <div class="chips"><button type="button">Later in 2027</button><button type="button">As soon as possible</button></div>
         <input id="begin" name="begin" type="text" maxlength="120" autocomplete="off" placeholder="Or type a month" required>
       </div>
       <button class="btn main" type="button" data-go="1">Next</button>
@@ -69,9 +69,9 @@
         <input id="when" name="when" type="text" maxlength="120" autocomplete="off" placeholder="Or type a day and time" required>
       </div>
       <div class="ask">
-        <label for="note">Anything you’d like to ask? <small>Optional</small></label>
-        <div class="chips"><button type="button">Fees</button><button type="button">Meals</button><button type="button">Hours</button><button type="button">What to bring</button></div>
-        <input id="note" name="note" type="text" maxlength="120" autocomplete="off" placeholder="Or type a question">
+        <label for="note">Any other questions? <small>Optional</small></label>
+        <p>Fees, meals, hours and what to bring are all on our <a href="questions.html">questions page</a>. Please check there first, it’s quicker than waiting for a reply.</p>
+        <input id="note" name="note" type="text" maxlength="120" autocomplete="off" placeholder="Type your question">
       </div>
       <div class="ctas"><button class="btn" type="button" data-go="0">Back</button><button class="btn main" type="submit">Send on WhatsApp</button></div>
     </fieldset>

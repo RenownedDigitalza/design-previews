@@ -105,6 +105,11 @@ section.turn { padding-top: var(--turn); }
 .scene { display: block; width: 100%; height: 400px; margin-top: -80px; }
 .head p { margin-top: 14px; color: var(--muted); font-size: 19px; }
 
+.told { display: grid; gap: 14px; max-width: 560px; }
+.faith .scene { grid-area: 1 / 2 / span 2; align-self: center; }
+.told p { margin: 0; color: var(--navy); }
+.told strong { font: 600 21px/1.35 var(--head); }
+
 .stops { display: grid; gap: var(--turn); margin-top: var(--turn); }
 .stop { position: relative; isolation: isolate; width: min(600px, 100% - var(--give)); view-timeline: --stop block; }
 .stop[data-side="l"] { justify-self: end; }
@@ -238,10 +243,22 @@ footer strong { font: 400 22px var(--big); }
 .road li { flex: 1; height: 14px; border-radius: 9px; background: #efe3cb; }
 .road .on { background: var(--teal); }
 
+.ask p { margin-bottom: 12px; }
+.answers { max-width: 760px; margin: 34px auto 0; }
+.answers details { border-bottom: 3px solid #efe3cb; }
+.answers summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 16px 0; font: 600 22px/1.25 var(--head); cursor: pointer; list-style: none; user-select: none; }
+.answers summary::-webkit-details-marker { display: none; }
+.answers summary::after { content: ""; flex: none; width: 16px; height: 16px; margin-right: 6px; border: solid var(--navy); border-width: 0 4px 4px 0; border-radius: 3px; rotate: 45deg; translate: 0 -4px; transition: rotate .2s; }
+.answers [open] summary::after { rotate: 225deg; translate: 0 4px; }
+.answers p { padding: 0 40px 22px 0; font-size: 19px; }
+.asked .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 44px 0 90px; }
+
 @media (min-width: 701px) { .peek { translate: 0; } }
-@media (max-width: 1000px) {
+@media (max-width: 1140px) {
   .links, header .btn { display: none; }
   .burger { display: block; }
+}
+@media (max-width: 1000px) {
   .photos { grid-template-columns: repeat(2, 1fr); }
   .scene { height: 336px; margin-top: -66px; }
 }
@@ -285,9 +302,13 @@ footer strong { font: 400 22px var(--big); }
   .photos { grid-auto-rows: 92px; margin-top: 24px; gap: 10px; --r: 20px; }
   .more { font-size: 20px; padding-inline: 28px; white-space: nowrap; }
   .album .photos { grid-auto-rows: 118px; }
-  .book .hello { padding-top: 22px; }
-  .book .line { margin-top: 14px; }
-  .book .line i { width: 72px; }
+  .asked .ctas { margin: 32px 0 60px; }
+  .asked .btn { width: 100%; }
+  .told strong { font-size: 19px; }
+  .faith .scene { grid-area: auto; margin-top: -30px; }
+  :is(.book, .asked) .hello { padding-top: 22px; }
+  :is(.book, .asked) .line { margin-top: 14px; }
+  :is(.book, .asked) .line i { width: 72px; }
   .book form { margin: 24px auto 60px; }
   .book .ctas { grid-template-columns: auto 1fr; }
   .book .ctas .btn { padding-inline: 20px; white-space: nowrap; }
