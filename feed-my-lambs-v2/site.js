@@ -5,6 +5,7 @@ import { small, limb, node, join, wave, makeLamb, makeKid, makePaws, makeTree, m
 const { sin, cos, abs, max, min, PI, atan2, hypot, round, floor, exp } = Math;
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const back = document.documentElement.classList.contains('back');
 const pick = (q) => document.querySelector(q);
 const main = pick('main'), intro = pick('.intro');
 const HALF = Math.tan(THREE.MathUtils.degToRad(11));
@@ -74,7 +75,7 @@ const jump = (u) => {
   return [0, -0.2 * cos(b * PI * 2.5) * (1 - b) ** 2];
 };
 const look = { x: 0, y: 0 };
-let time = 0, walk = 0, flow = 0, stride = calm ? 0 : 1, doors = calm ? -9 : Infinity, hops = {};
+let time = 0, walk = 0, flow = 0, stride = calm ? 0 : 1, doors = calm || back ? -9 : Infinity, hops = {};
 
 const act = (c, { x = 0, y = 0, z = 0, yaw = 0, roll = 0, turn = 0, p = 0, k = 0, size = 1, asleep = false, spring = 1 }) => {
   const [lift, press] = jump((time - (hops[c.name] ?? -9)) / 0.95);
@@ -328,7 +329,7 @@ const lay = () => {
 };
 
 const plant = (w, W, roof, base) => {
-  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .told, .stop, .steps, .scene, .day li, .photos, .peek, .more, .ticks, .map, .leads, .team, .swipe, .trio')].map((el) => {
+  const box = main.getBoundingClientRect(), solid = [...document.querySelectorAll('.rating, .facts li, h2, .head p, .stop, .steps, .scene, .day li, .photos, .peek, .more, .ticks, .map, .leads, .team, .swipe, .trio')].map((el) => {
     const r = el.getBoundingClientRect(), pad = el.matches('canvas') ? r.width * -0.1 : 10;
     return [r.left - box.left - pad, r.top - box.top - 10, r.right - box.left + pad, r.bottom - box.top + 10];
   });
@@ -445,7 +446,7 @@ new ResizeObserver(() => {
   at = goal();
   shoot(start);
   requestAnimationFrame(loop);
-  setTimeout(() => { intro.classList.add('go'); doors = time + 0.15; }, max(0, 1700 - performance.now() + hello));
+  if (!back) setTimeout(() => { intro.classList.add('go'); doors = time + 0.15; }, max(0, 1700 - performance.now() + hello));
 }).observe(main);
 
 addEventListener('pointermove', (e) => { look.x = e.clientX / innerWidth * 2 - 1; look.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });

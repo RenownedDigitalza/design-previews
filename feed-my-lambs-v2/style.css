@@ -105,10 +105,6 @@ section.turn { padding-top: var(--turn); }
 .scene { display: block; width: 100%; height: 400px; margin-top: -80px; }
 .head p { margin-top: 14px; color: var(--muted); font-size: 19px; }
 
-.told { display: grid; gap: 14px; max-width: 560px; }
-.faith .scene { grid-area: 1 / 2 / span 2; align-self: center; }
-.told p { margin: 0; color: var(--navy); }
-.told strong { font: 600 21px/1.35 var(--head); }
 
 .stops { display: grid; gap: var(--turn); margin-top: var(--turn); }
 .stop { position: relative; isolation: isolate; width: min(600px, 100% - var(--give)); view-timeline: --stop block; }
@@ -186,7 +182,8 @@ dialog::backdrop { background: rgb(29 43 79 / .94); }
 .leads, .team { margin: 46px 0 0; padding: 0; list-style: none; }
 .leads { display: flex; gap: 26px 60px; flex-wrap: wrap; }
 .leads p, .team p { color: var(--muted); }
-.team { display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(max(20px, 50vw - 590px) * -1) 0 0; padding-right: 20px; }
+.team { display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 40px 0 0; padding-right: 40px; }
+.team, .swipe { mask: linear-gradient(90deg, #000 calc(100% - 44px), #0000); }
 .team li { scroll-snap-align: start; }
 .team h3 { font-size: 19px; }
 .team .face { width: 124px; height: 124px; background: var(--butter) url(media/lambs.webp) calc(var(--n) * 50%) 60% / 300%; }
@@ -304,8 +301,6 @@ footer strong { font: 400 22px var(--big); }
   .album .photos { grid-auto-rows: 118px; }
   .asked .ctas { margin: 32px 0 60px; }
   .asked .btn { width: 100%; }
-  .told strong { font-size: 19px; }
-  .faith .scene { grid-area: auto; margin-top: -30px; }
   :is(.book, .asked) .hello { padding-top: 22px; }
   :is(.book, .asked) .line { margin-top: 14px; }
   :is(.book, .asked) .line i { width: 72px; }

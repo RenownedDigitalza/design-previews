@@ -16,8 +16,11 @@
 <link rel="modulepreload" href="js/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="models.js">
 <link rel="preload" as="image" href="media/lambs.webp" fetchpriority="high">
+<script>
+if (sessionStorage.getItem('met')) document.documentElement.classList.add('back');
+sessionStorage.setItem('met', 1);
+</script>
 <script type="module">
-if (/\/(gallery|book|questions)\.html/.test(document.referrer)) document.documentElement.classList.add('back');
 const lambs = new Image();
 lambs.src = 'media/lambs.webp';
 window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita One"')]).then(() => { document.querySelector('.intro').classList.add('play'); return performance.now(); });
@@ -30,11 +33,11 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 <header>
   <div class="wrap">
     <a class="logo" href="#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My Lambs<small>Nursery School</small></span></a>
-    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="questions.html">Questions</a></nav>
+    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="#join">Joining</a><a href="questions.html">Questions</a></nav>
     <a class="btn main" href="book.html">Book a visit</a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#join">Joining</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="questions.html">Questions</a><a href="book.html">Book a visit</a></nav>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#map">Find us</a><a href="#join">Joining</a><a href="questions.html">Questions</a><a href="book.html">Book a visit</a></nav>
 </header>
 
 <main id="main">
@@ -104,11 +107,10 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   </div></div>
 </section>
 
-<section class="turn" id="join">
-  <div class="wrap"><div data-side="r">
-    <div class="row"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
-    <ol class="steps"><li><h3>Book a visit</h3></li><li><h3>Enrol your child</h3></li><li><h3>Settle in</h3></li></ol>
-  </div></div>
+<section class="turn" id="faith">
+  <div class="wrap">
+    <div class="row" data-side="r"><div class="head"><h2>Growing in God’s love</h2><p>We’re a Christian school, named after Jesus’ words to Peter: “Feed my lambs” (John 21:15). We teach our children to pray, be kind and forgive, and we live by those values too.</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas></div>
+  </div>
 </section>
 
 <section class="turn" id="day">
@@ -123,19 +125,8 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   </div>
 </section>
 
-<section class="turn" id="faith">
-  <div class="wrap">
-    <div class="row faith" data-side="r"><div class="head"><h2>Growing in God’s love</h2><p>“Let the little children come to me.” Mark 10:14</p></div><canvas class="scene" data-act="pray" role="img" aria-label="Jesus with a praying girl and a little pink lamb, a wooden cross behind them"></canvas>
-    <div class="told">
-      <p>Our name comes from what Jesus asked Peter to do: “Feed my lambs” (John 21:15).</p>
-      <p>Mornings start with prayer and songs. At story time your child will meet Noah, David, and the shepherd who went back for one lost lamb. Then we practise what we heard: sharing, saying sorry, sitting with a friend who’s sad.</p>
-      <p><strong>We want every child to go home knowing two things: God loves me, and so do my teachers.</strong></p>
-    </div></div>
-  </div>
-</section>
-
 <section class="turn" id="staff">
-  <div class="wrap"><div data-side="l">
+  <div class="wrap"><div data-side="r">
     <h2>Meet the shepherds</h2>
     <ul class="leads">
       <li><span class="face">S</span><h3>Ma’am Seipati</h3><p>Founder</p></li>
@@ -155,20 +146,27 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 </section>
 
 <section class="turn" id="map">
-  <div class="wrap"><div data-side="r">
+  <div class="wrap"><div data-side="l">
     <div class="head"><h2>Find us in Die Heuwel</h2></div>
     <iframe class="map" src="https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&amp;output=embed" title="Google map showing 2 Sering Street, Die Heuwel" loading="lazy"></iframe>
   </div></div>
 </section>
 
 <section class="turn" id="reviews">
-  <div class="wrap"><div data-side="l">
-    <div class="head right"><h2>What parents say</h2></div>
+  <div class="wrap"><div data-side="r">
+    <div class="head"><h2>What parents say</h2></div>
     <ul class="swipe">
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
     </ul>
+  </div></div>
+</section>
+
+<section class="turn" id="join">
+  <div class="wrap"><div data-side="l">
+    <div class="row"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
+    <ol class="steps"><li><h3>Book a visit</h3></li><li><h3>Enrol your child</h3></li><li><h3>Settle in</h3></li></ol>
   </div></div>
 </section>
 
