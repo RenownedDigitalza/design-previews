@@ -1,7 +1,7 @@
-const CACHE = 'lantern-1';
+const CACHE = 'lantern-2';
 const MAX = 60;
 const BASE = new URL('./', self.location).pathname;
-const SHELL = ['./', 'core.css', 'core.js', 'school.js', 'start.js', 'family.js', 'staff.js', 'img/crest.svg'];
+const SHELL = ['./', 'core.css', 'core.js', 'school.js', 'start.js', 'family.js', 'staff.js', 'img/crest.svg', 'vendor/jsqr.js', 'vendor/qr.js'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.search || !url.pathname.startsWith(BASE)) return;
   const path = url.pathname.slice(BASE.length);
-  if (path && !/^(img\/)?[\w-]+\.(js|css|svg|webp)$/.test(path)) return;
+  if (path && !/^((img|vendor)\/)?[\w-]+\.(js|css|svg|webp)$/.test(path)) return;
   e.respondWith(fetch(e.request).then((res) => {
     if (res.status === 200) e.waitUntil(keep(e.request, res.clone()));
     return res;

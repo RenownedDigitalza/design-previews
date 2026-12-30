@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>Get Lantern Pre-school</title>
+<link rel="manifest" href="../app.webmanifest">
+<link rel="icon" href="../icon/192.png">
+<link rel="apple-touch-icon" href="../icon/180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#fff;color:#121214;font:17px/1.5 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:max(40px,env(safe-area-inset-top)) 24px 0;display:grid;gap:44px;justify-items:center;text-align:center}
+.app{width:92px;height:92px;border-radius:22px;display:block;margin:0 auto 20px}
+h1{margin:0;font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.sub{margin:8px 0 0;color:#5b645f}
+.do{margin-top:28px;display:grid;gap:10px;justify-items:center}
+.btn{appearance:none;border:0;width:min(300px,100%);min-height:56px;border-radius:16px;font:inherit;font-weight:500;display:grid;place-items:center;text-decoration:none;cursor:pointer}
+.pri{background:#0a6b4e;color:#fff}
+.pri:active{background:#085a41}
+.quiet{color:#075a41;min-height:48px}
+.btn:focus-visible{outline:3px solid #0a6b4e;outline-offset:3px}
+[hidden]{display:none!important}
+ol{list-style:none;margin:0;padding:0;width:min(300px,100%);text-align:left;border:1px solid rgba(18,24,20,.15);border-radius:18px}
+li{display:flex;align-items:center;gap:14px;padding:14px 16px}
+li+li{border-top:1px solid rgba(18,24,20,.09)}
+li svg{width:26px;height:26px;flex:none;fill:none;stroke:#0a6b4e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+li b{font-weight:600}
+.phone{width:min(300px,78vw);border:9px solid #121214;border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.12);line-height:0}
+.phone img{width:100%;height:auto}
+@media(min-width:800px){main{grid-template-columns:1fr auto;align-items:center;min-height:100dvh;padding-bottom:40px;text-align:left}.app{margin-left:0}.do{justify-items:start}h1{font-size:56px}.quiet{text-align:center}.phone{border-bottom:9px solid #121214;border-radius:44px}}
+</style>
+</head>
+<body>
+<main>
+<div>
+<img class="app" src="../icon/192.png" width="92" height="92" alt="">
+<h1>Lantern Pre-school</h1>
+<p class="sub">Your school on your phone</p>
+<div class="do">
+<button class="btn pri" id="add" hidden>Install</button>
+<ol id="ios" hidden>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 6.500 12 3l4 3.500M8 10H6v11h12V10h-2"/></svg><span>Tap <b>Share</b></span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span>Tap <b>Add to Home Screen</b></span></li>
+</ol>
+<ol id="other" hidden>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v.01M12 12v.01M12 18.500v.01" stroke-width="3"/></svg><span>Open the <b>Chrome menu</b></span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span>Tap <b>Add to Home screen</b></span></li>
+</ol>
+<p id="done" role="status" hidden>Installed. Look for Pre-school on your home screen.</p>
+<a class="btn quiet" href="../">Open in the browser</a>
+</div>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const show = (id) => ['add', 'ios', 'other', 'done'].forEach((x) => { $(x).hidden = x !== id; });
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+let ask;
+show(ios ? 'ios' : 'other');
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; show('add'); });
+addEventListener('appinstalled', () => show('done'));
+$('add').onclick = async () => {
+  const e = ask;
+  if (!e) return;
+  ask = null;
+  await e.prompt();
+  show((await e.userChoice).outcome === 'accepted' ? 'done' : 'other');
+};
+navigator.serviceWorker?.register('../sw.js');
+</script>
+</body>
+</html>

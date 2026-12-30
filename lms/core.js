@@ -81,7 +81,8 @@ const fdate=d=>`${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const fday=d=>`${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const ftime=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 const daysBetween=(a,b)=>Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
-const Cloud={url:'https://qlfehqcdbxacweeekvyn.supabase.co',pub:'sb_publishable_LE2NHw_QwihIcgqZCo_YuA_pJ-nMHIq',key:sessionStorage.getItem('lms.key'),dirty:new Set(),
+const ECD=document.documentElement.dataset.lms==='ecd',BOX=ECD?'lantern-ecd.':'lantern.';
+const Cloud={url:'https://qlfehqcdbxacweeekvyn.supabase.co',pub:'sb_publishable_LE2NHw_QwihIcgqZCo_YuA_pJ-nMHIq',key:ECD?null:sessionStorage.getItem('lms.key'),dirty:new Set(),
 async call(o,k=this.key){const r=await fetch(this.url+'/functions/v1/lms',{method:'POST',headers:{authorization:'Bearer '+k,'content-type':'application/json'},body:JSON.stringify(o)});if(!r.ok)throw r.status;return r.json()},
 async google(){const v=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join(''),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));sessionStorage.setItem('lms.v',v);location.href=this.url+'/auth/v1/authorize?'+new URLSearchParams({provider:'google',redirect_to:location.origin+location.pathname,code_challenge:btoa(String.fromCharCode(...new Uint8Array(h))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),code_challenge_method:'s256',prompt:'select_account'})},
 async enter(code){const h={apikey:this.pub,'content-type':'application/json'},v=sessionStorage.getItem('lms.v');sessionStorage.removeItem('lms.v');const r=await fetch(this.url+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:h,body:JSON.stringify({auth_code:code,code_verifier:v})});if(!r.ok)throw r.status;const t=(await r.json()).access_token;try{sessionStorage.setItem('lms.key',(await this.call({do:'signin'},t)).token)}finally{await fetch(this.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{...h,authorization:'Bearer '+t}})}},
@@ -90,7 +91,7 @@ mark(k){if(!this.key)return;this.dirty.add(k);clearTimeout(this.t);this.t=setTim
 async push(){if(this.busy||!this.dirty.size)return;this.busy=true;const l=[...this.dirty].slice(0,20);l.forEach(k=>this.dirty.delete(k));try{await this.call({do:'save',data:Object.fromEntries(l.map(k=>[k,localStorage.getItem(NS+k)]))});this.warn=false}catch(e){if(e===401){this.leave();return}l.forEach(k=>this.dirty.add(k));if(!this.warn){this.warn=true;toast('Not saved yet. Trying again.','alert')}}this.busy=false;if(this.dirty.size)this.t=setTimeout(()=>this.push(),this.warn?5000:0)},
 async out(){while(this.dirty.size&&!this.warn){this.busy||await this.push();await new Promise(r=>setTimeout(r,100))}await this.call({do:'signout'}).catch(()=>{});this.leave()},
 leave(){LS.keys().forEach(k=>localStorage.removeItem(NS+k));sessionStorage.clear();this.dirty.clear();location.replace(location.pathname)}};
-const NS=Cloud.key?'lms.':'lantern.';
+const NS=Cloud.key?'lms.':BOX;
 const LS={get:k=>localStorage.getItem(NS+k),set(k,v){localStorage.setItem(NS+k,v);Cloud.mark(k)},del(k){localStorage.removeItem(NS+k);Cloud.mark(k)},keys:()=>Object.keys(localStorage).filter(k=>k.startsWith(NS)).map(k=>k.slice(NS.length))};
 addEventListener('beforeunload',e=>{if(Cloud.dirty.size||Cloud.busy)e.preventDefault()});
 const store={look:false,off:false,held(){if(this.look&&!this.off){this.off=true;setTimeout(()=>{this.off=false;App.render();if(!$('.toast'))toast('')})}return this.look},get(k,d){try{const v=LS.get(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(this.held())return;try{LS.set(k,JSON.stringify(v))}catch(e){}}};
@@ -151,7 +152,7 @@ const squash=async(f,max=2000,q=.82)=>{const b=await createImageBitmap(f).catch(
 const dataUrl=b=>new Promise(k=>{const r=new FileReader();r.onload=()=>k(r.result);r.readAsDataURL(b)});
 const FILECAP=50e6;
 const Files={
-db:()=>new Promise((ok,no)=>{const r=indexedDB.open('lantern-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+db:()=>new Promise((ok,no)=>{const r=indexedDB.open(ECD?'lantern-ecd-files':'lantern-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
 async run(mode,fn){const db=await this.db();try{return await new Promise((ok,no)=>{const t=db.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
 async put(f,mb=20){const n=f.name;if(/^image\//.test(f.type))f=(await squash(f))?.blob||f;if(f.size>mb*1e6){toast(`Files up to ${mb} MB`,'alert');return null}if(!Cloud.key&&await this.used()+f.size>FILECAP){toast('The demo is full. Remove some files first.','alert');return null}const id=(Cloud.key?'f':'d')+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await this.run('readwrite',s=>s.put(f,id))}catch(e){toast('This device has no space for that file','alert');return null}return{id,n:f.name||n.replace(/\.\w+$/,''),t:f.type,kb:Math.max(1,Math.round(f.size/1024))}},
 wipe(){return this.run('readwrite',s=>s.clear())},

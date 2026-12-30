@@ -158,7 +158,7 @@ const GN=g=>+g===-2?'RRR':+g===-1?'RR':+g===0?'R':String(g);
 const gOf=c=>{const m=/^(RRR(?=[A-Z])|RR(?=[A-Z])|R|\d+)/.exec(c||'');return m?m[1]==='RRR'?-2:m[1]==='RR'?-1:m[1]==='R'?0:+m[1]:NaN};
 const byCls=(a,b)=>gOf(a)-gOf(b)||a.localeCompare(b);
 const clsAll=()=>Object.keys(CLASSES).sort(byCls);
-const ALLG=Array.from({length:15},(_,i)=>i-2);
+const ALLG=ECD?[-2,-1]:Array.from({length:13},(_,i)=>i);
 const isEcd=c=>gOf(c)<0;
 const SUBJ={'English Home Language':['English HL','#735eb1','eng'],'Afrikaans First Additional':['Afrikaans FAL','#925135','afr'],'Mathematics':['','#3e60ab','mat'],'Life Skills':['','#84333d','art'],'Natural Sciences and Technology':['Science and Tech','#226775','nat'],'Social Sciences':['','#2e6b47','geo'],'Natural Sciences':['','#226775','nat'],'Technology':['','#424c59','tec'],'Economic and Management Sciences':['EMS','#7a6a2f','acc'],'Life Orientation':['','#2e6b47','lif'],'Creative Arts':['','#84333d','art'],'Mathematical Literacy':['Maths Lit','#3e60ab','mat'],'Physical Sciences':['','#226775','phy'],'Life Sciences':['','#2e6b47','lif'],'Accounting':['','#7a6a2f','acc'],'Business Studies':['','#424c59','acc'],'Economics':['','#7a6a2f','acc'],'Geography':['','#925135','geo'],'History':['','#735eb1','geo'],'Computer Applications Technology':['CAT','#424c59','tec'],'Tourism':['','#226775','geo'],'Consumer Studies':['','#925135','art'],'Visual Arts':['','#84333d','art']};
 const CORE=['English Home Language','Afrikaans First Additional','Mathematics'];
@@ -395,15 +395,15 @@ const refCode=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 const dueCode=d=>d.ref||refCode(d.t.split(' ')[0]);
 const partsFor=(sums,code)=>Object.entries(sums).map(([k,v])=>[k,v,payT(k).a,code||payT(k).r]);
 const payRef=(r,name)=>r.parts.map(x=>x[3]+'-'+refCode(name)).join(', ');
-const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['up','Moving learners up a grade'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
+const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['up','Moving learners up a grade'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['held','Held messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['gate','Gate scanning'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['staff','Staff and roles'],['school','School details']];
 const REACH=['classes','learners','subjects','marks','up','plan','news','talk','gallery','forms','access','reports'];
 const LEVELS=[['','Off'],['own','Own'],['dept','Department'],['all','School']];
 const DEPTS=['Languages','Maths and science','Arts and technology','Sport','Foundation phase','Intermediate phase'];
 const upto=(v,...l)=>Object.fromEntries(l.map(p=>[p,REACH.includes(p)?v:'all']));
 const ROLES={principal:{n:'Principal',p:upto('all',...PERMS.map(x=>x[0]))},
 hod:{n:'Head of department',p:upto('dept','classes','learners','subjects','marks','up','plan','news','talk','gallery','extra','access','auto','reports')},
-teacher:{n:'Teacher',p:upto('own','classes','learners','subjects','marks','up','plan','news','talk','gallery','forms','extra','access','reports')},
-office:{n:'Office',p:upto('all','classes','learners','private','plan','news','talk','gallery','forms','extra')},
+teacher:{n:'Teacher',p:upto('own','classes','learners','subjects','marks','up','plan','news','talk','gallery','forms','gate','extra','access','reports')},
+office:{n:'Office',p:upto('all','classes','learners','private','plan','news','talk','gallery','forms','gate','extra')},
 finance:{n:'Finance',p:upto('all','pay','accounts','orders','talk')},
 shop:{n:'Shop and cafe',p:upto('all','shop','orders')},
 coach:{n:'Sport and culture',p:upto('own','learners','plan','news','gallery','forms','talk')}};
@@ -471,7 +471,7 @@ const formDone=(f,n)=>kidOf(n)?!!store.get('forms',{})[f.id]:hash(n+f.id)%100<(f
 const doubles=(d,t)=>t.type==='test'&&d.exams.some(e=>e[0]===t.c&&e[5]==='test'&&sameD(e[1],t.due));
 const exKind=e=>e[5]==='test'?'test':'exam';
 const regKey=(d,c)=>d+'-'+c;
-const regDone=(d,c)=>REG.done?.[regKey(d,c)]||(d<TERMDAYS-1||!['11B','10B','9D'].includes(c)?{by:CLASSES[c].teacher,at:new Date(schoolDay(d).getTime()+(7*60+46+hash(c+d)%14)*6e4)}:null);
+const regDone=(d,c)=>REG.done?.[regKey(d,c)]||(d<TERMDAYS-1||!isEcd(c)&&!['11B','10B','9D'].includes(c)?{by:CLASSES[c].teacher,at:new Date(schoolDay(d).getTime()+(7*60+46+hash(c+d)%14)*6e4)}:null);
 const TERMDAYS=20;
 const schoolDay=i=>{const d=new Date(NOW);d.setHours(0,0,0,0);for(let n=TERMDAYS-1-i;n>0;){d.setDate(d.getDate()-1);if(d.getDay()%6)n--}return d};
 const attOf=k=>Math.floor((TERMDAYS-k.abs.length)/TERMDAYS*100);
@@ -486,9 +486,10 @@ const LASTDAY=TERMDAYS-1,hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d
 const didOf=(c,d,t)=>CLASSES[c].did?.[d]?.[t]??DID0[t]?.[(d+(gOf(c)<-1?0:2))%5]??'';
 const MEALS=['Everything','Some','Nothing'],MOODS=['Happy','Quiet','Tired','Tearful'];
 const DAYLOG={'Neo Dlamini':{19:{in:'07:25',inBy:'Naledi Dlamini',mood:'Happy',meals:{Breakfast:'Everything'},note:'Neo went straight to the blocks this morning.'},18:{in:'07:20',inBy:'Naledi Dlamini',mood:'Happy',meals:{Breakfast:'Everything',Snack:'Everything',Lunch:'Some'},nap:['12:40','13:50'],out:'14:35',outBy:'Themba Dlamini',note:'Neo built a tall tower and shared the blocks with a friend.',pics:['play']}}};
-const logOf=(n,d)=>{const x=DAYLOG[n]?.[d];if(x)return x;const h=hash(n+'day'+d),c=clsOf(n),two=v=>String(v).padStart(2,'0'),pick=i=>MEALS[(h>>i)%7===0?2:(h>>i)%4===0?1:0],by=(h>>3)%3?'Mother':'Father';
+const adultsOf=n=>{const k=kidOf(n),c=k?{home:HOME,pick:store.get('pick',PICK0)}:CLASSES[clsOf(n)].care?.[n];return[...(c?.home?.parents||[]).map(p=>[p.n,p.r,p.p]),...(c?.pick||[]).map(p=>[p[0],p[1]])]};
+const logOf=(n,d)=>{const x=DAYLOG[n]?.[d];if(x)return x;const h=hash(n+'day'+d),c=clsOf(n),two=v=>String(v).padStart(2,'0'),pick=i=>MEALS[(h>>i)%7===0?2:(h>>i)%4===0?1:0],by=adultsOf(n)[(h>>3)%3?0:1]?.[0];
 if(d===LASTDAY)return h%5===0?{}:{in:'07:'+two(5+h%50),inBy:by};
-return{in:'07:'+two(5+h%50),inBy:by,mood:MOODS[(h>>4)%6]||'Happy',meals:Object.fromEntries(planOf(c).filter(p=>p.k==='meal').map((p,i)=>[p.t,pick(i+2)])),nap:['12:'+two(35+h%15),'13:'+two(20+h%35)],out:'14:'+two(30+h%25),outBy:(h>>5)%4?by:'Grandmother'}};
+return{in:'07:'+two(5+h%50),inBy:by,mood:MOODS[(h>>4)%6]||'Happy',meals:Object.fromEntries(planOf(c).filter(p=>p.k==='meal').map((p,i)=>[p.t,pick(i+2)])),nap:['12:'+two(35+h%15),'13:'+two(20+h%35)],out:'14:'+two(30+h%25),outBy:(h>>5)%4?by:adultsOf(n)[2]?.[0]||by}};
 const AREAS=[['Language and Literacy','msg',['Recognises own name','Identifies alphabet letters','Knows letter sounds','Recognises common sight words','Listens attentively during stories','Answers questions about stories','Retells a story in sequence'],['Speaks clearly','Uses complete sentences','Vocabulary development','Follows one-step instructions','Follows two-step instructions'],['Rhyming words','Writes own name','Holds a pencil correctly'],['Draws recognisable pictures','Attempts independent writing']],
 ['Mathematics','layers',['Counts orally','Counts objects accurately','Recognises numbers','Matches numbers to quantities','Identifies shapes','Names shapes','Identifies colours'],['Sorts objects by colour','Sorts by size','Sorts by shape','Understands patterns','Completes patterns','Compares quantities (more or less)'],['Understands same and different','Understands big and small','Understands long and short','Basic measurement concepts'],['Simple addition with objects','Simple subtraction with objects']],
 ['Cognitive Development','compass',['Problem-solving','Memory recall','Concentration'],['Matches pictures','Matches objects','Sequences events'],['Classifies objects','Predicts outcomes','Identifies missing objects'],['Independent thinking']],
@@ -510,15 +511,41 @@ const levelOf=(n,t=TERM)=>eLevel(scoreOf(n,t).pc);
 const cover3=id=>PHOTOS[id]?PHOTOS[id].d:`img/s-${id}.svg`;
 const crest=()=>INFO.crest?PHOTOS[INFO.crest].d:'img/crest.svg';
 const paint=()=>{const r=document.documentElement.style,b=INFO.brand;[['--em',b],['--em-soft',`color-mix(in srgb,${b} 10%,#fff)`],['--em-text',`color-mix(in srgb,${b} 85%,#000)`]].forEach(([k,v])=>b?r.setProperty(k,v):r.removeProperty(k))};
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,scores:PROG},seed:{},
+const only=(l,f)=>{l.splice(0,l.length,...l.filter(f))};
+const PARTS=['subjects','access','extra','up','auto','reports'];
+const OFF=ECD?PARTS:['gate'];
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newCode=()=>{let c;do c=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>ABC[b%32]).join('');while(IDCARDS.off[c]||Object.values(IDCARDS.on).includes(c));return c};
+const sampleCode=n=>{let a=hash(n),b=hash(n+'card');return Array.from({length:12},()=>{a=Math.imul(a^a>>>15,0x2c1b3c6d)+b>>>0;b=Math.imul(b^b>>>13,0x297a2d39)+a>>>0;return ABC[(a^b>>>11)>>>27]}).join('')};
+const IDCARDS={on:{},off:{}};
+{Object.keys(CLASSES).forEach(c=>{if(isEcd(c)!==ECD)delete CLASSES[c]});
+only(KIDS,k=>CLASSES[k.cls]);CLSMAP=null;
+const names=new Set(everyone()),here=o=>Object.keys(o).forEach(n=>{if(!names.has(n))delete o[n]}),kid=id=>KIDS.some(k=>k.id===id);
+only(STAFF,s=>s.r==='teacher'?clsAll().some(c=>CLASSES[c].teacher===s.n||dataOf(c).courses.some(x=>x.lid===s.id)):!ECD||!['hod','coach'].includes(s.r));
+only(FAMILY.awards,x=>kid(x.k)||names.has(x.k));only(FAMILY.albums,x=>names.has(x.who));
+only(ACCESS,x=>names.has(x.n));only(CHOICES,x=>names.has(x.n));only(CHANGES,x=>CLASSES[x.cls]);
+[CARDS,DAYLOG,PROG,TAKE].forEach(here);Object.keys(PACKS).forEach(k=>{if(!kid(k))delete PACKS[k]});
+TEAMS.forEach(t=>only(t.m,n=>names.has(n)));FAMS.forEach(f=>only(f.m,n=>names.has(n)));only(FAMS,f=>f.m.length);
+only(SEEDPAY,r=>r.kid?kid(r.kid):!ECD||r.parts[0][0]==='fees');only(SEEDASK,r=>kid(r.kid));
+only(PERMS,p=>!OFF.includes(p[0]));
+if(ECD){Object.assign(INFO,{name:'Ridgeview Pre-school',full:'Ridgeview Pre-school',hours:'Mon to Fri, 06:30 to 17:00',cardFee:50});
+PERMS.find(p=>p[0]==='plan')[1]='Calendar';delete ROLES.hod;delete ROLES.coach;only(TEAMS,t=>t.kind==='service');
+only(EVENTS,e=>/^(Civvies|Carols|School)/.test(e[1]));EVENTS.push([dt(2026,11,26,10,0),'Year-end concert','Butterfly room','event'],[dt(2026,12,4,12,0),'Progress reports','From the class teacher','event']);EVENTS.sort((a,b)=>a[0]-b[0]);
+only(NEWS,n=>['Enrolment','Fundraiser'].includes(n.cat));NEWS.push({cat:'Event',icon:'star',t:'Year-end concert',by:'Principal',at:dt(2026,10,28,10,0),when:dt(2026,11,26,10,0),x:'Families are welcome.'});NEWS.forEach(n=>{if(n.by==='Learner council')Object.assign(n,{by:'Principal',x:'The money goes to new outdoor toys.',px:'R10 each, under Payments. The money goes to new outdoor toys.'})});
+only(FORMS,f=>['reenrol','transport'].includes(f.id));FORMS[0].x=`Is your child coming back to ${INFO.name} next year?`;
+only(DUES,d=>d.id==='civ');DUES.push({id:'scard',g:'school',icon:'card',t:'Student card',s:'One per child',each:INFO.cardFee,who:'All learners',by:dt(2027,1,14),pc:35});
+Object.keys(SHOP).forEach(k=>{if(!['uniform','stationery'].includes(k))delete SHOP[k]});only(SHOP.stationery,()=>false);only(SHOP.uniform,x=>['School jersey','School bag'].includes(x.n));only(SHOPCATS,c=>['stationery','uniform'].includes(c[0]));only(PAYT,p=>!['gear','cafe','honours'].includes(p.id));
+const MOMS=['Nomvula','Thandi','Anele','Lerato','Priya','Chantel','Busisiwe','Zinhle'],DADS=['Sizwe','Mandla','Johan','Kagiso','Vusi','Riaan','Themba','Lunga'],GRANS=['Gogo Maria','Gogo Esther','Ouma Anna','Gogo Grace','Gogo Ruth'],tel=h=>`0${72+h%12} 555 ${String(1000+h%9000)}`;
+clsAll().forEach(c=>CLASSES[c].mates.forEach(n=>{const h=hash(n+'home'),last=n.split(' ').slice(1).join(' ');Object.assign(careOf(n),{home:{name:last,email:'',parents:[{n:MOMS[h%8]+' '+last,r:'Mother',p:tel(h)},{n:DADS[(h>>3)%8]+' '+last,r:'Father',p:tel(h>>4)}]},pick:[[GRANS[(h>>6)%5]+' '+last,'Grandmother',null]]})}));
+everyone().forEach(n=>{IDCARDS.on[n]=sampleCode(n)})}}
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,scores:PROG,idcards:IDCARDS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
-load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db7.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
+load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db8.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
 KIDS.forEach(k=>Object.defineProperty(k,'data',{configurable:true,get:()=>viewOf(k)}));
 FAMILY.albums.forEach(x=>{if(x.who)x.k=kidsIn(x.who)});[...FORMS,...DUES].forEach(x=>{x.kids=kidsIn(x.who)});
 Object.entries(PHOTOS).forEach(([k,v])=>{IMG[k]={id:k,tall:v.tall,src:()=>v.d,full:()=>v.d}});paint()},
-save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>LS.set('db7.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
-reset(){LS.keys().filter(k=>k.startsWith('db7.')).forEach(k=>LS.del(k));this.load()}};
+save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>LS.set('db8.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
+reset(){LS.keys().filter(k=>k.startsWith('db8.')).forEach(k=>LS.del(k));this.load()}};
 Object.entries(DB.parts).forEach(([k,p])=>{DB.seed[k]=DB.text(p)});
-LS.keys().filter(k=>/^db\d/.test(k)&&!k.startsWith('db7.')).forEach(k=>LS.del(k));
+if(LS.keys().some(k=>/^db\d/.test(k)&&!k.startsWith('db8.')))LS.keys().forEach(k=>LS.del(k));
 DB.load();
