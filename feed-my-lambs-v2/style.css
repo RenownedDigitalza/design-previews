@@ -152,9 +152,9 @@ section.turn { padding-top: var(--turn); }
 .more { position: relative; display: flex; align-items: center; justify-content: center; width: fit-content; min-height: 68px; margin: 104px auto 0; padding: 14px 38px 16px; border-radius: 99px; background: var(--pink); box-shadow: 0 7px 0 #c94a76; font: 600 23px/1.1 var(--head); text-decoration: none; transition: translate .12s, box-shadow .12s; touch-action: manipulation; }
 .more:active { translate: 0 6px; box-shadow: 0 1px 0 #c94a76; }
 .more span { position: absolute; left: 50%; bottom: calc(100% - 9px); display: flex; overflow: hidden; translate: -50% 0; pointer-events: none; }
-.more i, .line i { width: 64px; aspect-ratio: 1; background: url(media/lambs.webp) 0 0 / 300%; }
-:is(.more, .line) i:nth-child(2) { background-position-x: 50%; animation-delay: .18s; }
-:is(.more, .line) i:nth-child(3) { background-position-x: 100%; animation-delay: .36s; }
+:is(.more, .line, .peers) i { width: 64px; aspect-ratio: 1; background: url(media/lambs.webp) 0 0 / 300%; }
+:is(.more, .line, .peers) i:nth-child(2) { background-position-x: 50%; animation-delay: .18s; }
+:is(.more, .line, .peers) i:nth-child(3) { background-position-x: 100%; animation-delay: .36s; }
 
 .back .intro { display: none; }
 .hello { padding-top: 46px; background: var(--yellow) url(media/monogram-yellow.svg) 50% -76px / 220px; text-align: center; }
@@ -173,7 +173,13 @@ dialog::backdrop { background: rgb(29 43 79 / .94); }
 .reel img { flex: none; width: auto; height: auto; max-width: 90vw; max-height: 80svh; min-height: min(56svh, 60vw); object-fit: contain; border-radius: var(--r); scroll-snap-align: center; }
 .shut { position: absolute; right: 18px; top: 18px; width: 52px; height: 52px; padding: 13px; border: 0; border-radius: 50%; background: var(--yellow); color: var(--navy); cursor: pointer; }
 
-.map { display: block; width: 100%; height: 420px; margin-top: 50px; border: 0; border-radius: var(--r); background: var(--sky); }
+.where { padding-top: 60px; }
+.place { position: relative; display: grid; grid-template-columns: 5fr 7fr; padding: 12px; border-radius: 40px; background: var(--sky); }
+.spot { position: relative; z-index: 1; display: grid; align-content: center; justify-items: start; gap: 22px; padding: 44px; }
+.spot::after { content: ""; position: absolute; inset: 0 -11px 0 auto; width: 11px; background: radial-gradient(circle at 0 50%, var(--sky) 10.5px, #0000 11px) 0 0 / 11px 22px round; pointer-events: none; }
+.spot p { font: 600 21px/1.35 var(--head); }
+.map { display: block; width: 100%; height: 480px; border: 0; border-radius: 0 28px 10px 0; background: var(--cream); }
+.peers { position: absolute; left: 60px; bottom: calc(100% - 9px); display: flex; overflow: hidden; pointer-events: none; }
 .swipe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 18px; margin: 50px 0 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
 .swipe li { scroll-snap-align: start; padding-right: 20px; }
 .swipe li::before { content: "“"; display: block; height: 58px; font: 400 120px/1 var(--big); color: var(--pink); }
@@ -188,6 +194,7 @@ dialog::backdrop { background: rgb(29 43 79 / .94); }
 .team li { scroll-snap-align: start; }
 .team h3 { font-size: 19px; }
 .team .face { width: 124px; height: 124px; background: var(--butter) url(media/lambs.webp) calc(var(--n) * 50%) 60% / 300%; }
+#reviews { padding-bottom: 90px; }
 #reviews .swipe p { min-height: 60px; font-size: 21px; }
 
 
@@ -207,7 +214,7 @@ footer strong { font: 400 22px var(--big); }
 
 @media (prefers-reduced-motion: no-preference) {
   .line i { animation: pop .75s both; }
-  .more i { animation: peekaboo 3.2s ease-in-out infinite; }
+  .more i, .peers i { animation: peekaboo 3.2s ease-in-out infinite; }
   @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
     .peep, .up, .grip { animation: linear both; animation-timeline: --stop; animation-range: cover 24% cover 46%; }
     .peep { animation-name: peep; animation-range: cover 34% cover 50%; }
@@ -278,8 +285,15 @@ footer strong { font: 400 22px var(--big); }
   .swipe { grid-auto-columns: 86%; }
   .rating { justify-content: flex-start; font-size: 14px; gap: 8px; }
   .rating svg { width: 88px; }
-  #reviews .head { max-width: 240px; }
-  .map { height: 240px; margin-top: 26px; }
+  .where { padding-top: 40px; }
+  #reviews { padding-bottom: 56px; }
+  .place { grid-template-columns: 1fr; padding: 8px; border-radius: 32px; }
+  .spot { gap: 16px; padding: 26px 18px 22px; }
+  .spot::after { inset: auto 0 -11px; width: auto; height: 11px; background: radial-gradient(circle at 50% 0, var(--sky) 10.5px, #0000 11px) 0 0 / 22px 11px round; }
+  .spot p { font-size: 19px; }
+  .spot .btn { width: 100%; }
+  .map { height: 300px; border-radius: 0 0 10px 10px; }
+  .peers { left: 30px; }
   .row { grid-template-columns: 1fr; }
   .scene { height: 232px; margin-top: -46px; }
   .row .head { max-width: 270px; }
