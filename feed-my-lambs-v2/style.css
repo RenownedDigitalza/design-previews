@@ -4,7 +4,8 @@
   --big: 'Lilita One', system-ui, sans-serif; --head: 'Fredoka', system-ui, sans-serif; --body: 'Nunito', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--yellow); scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-tap-highlight-color: transparent; }
+html { background: var(--yellow); scroll-padding-top: 90px; -webkit-tap-highlight-color: transparent; }
+.settled { scroll-behavior: smooth; }
 body { margin: 0; color: var(--navy); font: 18px/1.55 var(--body); background: var(--cream) url(media/monogram.svg) 50% 0 / 240px; overflow-x: clip; }
 img, svg { display: block; }
 img { max-width: 100%; height: auto; }
@@ -214,7 +215,7 @@ footer strong { font: 400 22px var(--big); }
     .grip { animation-name: grip; animation-range: cover 24% cover 30%; }
   }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .intro { display: none; } }
+@media (prefers-reduced-motion: reduce) { .settled { scroll-behavior: auto; } .intro { display: none; } }
 @keyframes peekaboo { 0%, 60%, 100% { transform: translateY(20%); } 72% { transform: translateY(-2%) scale(.95, 1.05); } 84% { transform: translateY(6%) scale(1.04, .96); } }
 @keyframes peep { from { transform: translateX(-150px) rotate(-14deg); } }
 @keyframes up { from { transform: translateY(76%); } }

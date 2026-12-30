@@ -75,7 +75,8 @@ const jump = (u) => {
   return [0, -0.2 * cos(b * PI * 2.5) * (1 - b) ** 2];
 };
 const look = { x: 0, y: 0 };
-let time = 0, walk = 0, flow = 0, stride = calm ? 0 : 1, doors = calm || back ? -9 : Infinity, hops = {};
+const held = window.held ?? { time: 0, walk: 0, flow: 0, trot: 0 };
+let time = held.time, walk = held.walk, flow = held.flow, stride = calm || scrollY > 6 ? 0 : 1, doors = calm || back ? -9 : Infinity, hops = {};
 
 const act = (c, { x = 0, y = 0, z = 0, yaw = 0, roll = 0, turn = 0, p = 0, k = 0, size = 1, asleep = false, spring = 1 }) => {
   const [lift, press] = jump((time - (hops[c.name] ?? -9)) / 0.95);
@@ -207,6 +208,8 @@ const shoot = (v) => {
   renderer.render(scene, v.cam);
   v.ctx.clearRect(0, 0, w, h);
   v.ctx.drawImage(gl, 0, gl.height - h, w, h, 0, 0, w, h);
+  if (v.el.style.background) v.el.style.background = '';
+  v.drawn = true;
 };
 
 const trail = pick('.path'), grove = pick('.grove'), STEP = 6;
@@ -359,7 +362,7 @@ const spot = (l) => along(spots, l, (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1]
 const goal = () => along(ahead, calm ? 0 : scrollY, lerp);
 const heading = (l) => { const [ax, ay] = spot(l + 14), [cx, cy] = spot(l - 14); return atan2(ax - cx, max(0.1, ay - cy)); };
 
-let at = 0, speed = 0, pull = 0, trot = 0;
+let at = 0, speed = 0, pull = 0, trot = held.trot;
 const follow = (gap) => {
   const before = at, aim = goal();
   at += (aim - at) * (1 - exp(-gap / 0.1));
@@ -386,7 +389,7 @@ const follow = (gap) => {
   for (const { el, top } of movers) el.classList.toggle('clear', calm || herd[0].y > top - 170);
 };
 
-let last = 0, slow = 0, frames = 0, turnOf = 0, redraw = false, nextHop = 0;
+let last = 0, slow = 0, frames = 0, turnOf = 0, redraw = false, nextHop = time + 1.5;
 const loop = (now) => {
   const gap = min((now - last) / 1000, 0.05) || 0.016;
   if (time > doors + 3 && ++frames > 60) {
@@ -449,6 +452,15 @@ new ResizeObserver(() => {
   if (!back) setTimeout(() => { intro.classList.add('go'); doors = time + 0.15; }, max(0, 1700 - performance.now() + hello));
 }).observe(main);
 
+const settle = () => setTimeout(() => document.documentElement.classList.add('settled'), 300);
+if (document.readyState === 'complete') settle();
+else addEventListener('load', settle);
+addEventListener('pagehide', () => {
+  if (!route) return;
+  const pictures = views.flatMap((v, i) => v.drawn && (v.on || v === start) ? [[i, v.el.toDataURL('image/webp', 0.85), v.el.style.cssText]] : []);
+  const clear = movers.flatMap(({ el }, i) => el.classList.contains('clear') ? [i] : []);
+  sessionStorage.setItem('scene', JSON.stringify({ wide: innerWidth, top: scrollY, path: trail.innerHTML, grove: grove.innerHTML, pictures, clear, time, walk, flow, trot }));
+});
 addEventListener('pointermove', (e) => { look.x = e.clientX / innerWidth * 2 - 1; look.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 main.addEventListener('click', (e) => {
   if (e.target.closest('a, button')) return;

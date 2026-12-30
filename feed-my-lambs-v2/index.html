@@ -192,6 +192,17 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   </div>
 </section>
 </main>
+<script>
+window.held = JSON.parse(sessionStorage.getItem('scene'));
+if (held?.wide === innerWidth) {
+  document.querySelector('.path').innerHTML = held.path;
+  document.querySelector('.grove').innerHTML = held.grove;
+  const canvases = document.querySelectorAll('canvas[data-act]'), movers = document.querySelectorAll('.stop, .photos img, .peek');
+  for (const [i, picture, place] of held.pictures) canvases[i].style.cssText = `${place};background:url(${picture}) 0 0 / 100% 100%`;
+  for (const i of held.clear) movers[i].classList.add('clear');
+  if (performance.getEntriesByType('navigation')[0].type === 'reload') scrollTo(0, held.top);
+}
+</script>
 
 <footer>
   <div class="wrap">
