@@ -34,7 +34,7 @@ header .wrap { display: flex; align-items: center; gap: 24px; height: 76px; }
 .links a, .menu a { font: 600 16px var(--head); text-decoration: none; }
 .links a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
 header .btn { min-height: 44px; padding: 10px 20px; }
-.burger { display: none; width: 48px; height: 48px; padding: 12px; border: 0; border-radius: 14px; background: var(--navy); color: #fff; }
+.burger { display: none; flex: none; width: 48px; height: 48px; padding: 12px; border: 0; border-radius: 14px; background: var(--navy); color: #fff; }
 .menu { position: fixed; inset: 76px 0 auto; width: 100%; margin: 0; border: 0; padding: 10px 20px 24px; background: var(--yellow); color: var(--navy); }
 .menu a { display: block; padding: 13px 0; font-size: 20px; }
 
@@ -218,9 +218,16 @@ dialog::backdrop { background: rgb(29 43 79 / .94); }
 .visit dt { font: 600 16px var(--head); }
 .visit dd { margin: 0; font-size: 19px; }
 footer { background: var(--navy); color: #fff; padding: 40px 0; font-size: 15px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 14px 40px; flex-wrap: wrap; }
-footer p { max-width: 52em; color: #cfd6e6; }
-footer strong { font: 400 22px var(--big); }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 34px 50px; }
+.name { display: flex; align-items: center; align-self: start; gap: 14px; }
+.name img { width: 110px; }
+.name strong { font: 400 28px/1 var(--big); }
+.name small { display: block; margin-top: 5px; font: 600 15px/1 var(--head); }
+footer address { font: 600 17px/1.9 var(--head); }
+footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+footer nav a { padding: 4px 0; font: 600 17px/1.4 var(--head); text-decoration: none; white-space: nowrap; }
+footer nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+footer .note { grid-column: 1 / -1; max-width: 62em; color: #cfd6e6; }
 
 @media (prefers-reduced-motion: no-preference) {
   .line i { animation: pop .75s both; }
@@ -273,10 +280,15 @@ footer strong { font: 400 22px var(--big); }
 
 @media (min-width: 701px) { .peek { translate: 0; } }
 @media (max-width: 1140px) {
-  .links, header .btn { display: none; }
+  .links { display: none; }
+  header .btn.main { border-color: var(--pink); background: var(--pink); color: var(--navy); }
+  header .wrap { gap: 12px; }
+  .book header .btn { display: none; }
   .burger { display: block; }
 }
 @media (max-width: 1000px) {
+  footer .wrap { grid-template-columns: 1.3fr 1fr; }
+  .name { grid-column: 1 / -1; }
   .photos { grid-template-columns: repeat(2, 1fr); }
   .scene { height: 336px; margin-top: -66px; }
 }
@@ -284,8 +296,14 @@ footer strong { font: 400 22px var(--big); }
   :root { --path: 62px; --lane: 98px; --turn: 164px; --cross: 170px; }
   body { font-size: 17px; background-size: 190px; }
   header, .hero { background-size: 170px; }
-  .logo { font-size: 22px; white-space: nowrap; }
-  .logo img { width: 80px; }
+  .logo { gap: 8px; font-size: 19px; line-height: .95; white-space: nowrap; }
+  .logo img { width: 62px; }
+  .logo span span { display: block; }
+  .logo small { display: none; }
+  header .btn { padding: 10px 15px; font-size: 16px; white-space: nowrap; }
+  header .wrap { gap: 9px; }
+  footer .wrap { grid-template-columns: 1fr; gap: 26px; }
+  footer nav a { padding: 9px 0; }
   .hero { height: clamp(420px, 100svh - 150px, 640px); padding-top: 30px; }
   .title h1 { font-size: min(15.2vw, 13svh); line-height: .98; }
   .tag { padding: 6px 13px 7px; font-size: 13.5px; }
@@ -331,7 +349,7 @@ footer strong { font: 400 22px var(--big); }
   .more { font-size: 20px; padding-inline: 28px; white-space: nowrap; }
   .album .photos { grid-auto-rows: 118px; }
   .asked .ctas { margin: 32px 0 60px; }
-  .asked .btn { width: 100%; }
+  .asked .ctas .btn { width: 100%; }
   :is(.book, .asked) .hello { padding-top: 22px; }
   :is(.book, .asked) .line { margin-top: 14px; }
   :is(.book, .asked) .line i { width: 72px; }
@@ -354,3 +372,4 @@ footer strong { font: 400 22px var(--big); }
   .visit .box { padding: 44px 26px 34px; border-radius: 32px; }
   .visit .btn { width: 100%; }
 }
+@media (max-width: 345px) { header .logo img { display: none; } }
