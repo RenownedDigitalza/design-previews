@@ -1,8 +1,11 @@
 export const SCHOOL = 'The Harvest';
-export const VERSION = 'Draft 2';
+export const VERSION = 'Draft 4';
+
+const KEEP = 'I agree that the school keeps my name, my answers, the date and time, and my IP address as a record of this form.';
+const KEEP_PAPER = 'I agree that the school keeps this form and the answers on it as a record.';
 
 export const WORDINGS = {
-  'Draft 2': {
+  'Draft 4': {
     asks: [
       {
         id: 'app', short: 'School app',
@@ -44,11 +47,14 @@ export const WORDINGS = {
     promise: "Every answer is your choice. Saying no does not affect your child's place at the school.",
     declare: 'I am the parent or legal guardian, and these are my choices.',
     state: 'I state that this form was submitted by me, {who}.',
+    keep: KEEP,
+    keepPaper: KEEP_PAPER,
     notice: [
       ['Who is responsible', 'The Harvest decides how the information is used. Renowned Digital (Pty) Ltd runs the app for the school and may only use the information on the school’s instruction.'],
       ['Why we ask', 'The law on personal information (POPIA) gives children extra protection, so we need a parent or legal guardian to agree.'],
       ['Sent outside South Africa', 'The app’s information is stored in London, in the United Kingdom.'],
-      ['What we save when you answer', 'Your name, your relationship to the child, your choices, your statement that you submitted the form, the date and time, your IP address (the number your internet connection uses), and the wording you were shown. This is our proof of who answered and what they chose.'],
+      ['What we save when you open the form', 'Only the date and time. If a link is wrong or the form is misused, we also save the IP address (the number an internet connection uses), to keep the form safe.'],
+      ['What we save when you answer', 'With your agreement: your name, your relationship to the child, your choices, your statements, the date and time, your IP address, and the wording you were shown. This is our proof of who answered and what they chose. If you do not agree, ask the school office for the paper form.'],
       ['How long we keep it', 'To be confirmed by the school.'],
       ['Your rights', 'You can see the information, ask us to correct or delete it, and change your answers at any time. Changing an answer does not undo what was done before.'],
       ['Contact', 'The school office. Name, phone number and email address to be added by the school.'],
@@ -71,16 +77,16 @@ export const FAMILIES = [
 ];
 
 const START = {
-  z9c5hy6v: [{ at: '2026-12-29T16:12:00.000Z', name: 'Priya Naidoo', rel: 'Mother', wording: 'Draft 2', ip: '203.0.113.24', state: 'I state that this form was submitted by me, Priya Naidoo, Mother.', answers: { c4: { app: 'yes', gallery: 'yes', website: 'yes', social: 'yes' } } }],
+  z9c5hy6v: [{ at: '2026-12-29T16:12:00.000Z', name: 'Priya Naidoo', rel: 'Mother', wording: 'Draft 4', ip: '203.0.113.24', state: 'I state that this form was submitted by me, Priya Naidoo, Mother.', keep: KEEP, answers: { c4: { app: 'yes', gallery: 'yes', website: 'yes', social: 'yes' } } }],
   b3f7jk2s: [
-    { at: '2026-12-28T09:40:00.000Z', name: 'Sibusiso Dube', rel: 'Father', wording: 'Draft 2', ip: '203.0.113.87', state: 'I state that this form was submitted by me, Sibusiso Dube, Father.', answers: { c5: { app: 'yes', gallery: 'yes', website: 'yes', social: 'yes' }, c6: { app: 'yes', gallery: 'yes', website: 'yes', social: 'yes' } } },
-    { at: '2026-12-30T18:05:00.000Z', name: 'Sibusiso Dube', rel: 'Father', wording: 'Draft 2', ip: '203.0.113.87', state: 'I state that this form was submitted by me, Sibusiso Dube, Father.', answers: { c5: { app: 'yes', gallery: 'yes', website: 'yes', social: 'no' }, c6: { app: 'yes', gallery: 'yes', website: 'yes', social: 'no' } } },
+    { at: '2026-12-28T09:40:00.000Z', name: 'Sibusiso Dube', rel: 'Father', wording: 'Draft 4', ip: '203.0.113.87', state: 'I state that this form was submitted by me, Sibusiso Dube, Father.', keep: KEEP, answers: { c5: { app: 'yes', gallery: 'yes', website: 'yes', social: 'yes' }, c6: { app: 'yes', gallery: 'yes', website: 'yes', social: 'yes' } } },
+    { at: '2026-12-30T18:05:00.000Z', name: 'Sibusiso Dube', rel: 'Father', wording: 'Draft 4', ip: '203.0.113.87', state: 'I state that this form was submitted by me, Sibusiso Dube, Father.', keep: KEEP, answers: { c5: { app: 'yes', gallery: 'yes', website: 'yes', social: 'no' }, c6: { app: 'yes', gallery: 'yes', website: 'yes', social: 'no' } } },
   ],
-  t2x9la5c: [{ at: '2026-12-30T07:21:00.000Z', name: 'Megan Adams', rel: 'Legal guardian', wording: 'Draft 2', ip: '203.0.113.142', state: 'I state that this form was submitted by me, Megan Adams, Legal guardian.', answers: { c8: { app: 'no', website: 'no', social: 'no' } } }],
-  d5y6mb4k: [{ at: '2026-12-30T11:30:00.000Z', name: 'Anele Khumalo', rel: 'Mother', wording: 'Draft 2', ip: '203.0.113.10', state: 'I state that this paper form was added by me, School office.', paper: { signed: '2026-12-29', by: 'School office' }, answers: { c10: { app: 'yes', gallery: 'yes', website: 'no', social: 'no' } } }],
+  t2x9la5c: [{ at: '2026-12-30T07:21:00.000Z', name: 'Megan Adams', rel: 'Legal guardian', wording: 'Draft 4', ip: '203.0.113.142', state: 'I state that this form was submitted by me, Megan Adams, Legal guardian.', keep: KEEP, answers: { c8: { app: 'no', website: 'no', social: 'no' } } }],
+  d5y6mb4k: [{ at: '2026-12-30T11:30:00.000Z', name: 'Anele Khumalo', rel: 'Mother', wording: 'Draft 4', ip: '203.0.113.10', state: 'I state that this paper form was added by me, School office.', keep: KEEP_PAPER, paper: { signed: '2026-12-29', by: 'School office' }, answers: { c10: { app: 'yes', gallery: 'yes', website: 'no', social: 'no' } } }],
 };
 
-const KEY = 'harvest-consent.2';
+const KEY = 'harvest-consent.3';
 const read = () => JSON.parse(localStorage.getItem(KEY)) ?? START;
 
 export const stateFor = who => NOW.state.replace('{who}', () => who);

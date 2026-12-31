@@ -69,6 +69,7 @@ const check = () => show(`${progress('check')}<form novalidate data-form="check"
 ${summary(draft.answers, NOW.asks, true)}
 <div class="field"><label class="tick"><input type="checkbox" id="sure" name="sure" required><span>${paper ? 'These answers match the signed paper form, and the school has kept the paper.' : NOW.declare}</span></label>${problem('sure-err', 'Please tick this box to send the answers.')}</div>
 <div class="field"><label class="tick"><input type="checkbox" id="mine" name="mine" required><span>${esc(stated())}</span></label>${problem('mine-err', 'Please tick this box to send the answers.')}</div>
+${paper ? '' : `<div class="field"><label class="tick"><input type="checkbox" id="keep" name="keep" required><span>${esc(NOW.keep)}</span></label>${problem('keep-err', 'Please tick this box to send the answers.')}</div>`}
 <div class="actions"><button class="btn pri">${paper ? 'Save the paper form' : 'Send my answers'}</button>${noticeButton}</div></form>${notice}`, 'check');
 
 const done = () => {
@@ -118,7 +119,7 @@ main.addEventListener('submit', e => {
   const data = Object.fromEntries(new FormData(form));
   if (id === 'check') {
     const { name, rel, signed, by, answers } = draft;
-    save(code, { at: new Date().toISOString(), name, rel, wording: VERSION, state: stated(), ip: sampleIp(paper ? 'office' : code), ...(paper && { paper: { signed, by } }), answers });
+    save(code, { at: new Date().toISOString(), name, rel, wording: VERSION, state: stated(), keep: paper ? NOW.keepPaper : NOW.keep, ip: sampleIp(paper ? 'office' : code), ...(paper && { paper: { signed, by } }), answers });
     draft = null;
     sessionStorage.removeItem(KEEP);
     history.replaceState({ id: 'done' }, '');

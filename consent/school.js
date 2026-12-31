@@ -36,7 +36,7 @@ const table = () => {
 
 const record = (r, f) => {
   const w = WORDINGS[r.wording];
-  return `<section class="record"><h3>${r.paper ? `Paper form, signed ${day(r.paper.signed)}` : when(r.at)}</h3><p class="quiet">${esc(r.name)}, ${esc(r.rel)}${r.paper ? `<br>Added by ${esc(r.paper.by)}, ${when(r.at)}` : ''}<br>IP address ${r.ip}${r.paper ? ' (school office)' : ''}</p><p class="stated">${esc(r.state)}</p>${f.kids.map(k => `<div class="kidans">${f.kids.length > 1 ? `<h4>${esc(k.name)}</h4>` : ''}${w.asks.map(a => `<p><span>${a.short}</span>${mark(r.answers[k.id][a.id])}</p>`).join('')}</div>`).join('')}<details><summary>Wording they saw (${r.wording})</summary>${w.asks.map(a => `<h4>${esc(a.q)}</h4>${facts(a)}`).join('')}<p>${esc(w.promise)}</p><p>${esc(w.declare)}</p>${w.notice.map(([h, t]) => `<h4>${esc(h)}</h4><p>${esc(t)}</p>`).join('')}</details></section>`;
+  return `<section class="record"><h3>${r.paper ? `Paper form, signed ${day(r.paper.signed)}` : when(r.at)}</h3><p class="quiet">${esc(r.name)}, ${esc(r.rel)}${r.paper ? `<br>Added by ${esc(r.paper.by)}, ${when(r.at)}` : ''}<br>IP address ${r.ip}${r.paper ? ' (school office)' : ''}</p><p class="stated">${esc(r.state)}</p><p class="stated">${esc(r.keep)}</p>${f.kids.map(k => `<div class="kidans">${f.kids.length > 1 ? `<h4>${esc(k.name)}</h4>` : ''}${w.asks.map(a => `<p><span>${a.short}</span>${mark(r.answers[k.id][a.id])}</p>`).join('')}</div>`).join('')}<details><summary>Wording they saw (${r.wording})</summary>${w.asks.map(a => `<h4>${esc(a.q)}</h4>${facts(a)}`).join('')}<p>${esc(w.promise)}</p><p>${esc(w.declare)}</p>${w.notice.map(([h, t]) => `<h4>${esc(h)}</h4><p>${esc(t)}</p>`).join('')}</details></section>`;
 };
 
 const open = code => {
