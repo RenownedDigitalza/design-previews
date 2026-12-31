@@ -955,7 +955,7 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .tt h3{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:8px}
 .ttl{display:grid;width:100%;margin-bottom:6px;padding:9px 12px;border:0;border-radius:12px;background:color-mix(in srgb,var(--hue) 12%,#fff);color:inherit;font:inherit;font-size:14px;text-align:left}
 button.ttl{cursor:pointer}
-@media (hover:hover) and (pointer:fine) and (min-width:761px){.ttl[data-drag]{cursor:grab;user-select:none}}
+.ttl[data-drag]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .ttl.held{opacity:.35}
 .ttl.swap{outline:2px solid var(--ink);outline-offset:1px}
 .tt>div.over{background:#edf2ef;box-shadow:0 0 0 6px #edf2ef;border-radius:8px}

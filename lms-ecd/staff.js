@@ -516,13 +516,18 @@ const why=clashSay(c,s,no,m.a,m.b,[m.r]),full=f=>{f();toast(why,'alert')};
 const once=()=>{if(why){full(()=>moveForm(c,m,to));return}moveOnce(c,m,to,m.a,m.b,ch?.where||x.venue);keep('changes',`Moved. ${c} can see it on their timetable.`)},
 every=()=>{if(why){full(()=>lesForm(c,r,no));return}r[0]=no;sortTT(l);keep(partCls(c),'Moved')};
 if(r)ask('Move '+x.name,[on],[r[0]],once,every);else once()};
-document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ttl[data-drag]');if(!a||e.button||e.pointerType!=='mouse'||innerWidth<=760)return;
-const x0=e.clientX,y0=e.clientY,box=a.getBoundingClientRect(),stop=new AbortController(),o={signal:stop.signal};let g=null,col=null,hit=null;
-const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),n=t?.closest('.tt>div')||null,l=t?.closest('.ttl'),z=l&&l!==a&&a.dataset.i!==''&&l.dataset.i!==''&&!l.dataset.st?l:null;col?.classList.remove('over');hit?.classList.remove('swap');col=n;hit=z;(hit||col)?.classList.add(hit?'swap':'over')};
+let grab=false;
+const ttHold=()=>{const t=$('.tt');if(t)['touchmove','touchend','contextmenu'].forEach(n=>t.addEventListener(n,e=>{if(grab)e.preventDefault()},{passive:false}))};
+document.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;grab=false;const a=e.target.closest('.ttl[data-drag]');if(!a||e.button)return;
+const x0=e.clientX,y0=e.clientY,id=e.pointerId,touch=e.pointerType!=='mouse',box=a.getBoundingClientRect(),stop=new AbortController(),o={signal:stop.signal};let g=null,col=null,hit=null,x=x0,y=y0,hold=0,roll=0;
+const at=()=>{const t=document.elementFromPoint(x,y),n=t?.closest('.tt>div')||null,l=t?.closest('.ttl'),z=l&&l!==a&&a.dataset.i!==''&&l.dataset.i!==''&&!l.dataset.st?l:null;col?.classList.remove('over');hit?.classList.remove('swap');col=n;hit=z;(hit||col)?.classList.add(hit?'swap':'over');g.style.transform=touch?`translate(${Math.max(8,Math.min(innerWidth-g.offsetWidth-8,x-g.offsetWidth/2))}px,${y-g.offsetHeight-16}px)`:`translate(${box.left+x-x0}px,${box.top+y-y0}px)`};
+const edge=()=>{const up=touch?110:80,dn=innerHeight-(touch?130:30),v=y<up?y-up:y>dn?y-dn:0;if(v){scrollBy({top:v/7,behavior:'instant'});at()}roll=requestAnimationFrame(edge)};
+const lift=()=>{g=a.cloneNode(true);g.className='ttl lift';g.style.width=(touch?Math.min(box.width,210):box.width)+'px';document.body.append(g);a.classList.add('held');document.body.classList.add('dragging');if(touch){grab=true;navigator.vibrate?.(12)}else a.setPointerCapture(id);at();edge()};
 const mute=()=>{const off=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',off,true);setTimeout(()=>removeEventListener('click',off,true))};
-const end=()=>{stop.abort();g?.remove();a.classList.remove('held');document.body.classList.remove('dragging');col?.classList.remove('over');hit?.classList.remove('swap')};
-document.addEventListener('pointermove',e=>{if(!g){if(Math.hypot(e.clientX-x0,e.clientY-y0)<6)return;g=a.cloneNode(true);g.className='ttl lift';g.style.width=box.width+'px';document.body.append(g);a.classList.add('held');document.body.classList.add('dragging');a.setPointerCapture(e.pointerId)}g.style.transform=`translate(${box.left+e.clientX-x0}px,${box.top+e.clientY-y0}px)`;at(e)},o);
-document.addEventListener('pointerup',e=>{if(!g){end();return}at(e);const c=col,z=hit;end();mute();setTimeout(()=>{if(c)ttDrop(a,c,z)})},o);
+const end=()=>{stop.abort();clearTimeout(hold);cancelAnimationFrame(roll);g?.remove();a.classList.remove('held');document.body.classList.remove('dragging');col?.classList.remove('over');hit?.classList.remove('swap')};
+if(touch)hold=setTimeout(lift,350);
+document.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;x=e.clientX;y=e.clientY;if(g){at();return}const far=Math.hypot(x-x0,y-y0);if(touch){if(far>10)end()}else if(far>=6)lift()},o);
+document.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;if(!g){end();return}x=e.clientX;y=e.clientY;at();const c=col,z=hit;end();mute();setTimeout(()=>{if(c)ttDrop(a,c,z)})},o);
 document.addEventListener('pointercancel',end,o);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&g){end();document.addEventListener('pointerup',mute,{once:true})}},o)});
 const calSubs=()=>new Set((all('plan')?SUBS():mySubs('plan')).map(x=>x.c.id));
@@ -911,7 +916,7 @@ App.cfg.brand=INFO.name;App.cfg.sub=`${me().n} · ${ROLES[me().r].n}`;App.cfg.in
 const mine=DESTS.filter(d=>can(d.p)&&(d.id!=='learner'||all('learners'))&&(d.id!=='subject'||all('subjects'))&&!(ECD&&['exam','tt','off','cyc'].includes(d.id))&&(!['daylog','dayact'].includes(d.id)||ecdCls().length)&&(!['skills','skillrep'].includes(d.id)||progCls().length)&&!(ECD&&!['skills','skillrep'].includes(d.id)&&['subjects','marks','access','extra'].includes(d.p)));
 Guide.setup(mine,[],mine.filter((_,i)=>i%5===0).slice(0,5).map(d=>d.title));
 App.chrome()}
-App.cfg={onGuide:()=>{Object.assign(S,{tab:{},f:{},plan:'events',gal:'albums',gf:'',shop:'stationery',rday:RDAY});App.render()},find:()=>can('learners')?`<div class="tfind">${pick('top',[],{ph:'Find a learner',g:'topfind',list:()=>seen('learners').sort().map(n=>[n,'Class '+clsOf(n)]),on:n=>App.go('learner-'+encodeURIComponent(n))})}</div>`:'',topExtra:()=>can('learners')?`<button class="iconbtn findm" data-act="findl" aria-label="Find a learner">${ic('search')}</button>`:'',onRender:()=>flt(),brand:INFO.name,sub:'',titleSuffix:'Lantern',initials:()=>'',unread:()=>!S.read,foot:'Lantern · working name<br>Sample data for a demo',askLabel:'Where is…?'};
+App.cfg={onGuide:()=>{Object.assign(S,{tab:{},f:{},plan:'events',gal:'albums',gf:'',shop:'stationery',rday:RDAY});App.render()},find:()=>can('learners')?`<div class="tfind">${pick('top',[],{ph:'Find a learner',g:'topfind',list:()=>seen('learners').sort().map(n=>[n,'Class '+clsOf(n)]),on:n=>App.go('learner-'+encodeURIComponent(n))})}</div>`:'',topExtra:()=>can('learners')?`<button class="iconbtn findm" data-act="findl" aria-label="Find a learner">${ic('search')}</button>`:'',onRender:()=>{flt();ttHold()},brand:INFO.name,sub:'',titleSuffix:'Lantern',initials:()=>'',unread:()=>!S.read,foot:'Lantern · working name<br>Sample data for a demo',askLabel:'Where is…?'};
 App.mount({...App.cfg,nav:[],tabs:[]});
 boot();
 App.render();
