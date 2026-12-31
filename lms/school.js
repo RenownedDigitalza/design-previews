@@ -253,7 +253,8 @@ it('Basics','Maths set',65,'1789369136673-1d585b2cfa62'),it('Basics','Exam pad',
 const NEED={prefect:'Prefects only',colours:'Colours holders only',top:'Top 10% only',sport:'Sport colours only'};
 Object.values(SHOP).flat().forEach((x,i)=>{x.q={'Rugby pin':2,'Beanie':0,'Fruit cup':0,'School bag':3}[x.n]??8+i*7%33});
 const stock=(c,n)=>SHOP[c]?.find(x=>x.n===n);
-const tooFew=l=>l.map(([c,n,q])=>[n,stock(c,n)?.q||0,q]).find(y=>y[1]<y[2]);
+const inStock=x=>!x||x.off?0:x.q;
+const tooFew=l=>l.map(([c,n,q])=>[n,inStock(stock(c,n)),q]).find(y=>y[1]<y[2]);
 const moveStock=(l,s)=>{DB.load();l.forEach(([c,n,q])=>{const x=stock(c,n);if(x)x.q=Math.max(0,x.q+s*q)});DB.save('shop')};
 const fewSay=([n,q])=>q?`Only ${q} left: ${n}`:`Sold out: ${n}`;
 const SHOPCATS=[['stationery','Stationery','1789369136673-1d585b2cfa62'],['uniform','Uniform','1727300805079-9c9ef920c75a'],['gear','Merch','1685354218056-cb10c98b8c88'],['cafe','Cafe','1551782450-a2132b4ba21d'],['honours','Honours','coloursBadge']];
