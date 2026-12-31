@@ -488,7 +488,7 @@ const cycSay=()=>{const c=CYCLE.at(-1),x=c?.on>dval(NOW)?[['From',longDay(dparse
 A.cyced=()=>{const c=CYCLE.at(-1);ed('Timetable days',V=>[['n','Timetable','sel',[[0,'Monday to Friday'],...[5,6,7,8,9,10].map(n=>[n,'Day 1 to Day '+n])]],['on','From','date'],...(+V.n?[['no','That day is','sel',Array.from({length:+V.n},(_,i)=>[i+1,'Day '+(i+1)])],['off','On holidays','one',[['pause','Pause the count'],['run','Keep counting']]]]:[])],{n:c?.n||0,on:NOW,no:cycAt(NOW)?.n?dayNo(NOW)||1:1,off:c?.off||'pause'},v=>{const on=dparse(v.on);if(!(on.getDay()%6)||shutDay(on)){toast('Choose a school day','alert');return}only(CYCLE,x=>x.on<v.on);CYCLE.push(+v.n?{on:v.on,n:+v.n,no:+v.no,off:v.off}:{on:v.on,n:0});keep('cycle')})};
 A.tw=a=>{S.tw=(S.tw||0)+ +a.dataset.d;keepY()};
 const classClash=(c,id,day,a,b,skip=[])=>{const d=dataOf(c),el=d.courses.find(y=>y.id===id).el;return d.classes.find(r=>!skip.includes(r)&&r[0]===day&&meets(r[2],r[3],a,b)&&!(el&&r[1]!==id&&d.courses.find(y=>y.id===r[1]).el===el))};
-const clashSay=(c,id,day,a,b,skip=[])=>{const x=sub(id),k=classClash(c,id,day,a,b,skip);if(k)return`${c} already has ${sub(k[1]).c.name} then`;const t=teachClash(x.c.lid,day,a,b,skip);return t?`${x.c.lect} teaches ${t.x.cls} then`:''};
+const clashSay=(c,id,day,a,b,skip=[])=>{const x=sub(id),k=classClash(c,id,day,a,b,skip);if(k)return`${c} already has ${sub(k[1]).c.name} on ${dayWord(day)} at ${a}`;const t=teachClash(x.c.lid,day,a,b,skip);return t?`${x.c.lect} already teaches ${t.x.cls} on ${dayWord(day)} at ${a}`:''};
 const KINDS=['Lesson','Double lesson','Practical','Workshop','Studio','Les'];
 const sortTT=l=>l.sort((p,q)=>p[0]-q[0]||p[2].localeCompare(q[2]));
 A.ttadd=a=>lesForm(a.dataset.c);
