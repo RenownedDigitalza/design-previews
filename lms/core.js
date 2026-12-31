@@ -118,10 +118,11 @@ if(cfg.keys)cfg.keys(e)});
 chrome(){
 const c=this.cfg,cur=this.cur||'home';
 const navHtml=items=>items.map(n=>n.sep?`<div class="navlab">${esc(n.sep)}</div>`:`<a class="nav ${this.isOn(n)?'on':''}" href="#${n.hash}" data-g="nav-${n.id}">${ic(n.icon)}<span>${esc(n.label)}</span>${n.badge?`<span class="pill ${n.badgeCls||''}">${n.badge}</span>`:''}</a>`).join('');
-$('#side').innerHTML=`<div class="brand"><div class="mark">${ic('logo')}</div><div><b>${esc(c.brand)}</b><span>${esc(c.sub)}</span></div></div>${navHtml(this.nav)}<div class="foot">${c.foot||''}</div>`;
+const hubs=this.nav.filter(n=>n.tab),at=hubs.find(n=>this.isOn(n))||hubs[0],side=at?this.nav.filter(n=>n.hub===at.id).flatMap((n,i,l)=>n.grp&&n.grp!==l[i-1]?.grp?[{sep:n.grp},n]:[n]):this.nav,sw=at?navHtml(this.nav.filter(n=>n.id==='home'))+(hubs.length>1?`<div class="hubs">${hubs.map(n=>`<a class="${n===at?'on':''}" href="#${n.hash}" data-g="nav-${n.id}" ${n===at?'aria-current="true"':''}>${ic(n.icon)}<span>${esc(n.label)}</span></a>`).join('')}</div>`:''):'';
+$('#side').innerHTML=`<div class="brand"><div class="mark">${ic('logo')}</div><div><b>${esc(c.brand)}</b><span>${esc(c.sub)}</span></div></div>${sw}${navHtml(side)}<div class="foot">${c.foot||''}</div>`;
 const un=c.unread&&c.unread();
 $('#top').innerHTML=`<button class="ask" data-act="ask" data-g="ask">${ic('compass')}<span class="lbl">${esc(c.askLabel||'Where is…?')}</span><kbd>/</kbd></button>${c.find?c.find():''}<div class="who">${c.topExtra?c.topExtra():''}<button class="iconbtn ${un?'ringing':''}" data-act="notifs" aria-label="${un?'New notifications':'Notifications'}" data-g="bell">${ic('bell')}${un?'<span class="dot"></span>':''}</button><button class="iconbtn" data-act="me" aria-label="Account" data-g="me"><span class="av">${esc(c.initials())}</span></button></div>`;
-$('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id),on=this.isOn(n);return `<button class="${on?'on':''} ${id==='home'?'hub':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}" ${on?'aria-current="page"':''}><span class="tico">${ic(n.icon)}</span><span class="tl">${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+(this.nav.every(n=>n.sep||this.tabs.includes(n.id))?'':`<button data-act="more" data-g="tab-more"><span class="tico">${ic('more')}</span><span class="tl">More</span></button>`);
+$('#bottom').innerHTML=this.tabs.map(id=>{const n=this.nav.find(x=>x.id===id),on=this.isOn(n);return `<button class="${on?'on':''} ${id==='home'?'hub':''}" data-act="go" data-h="${n.hash}" data-g="nav-${n.id}" ${on?'aria-current="page"':''}><span class="tico">${ic(n.icon)}</span><span class="tl">${esc(n.short||n.label)}</span>${n.badge&&n.badgeCls==='bad'?'<span class="dot"></span>':''}</button>`}).join('')+(this.nav.every(n=>n.sep||n.hub||this.tabs.includes(n.id))?'':`<button data-act="more" data-g="tab-more"><span class="tico">${ic('more')}</span><span class="tl">More</span></button>`);
 },
 isOn(n){if(!n||n.sep)return false;const b=(this.cur||'home');return n.hash===this.curHash||(n.match||[n.hash]).includes(b)},
 render(){
@@ -247,13 +248,13 @@ refresh(){
 if(!this.on)return;
 const s=this.steps[this.i];if(!s){this.stop();return}
 let el=this.find(s.g),via=false;
-if(!el&&/^nav-/.test(s.g)){el=this.find('tab-more');via=true;if(el&&$('.sheet'))el=null}
+if(!el&&/^nav-/.test(s.g)){const h=App.nav.find(n=>'nav-'+n.id===s.g)?.hub;el=this.find(h?'nav-'+h:'tab-more');via=h||'more';if(el&&$('.sheet'))el=null}
 if(!el){this.el=null;this.ring.style.display=this.tip.style.display='none';if(this.tries++<25){clearTimeout(this.rt);this.rt=setTimeout(()=>this.refresh(),80)}else{this.stop();toast('Guide stopped. Ask again any time.','compass')}return}
  this.ring.style.display=this.tip.style.display='';
 this.tries=0;this.el=el;this.via=via;
 const last=this.i===this.steps.length-1;
 el.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});
-const say=via?'Open More':s.say;
+const say=via?'Open '+{more:'More',edit:'Edit',stats:'Stats'}[via]:s.say;
 this.tip.innerHTML=`<div><span class="gp-step">${last?'Here it is':`Step ${this.i+1} of ${this.steps.length-1}`}</span>${s.html?s.html:esc(say)}</div><button aria-label="${last?'Done':'Stop guide'}" data-gp="stop">${ic(last?'check':'x','sm')}</button>`;
 this.tip.querySelector('[data-gp]').onclick=()=>this.stop();
 announce((last?'Here it is. ':`Step ${this.i+1}: `)+say);
