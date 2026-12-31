@@ -196,6 +196,7 @@ if(ph==='i')d.exams.push([c.id,dt(2026,11,[12,16,18,20,24,25][i],9,0),'1 h',venu
 Object.assign(KAMO,CLASSES['2A'].d,{person:{...SCHOOL.person,first:'Kamo',no:'RS 25-0138',prog:'Grade 2 · Class 2A',id:'1809120412086',dob:'12 Sep 2018',phone:'',email:''}});delete CLASSES['2A'].d;
 KAMO.tasks.forEach((x,i)=>{if(x.released){x.status='marked';x.mark=[78,71,64,69,82,75,88,80][i%8]}});Object.values(KAMO.units).forEach(u=>{u[0][2]=u[0][1];u[1][2]=3});KAMO.courses.forEach(c=>{c.done=KAMO.units[c.id].reduce((a,u)=>a+u[2],0)});
 Object.assign(NEO,CLASSES.RRRA.d,{person:{...SCHOOL.person,first:'Neo',no:'RS 26-0211',prog:'Grade RRR · Class RRRA',id:'2208195387084',dob:'19 Aug 2022',phone:'',email:''}});delete CLASSES.RRRA.d;
+[['dlomo','Mr L. Dlomo'],['peters','Mrs J. Peters']].forEach(([lid,lect],i)=>Object.assign(CLASSES.RA.d.courses[i+1],{lid,lect}));
 const mask=n=>{const p=n.split(' '),f=p.shift(),s=p.join(' ');return f+' '+s.slice(0,3)+'•'.repeat(Math.max(2,s.length-3))};
 
 const KIDS=[{id:'lerato',name:'Lerato',grade:'Grade 11 · 11B',cls:'11B',data:SCHOOL,abs:[9],why:{9:'Sick note received'},lates:[],report:'A hard-working term. Keep the same focus in Physical Sciences.',rank:{cls:[4,31],gr:[6,67],star:'Top 10% of Grade 11'},honours:['colours','top']},
@@ -350,6 +351,7 @@ sipho:{g:'Grade 10',l:[['A4 hardcover books, 192 pages',9,42],['Exam pads',2,35]
 kamo:{g:'Grade 3',l:[['A4 exercise books, 72 pages',8,14],['Pencils and eraser set',2,48],['Colouring pencils, pack of 24',1,85],['Wax crayons, pack of 12',1,32],['Glue stick',4,22],['Scissors',1,28],['Scrapbook',2,38],['Book covers, pack of 10',1,45]]}};
 const DUES=[
 {id:'bus',g:'school',icon:'bus',t:'Transport',s:'Term 1 2027',each:1200,who:'Transport users',kids:['lerato','sipho'],by:dt(2027,1,14)},
+{id:'scard',g:'school',icon:'card',t:'Student card',s:'One per child',each:50,who:'All learners',by:dt(2027,1,14),pc:35},
 {id:'lib',g:'school',icon:'book',t:'Library fine',s:'Book 12 days late',each:24,who:'Lerato Dlamini',kids:['lerato'],by:dt(2026,11,20)},
 {id:'win',g:'school',icon:'alert',t:'Damage fine',s:'Broken window',each:180,who:'Sipho Dlamini',kids:['sipho'],by:dt(2026,11,30)},
 {id:'civ',g:'event',icon:'shirt',t:'Civvies day',s:'Fundraiser',each:10,who:'All learners',kids:['lerato','sipho','kamo','neo'],by:dt(2026,11,6)},
@@ -361,7 +363,7 @@ const PICK0=[];
 const SEEDPAY=[{id:'P-1056',parts:[['event',180,'main','CHOIR']],what:'Choir festival in Pretoria · Lerato',amt:180,when:'Today 08:12',status:'pending'},{id:'P-1055',parts:[['stationery',65,'main','STAT']],what:'Maths set',kid:'sipho',amt:65,when:'Sat 31 Oct',status:'failed',note:'The bank declined the card. No money was taken.'},{id:'P-1051',parts:[['cafe',50,'main','CAFE']],what:'Chicken wrap, Orange juice',kid:'lerato',amt:50,when:'Fri 30 Oct',status:'paid'},{id:'P-1048',parts:[['stationery',25,'main','STAT']],what:'Black pens, pack of 5',kid:'sipho',amt:25,when:'Tue 27 Oct',status:'paid'},{id:'P-1042',parts:[['fees',500,'main','FEES']],what:'School fees · Term 4',amt:500,when:'15 Oct',status:'paid'},{id:'P-1040',parts:[['stationery',35,'main','STAT']],what:'Exam pad',kid:'lerato',amt:35,when:'14 Oct',status:'paid'}];
 const SEEDASK=[{id:'RQ-SEED1',sums:{gear:110},kid:'sipho',what:'Rugby pin, Crest socks (size 6–8)',lines:[['Rugby pin',35],['Crest socks (size 6–8)',75]],amt:110,cafe:false,at:'Today 07:50',status:'waiting'}];
 const EVENTS=SCHOOL.events;
-const INFO={name:'Ridgeview School',full:'Ridgeview School',brand:'',crest:'',feesWarn:'Can’t pay by the due date? Please talk to the school office about a payment plan.',slots:['10:00 break','12:15 break'],collect:'12 Jan 2027',extra:'Maths and Science, Wednesdays 14:30',extraSubs:['Mathematics','Physical Sciences'],extraDays:['Wed 4 Nov · 14:30','Wed 11 Nov · 14:30'],nameFee:60,latePct:10,mail:'office@ridgeview.example',hours:'Mon to Fri, 07:30 to 14:30'};
+const INFO={name:'Ridgeview School',full:'Ridgeview School',brand:'',crest:'',feesWarn:'Can’t pay by the due date? Please talk to the school office about a payment plan.',slots:['10:00 break','12:15 break'],collect:'12 Jan 2027',extra:'Maths and Science, Wednesdays 14:30',extraSubs:['Mathematics','Physical Sciences'],extraDays:['Wed 4 Nov · 14:30','Wed 11 Nov · 14:30'],nameFee:60,cardFee:50,latePct:10,mail:'office@ridgeview.example',hours:'Mon to Fri, 07:30 to 14:30'};
 const FORMS=[
 {id:'reenrol',icon:'form',t:'Re-enrolment for 2027',from:'Principal',x:'Is your child coming back to Ridgeview School next year?',who:'All learners',cd:dt(2026,11,30),pc:58,yn:true},
 {id:'camp',icon:'bus',t:'Grade 9 camp',from:'Mr Mokoena · Grade 9 head',x:'Magaliesberg, 29–31 Jan 2027. The bus leaves school at 07:00 on Friday. The camp costs R 1 450 per child, under Payments. May your child go?',who:'Grade 9',cd:dt(2026,11,13),pc:85,yn:true},
@@ -411,7 +413,7 @@ const OWNFROM=()=>store.get('ownfrom',7);
 const signOutAll=h=>{const t=store.get('trust',{});t[h]=0;store.set('trust',t);store.set('kick',{h,at:Date.now()});return t};
 const ownSign=k=>gOf(k.cls)>=OWNFROM();
 const GRADES=()=>[...new Set(clsAll().map(gOf))].sort((a,b)=>a-b);
-const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod',dept:'Maths and science'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach',dept:'Sport'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher',dept:DEPTS[['mahlangu','bruyn'].includes(id)?0:['botha','smit'].includes(id)?2:1]})),...Object.entries(YOUNG).map(([k,[n,id]])=>({id,n,r:'teacher',dept:DEPTS[gOf(k)<4?4:5]})),{id:'cele',n:'Mrs Z. Cele',r:'teacher',dept:DEPTS[1]}];
+const STAFF=[{id:'khoza',n:'Mrs N. Khoza',r:'principal'},{id:'jacobs',n:'Mr R. Jacobs',r:'hod',dept:'Maths and science'},{id:'mbele',n:'Ms S. Mbele',r:'office'},{id:'naidoo',n:'Mr A. Naidoo',r:'finance'},{id:'grobler',n:'Mrs H. Grobler',r:'shop'},{id:'tau',n:'Coach L. Tau',r:'coach',dept:'Sport'},...[...new Map([...SCHOOL.courses,...SIPHO.courses].map(c=>[c.lid,c.lect]))].map(([id,n])=>({id,n,r:'teacher',dept:DEPTS[['mahlangu','bruyn'].includes(id)?0:['botha','smit'].includes(id)?2:1]})),...Object.entries(YOUNG).map(([k,[n,id]])=>({id,n,r:'teacher',dept:DEPTS[gOf(k)<4?4:5]})),{id:'cele',n:'Mrs Z. Cele',r:'teacher',dept:DEPTS[1]},{id:'dlomo',n:'Mr L. Dlomo',r:'teacher',dept:DEPTS[4]},{id:'peters',n:'Mrs J. Peters',r:'teacher',dept:DEPTS[4]}];
 const HOMECLS={lerato:'11B',sipho:'9D',kamo:'2A',neo:'RRRA'};
 const cardFile=(n,c)=>c.file||(c.doc?{n:`Report card, ${n}, Term ${c.t} ${c.y}`,u:'doc/'+c.doc,p:1,t:'application/pdf'}:null);
 const personOf=k=>({lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO})[k.id].person;
@@ -516,7 +518,7 @@ const PARTS=['subjects','access','extra','up','auto','reports'];
 const OFF=ECD?PARTS:['gate'];
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newCode=()=>{let c;do c=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>ABC[b%32]).join('');while(IDCARDS.off[c]||Object.values(IDCARDS.on).includes(c));return c};
 const sampleCode=n=>{let a=hash(n),b=hash(n+'card');return Array.from({length:12},()=>{a=Math.imul(a^a>>>15,0x2c1b3c6d)+b>>>0;b=Math.imul(b^b>>>13,0x297a2d39)+a>>>0;return ABC[(a^b>>>11)>>>27]}).join('')};
-const IDCARDS={on:{},off:{}};
+const IDCARDS={on:{},off:{}},LREG={};
 {Object.keys(CLASSES).forEach(c=>{if(isEcd(c)!==ECD)delete CLASSES[c]});
 only(KIDS,k=>CLASSES[k.cls]);CLSMAP=null;
 const names=new Set(everyone()),here=o=>Object.keys(o).forEach(n=>{if(!names.has(n))delete o[n]}),kid=id=>KIDS.some(k=>k.id===id);
@@ -527,17 +529,18 @@ only(ACCESS,x=>names.has(x.n));only(CHOICES,x=>names.has(x.n));only(CHANGES,x=>C
 TEAMS.forEach(t=>only(t.m,n=>names.has(n)));FAMS.forEach(f=>only(f.m,n=>names.has(n)));only(FAMS,f=>f.m.length);
 only(SEEDPAY,r=>r.kid?kid(r.kid):!ECD||r.parts[0][0]==='fees');only(SEEDASK,r=>kid(r.kid));
 only(PERMS,p=>!OFF.includes(p[0]));
-if(ECD){Object.assign(INFO,{name:'Ridgeview Pre-school',full:'Ridgeview Pre-school',hours:'Mon to Fri, 06:30 to 17:00',cardFee:50});
+if(ECD){Object.assign(INFO,{name:'Ridgeview Pre-school',full:'Ridgeview Pre-school',hours:'Mon to Fri, 06:30 to 17:00'});
 PERMS.find(p=>p[0]==='plan')[1]='Calendar';delete ROLES.hod;delete ROLES.coach;only(TEAMS,t=>t.kind==='service');
 only(EVENTS,e=>/^(Civvies|Carols|School)/.test(e[1]));EVENTS.push([dt(2026,11,26,10,0),'Year-end concert','Butterfly room','event'],[dt(2026,12,4,12,0),'Progress reports','From the class teacher','event']);EVENTS.sort((a,b)=>a[0]-b[0]);
 only(NEWS,n=>['Enrolment','Fundraiser'].includes(n.cat));NEWS.push({cat:'Event',icon:'star',t:'Year-end concert',by:'Principal',at:dt(2026,10,28,10,0),when:dt(2026,11,26,10,0),x:'Families are welcome.'});NEWS.forEach(n=>{if(n.by==='Learner council')Object.assign(n,{by:'Principal',x:'The money goes to new outdoor toys.',px:'R10 each, under Payments. The money goes to new outdoor toys.'})});
 only(FORMS,f=>['reenrol','transport'].includes(f.id));FORMS[0].x=`Is your child coming back to ${INFO.name} next year?`;
-only(DUES,d=>d.id==='civ');DUES.push({id:'scard',g:'school',icon:'card',t:'Student card',s:'One per child',each:INFO.cardFee,who:'All learners',by:dt(2027,1,14),pc:35});
+only(DUES,d=>['civ','scard'].includes(d.id));
 Object.keys(SHOP).forEach(k=>{if(!['uniform','stationery'].includes(k))delete SHOP[k]});only(SHOP.stationery,()=>false);only(SHOP.uniform,x=>['School jersey','School bag'].includes(x.n));only(SHOPCATS,c=>['stationery','uniform'].includes(c[0]));only(PAYT,p=>!['gear','cafe','honours'].includes(p.id));
 const MOMS=['Nomvula','Thandi','Anele','Lerato','Priya','Chantel','Busisiwe','Zinhle'],DADS=['Sizwe','Mandla','Johan','Kagiso','Vusi','Riaan','Themba','Lunga'],GRANS=['Gogo Maria','Gogo Esther','Ouma Anna','Gogo Grace','Gogo Ruth'],tel=h=>`0${72+h%12} 555 ${String(1000+h%9000)}`;
 clsAll().forEach(c=>CLASSES[c].mates.forEach(n=>{const h=hash(n+'home'),last=n.split(' ').slice(1).join(' ');Object.assign(careOf(n),{home:{name:last,email:'',parents:[{n:MOMS[h%8]+' '+last,r:'Mother',p:tel(h)},{n:DADS[(h>>3)%8]+' '+last,r:'Father',p:tel(h>>4)}]},pick:[[GRANS[(h>>6)%5]+' '+last,'Grandmother',null]]})}));
-everyone().forEach(n=>{IDCARDS.on[n]=sampleCode(n)})}}
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,scores:PROG,idcards:IDCARDS},seed:{},
+}
+everyone().forEach(n=>{IDCARDS.on[n]=sampleCode(n)})}
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,scores:PROG,idcards:IDCARDS,lreg:LREG},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
 load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db8.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
