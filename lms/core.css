@@ -373,8 +373,6 @@ table{font-size:14px}
 .toc .tl+h3{margin-top:20px}
 .tl{display:flex;flex-direction:column;gap:2px}
 .lesson article h1{font-size:clamp(24px,3vw,32px)}
-.helper{margin-top:36px;padding:18px;border-radius:16px;background:var(--sunk)}
-.helper h2{font-size:17px;display:flex;align-items:center;gap:8px}
 
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .wd{font-size:12px;color:var(--faint);text-align:center;padding:4px 0}
@@ -408,7 +406,6 @@ table{font-size:14px}
 .bub{max-width:80%;padding:10px 14px;border-radius:14px}
 .bub.me{align-self:flex-end;background:var(--em);color:var(--em-ink)}
 .bub.them{align-self:flex-start;background:var(--sunk)}
-.bub.held{background:var(--amber-soft);color:var(--ink)}
 .bub .xs{opacity:.75;margin-top:2px}
 .mates{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2px 20px}
 .mates div{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -836,7 +833,6 @@ button.kid{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 .qo input{accent-color:var(--hue)}
 .folder .vid{margin-top:14px;padding:12px;border:0;border-radius:18px;background:color-mix(in srgb,var(--hue) 6%,#fff)}
 .folder .vid .tile{background:#fff;color:var(--hue)}
-.folder .helper{margin-top:14px;background:color-mix(in srgb,var(--hue) 6%,#fff)}
 .folder .toc{top:150px;max-height:calc(100dvh - 170px);border-color:color-mix(in srgb,var(--hue) 20%,#fff)}
 .folder .stackv>.card{border:0;border-radius:20px;background:color-mix(in srgb,var(--hue) 6%,#fff)}
 .folder .drop{background:#fff}
@@ -1304,9 +1300,6 @@ a.tab{text-decoration:none}
 .gtabs{align-items:center;gap:6px;margin-bottom:18px}.gtabs>span{font-weight:500;margin-right:4px}.gtabs .chip{min-width:42px;padding:6px 10px}
 .fs .chip,.pal,.phs label,.phf .btn{position:relative}
 
-.dchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
-.dchips .chip{flex:none}
-.eday{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
 .dayl{list-style:none;margin:0;padding:8px 20px}
 .dayl li{display:flex;align-items:center;gap:14px;min-height:56px;padding:9px 0;border-top:1px solid var(--line)}
 .dayl li:first-child{border-top:0}
@@ -1348,7 +1341,7 @@ a.tab{text-decoration:none}
 .gapk .k2{background:repeating-linear-gradient(135deg,var(--muted) 0 1.5px,transparent 1.5px 6px)}
 #prt{display:none}
 @media print{body:has(#prt)>:not(#prt){display:none!important}#prt{display:block;color:#000;font-size:11pt;--em:#444;--muted:#444;--sunk:#eee}#prt h1{font-size:18pt}#prt h2{font-size:13pt;margin:18pt 0 6pt}#prt h3{font-size:11pt;margin:12pt 0 2pt}#prt p{margin:2pt 0 6pt}#prt table{width:100%;border-collapse:collapse;font-size:9.5pt}#prt th,#prt td{padding:3pt 6pt 3pt 0;border-bottom:1px solid #bbb;text-align:left}#prt .r{text-align:right}#prt tr,#prt .hbr,#prt li{break-inside:avoid}#prt h2,#prt h3,#prt thead{break-after:avoid}#prt .brk{break-before:page}@page{margin:16mm}}
-@media(max-width:820px){.eday{grid-template-columns:minmax(0,1fr);gap:14px}.dayl{padding:4px 16px}}
+@media(max-width:820px){.dayl{padding:4px 16px}}
 .gbar{display:flex;gap:12px;align-items:center;margin-bottom:22px}
 .gbar .seg button{min-height:44px;padding:0 20px;font-size:15px}
 .gscanb{min-height:50px;padding:0 26px}
@@ -1395,3 +1388,5 @@ a.tab{text-decoration:none}
 .wrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.wrow .row{flex:1;min-width:0;border:0}
 .gcount{margin-top:12px}
 .day h3 small{margin-left:auto;padding:1px 9px;border-radius:99px;background:var(--em-soft);color:var(--em-text);font-size:13px;font-weight:500}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.lgrid .row{min-width:0;padding:8px 10px;gap:10px;border:0;border-radius:12px;background:var(--sunk)}.lgrid .grow{min-width:0}.lgrid .row>svg{display:none}
+@media (max-width:600px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lgrid .row{padding:8px;gap:8px}.lgrid .av{width:28px;height:28px;font-size:12px}.lgrid .t{font-size:14px;line-height:1.25}.lgrid .s{font-size:12.5px}}

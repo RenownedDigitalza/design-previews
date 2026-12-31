@@ -195,8 +195,6 @@ const sheet=h=>layer('sheet',h);
 const drawer=h=>layer('drawer',h);
 const dlgHead=(t,sub)=>`<div class="dh"><div><h2>${esc(t)}</h2>${sub?`<p class="muted small" style="margin-top:4px">${esc(sub)}</p>`:''}</div><button class="iconbtn" data-act="close" aria-label="Close">${ic('x')}</button></div>`;
 
-let AI=null;
-if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{AI=s}).catch(()=>{})}
 
 const STOP=new Set('where can i find my the is a an how do to see what show me get it for of in on at please where\'s whats what\'s does should am we our you your which page tab button go open check look view there are want need'.split(' '));
 const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w));
@@ -222,18 +220,15 @@ const out=$('#askout'),sug=$('#asksugg');if(sug)sug.style.display='none';
 const{res,ctx}=this.match(q);
 this.log.unshift(q);
 if(res.length&&res[0].sc>=0.55){this.show(res[0].d,ctx,res.slice(1,3).map(r=>r.d));return}
-if(AI){out.innerHTML=`<div class="ans"><p class="muted">${ic('spark','sm')} Reading your question…</p></div>`;
-try{const v=await AI.json(`You route questions inside a learning platform. Pick the ONE destination that answers the question, from this list only. Reply as JSON {"id": string|null, "context": string|null}. Use null id if nothing fits. context is one of the course ids if the question names a course, else null.\nDestinations:\n${this.dests.map(d=>`${d.id}: ${d.title}`).join('\n')}\nCourse ids: ${this.ctx.map(c=>c.id+' ('+c.names.join(', ')+')').join('; ')}\nQuestion: ${q}`,{modelTier:'quick'});
-const d=v&&this.dests.find(x=>x.id===v.id);if(d){this.show(d,v.context||ctx,[],true);return}}catch(e){}}
 out.innerHTML=`<div class="ans"><p><b>No exact match. Closest:</b></p><div class="sugg" style="margin:0">${(res.length?res.slice(0,3).map(r=>r.d):this.dests.slice(0,3)).map(d=>`<button type="button" data-dest="${d.id}">${ic('compass','sm')}<span>${esc(d.title)}</span></button>`).join('')}</div></div>`;
 out.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>this.show(this.dests.find(d=>d.id===b.dataset.dest),ctx)))},
-show(d,ctx,alts=[],viaAI){
+show(d,ctx,alts=[]){
 const out=$('#askout');if(!out)return;
 const c=d.needs?(ctx||d.defaultCtx&&d.defaultCtx()):null;
 const steps=d.steps(c);
-out.innerHTML=`<div class="ans"><div><p class="xs faint">${viaAI?ic('spark','sm')+' Matched by AI':'Found it'}</p><h3 style="margin-top:2px">${esc(d.title)}</h3>${d.note?`<p class="muted small" style="margin-top:4px">${esc(d.note(c))}</p>`:''}</div><div class="route">${steps.map((s,i)=>`${i?ic('right','sm'):''}<span>${esc(s.name)}</span>`).join('')}</div>${d.needs?`<div class="chips">${this.ctx.filter(x=>!x.hide).map(x=>`<button type="button" class="chip ${x.id===c?'on':''}" data-c="${x.id}">${esc(x.short)}</button>`).join('')}</div>`:''}<div class="btnrow"><button class="btn gold" type="button" id="gp-show">${ic('compass','sm')} Show me the way</button></div></div>${alts.length?`<p class="xs faint" style="margin-top:12px">Or did you mean</p><div class="sugg" style="margin-top:2px">${alts.map(a=>`<button type="button" data-dest="${a.id}">${ic('compass','sm')}<span>${esc(a.title)}</span></button>`).join('')}</div>`:''}`;
+out.innerHTML=`<div class="ans"><div><p class="xs faint">Found it</p><h3 style="margin-top:2px">${esc(d.title)}</h3>${d.note?`<p class="muted small" style="margin-top:4px">${esc(d.note(c))}</p>`:''}</div><div class="route">${steps.map((s,i)=>`${i?ic('right','sm'):''}<span>${esc(s.name)}</span>`).join('')}</div>${d.needs?`<div class="chips">${this.ctx.filter(x=>!x.hide).map(x=>`<button type="button" class="chip ${x.id===c?'on':''}" data-c="${x.id}">${esc(x.short)}</button>`).join('')}</div>`:''}<div class="btnrow"><button class="btn gold" type="button" id="gp-show">${ic('compass','sm')} Show me the way</button></div></div>${alts.length?`<p class="xs faint" style="margin-top:12px">Or did you mean</p><div class="sugg" style="margin-top:2px">${alts.map(a=>`<button type="button" data-dest="${a.id}">${ic('compass','sm')}<span>${esc(a.title)}</span></button>`).join('')}</div>`:''}`;
 out.querySelector('#gp-show').addEventListener('click',()=>{closeLayer(true);this.run(d,c)});
-out.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>this.show(d,b.dataset.c,alts,viaAI)));
+out.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>this.show(d,b.dataset.c,alts)));
 out.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>this.show(this.dests.find(x=>x.id===b.dataset.dest),ctx)))},
 run(d,c){
 App.cfg.onGuide?.();
