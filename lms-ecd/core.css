@@ -1083,6 +1083,7 @@ button.prow{cursor:pointer}
 .popt small{color:var(--muted);font-size:13px;text-align:right}
 .tfind{flex:0 1 300px}.tfind .ptags{display:none}.tfind .in{min-height:44px}
 .top .ask{flex:0 1 300px}
+@media (min-width:901px){.findm{display:none}}
 @media (max-width:900px){.tfind{display:none}.top .ask{flex:1}}
 .rlink{display:flex;align-items:center;gap:14px;flex:1;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 div.rlink{cursor:default}

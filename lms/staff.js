@@ -303,6 +303,7 @@ const copyX=async r=>{try{await navigator.clipboard.writeText(r);toast('Copied. 
 A.rday=a=>{S.rday=+a.value;S.redo=null;keepY()};
 A.regwhy=a=>{const{c,n}=a.dataset,d=+S.rday;ed('Why is '+n.split(' ')[0]+' absent?',[['w','Reason','sel',[['','Not known yet'],'Sick note received','Sick','Doctor or dentist','Family matter','School event','Other']]],{w:regNow(n,d,c).w},v=>{setDraft(c,n,{w:v.w});closeLayer(true);keepY()})};
 
+A.findl=()=>{history.pushState(null,'','#learners');App.render();$('#page .find input').focus()};
 R.learners=()=>head('Learners',all('learners')?addB('lrned','Add a learner'):'',seen('learners').length+' learners')+finder('Find a learner',[clsSel('learners')])+list(seen('learners').map(n=>({n,c:clsOf(n)})).sort((a,b)=>a.n.localeCompare(b.n)).map(y=>row({av:y.n,t:y.n,s:'Class '+y.c,q:'',cls:y.c,h:'learner-'+encodeURIComponent(y.n)})));
 const care=n=>kidOf(n)?{emerg:get('emerg',EMERG0),pick:get('pick',PICK0),home:HOME}:{emerg:[],pick:[],home:{},...CLASSES[clsOf(n)].care?.[n]};
 const dget=n=>kidOf(n)?get('dstat',DST0):care(n).det||{};
@@ -771,7 +772,7 @@ App.cfg.brand=INFO.name;App.cfg.sub=`${me().n} · ${ROLES[me().r].n}`;App.cfg.in
 const mine=DESTS.filter(d=>can(d.p)&&!(ECD&&['exam','tt','off'].includes(d.id))&&(!['daylog','dayact'].includes(d.id)||ecdCls().length)&&(!['skills','skillrep'].includes(d.id)||progCls().length)&&!(onlyEcd&&!['skills','skillrep'].includes(d.id)&&['subjects','marks','access','extra'].includes(d.p)));
 Guide.setup(mine,[],mine.filter((_,i)=>i%5===0).slice(0,5).map(d=>d.title));
 App.chrome()}
-App.cfg={onGuide:()=>{Object.assign(S,{tab:{},f:{},plan:'events',gal:'albums',gf:'',shop:'stationery',rday:RDAY});App.render()},find:()=>can('learners')?`<div class="tfind">${pick('top',[],{ph:'Find a learner',g:'topfind',list:()=>seen('learners').sort().map(n=>[n,'Class '+clsOf(n)]),on:n=>App.go('learner-'+encodeURIComponent(n))})}</div>`:'',onRender:()=>flt(),brand:INFO.name,sub:'',titleSuffix:'Lantern',initials:()=>'',unread:()=>!S.read,foot:'Lantern · working name<br>Sample data for a demo',askLabel:'Where is…?'};
+App.cfg={onGuide:()=>{Object.assign(S,{tab:{},f:{},plan:'events',gal:'albums',gf:'',shop:'stationery',rday:RDAY});App.render()},find:()=>can('learners')?`<div class="tfind">${pick('top',[],{ph:'Find a learner',g:'topfind',list:()=>seen('learners').sort().map(n=>[n,'Class '+clsOf(n)]),on:n=>App.go('learner-'+encodeURIComponent(n))})}</div>`:'',topExtra:()=>can('learners')?`<button class="iconbtn findm" data-act="findl" aria-label="Find a learner">${ic('search')}</button>`:'',onRender:()=>flt(),brand:INFO.name,sub:'',titleSuffix:'Lantern',initials:()=>'',unread:()=>!S.read,foot:'Lantern · working name<br>Sample data for a demo',askLabel:'Where is…?'};
 App.mount({...App.cfg,nav:[],tabs:[]});
 boot();
 App.render();
