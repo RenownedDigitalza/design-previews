@@ -1,170 +1,124 @@
-import { NOW, VERSION, SCHOOL, family, latest, save, asked, stateFor, sampleIp, esc, when, day, today, facts, mark } from './data.js';
+import { WORDING, VERSION } from './wording.js';
+import { send } from './send.js';
 
-const [code, mode] = location.hash.slice(1).split('/');
-const fam = family(code);
-const paper = mode === 'paper';
 const main = document.getElementById('main');
 const RELS = ['Mother', 'Father', 'Grandparent', 'Legal guardian'];
-const KEEP = `consent-draft-${code}-${mode}`;
-let draft = JSON.parse(sessionStorage.getItem(KEEP));
+const GRADES = ['Grade R', 'Grade 1', 'Grade 2', 'Grade 3'];
+const PARENT = ['name', 'rel', 'phone'];
+const DETAILS = [...PARENT, 'child', 'grade'];
+let request, sent;
 
-const kidsFor = ask => fam.kids.filter(k => asked(ask, draft.answers[k.id]));
-const steps = () => ['you', ...NOW.asks.filter(a => kidsFor(a).length).map(a => a.id), 'check'];
-const ready = id => {
-  if (id === 'you') return draft.name && draft.rel && (!paper || (draft.signed && draft.by));
-  const ask = NOW.asks.find(a => a.id === id);
-  return !ask || kidsFor(ask).every(k => draft.answers[k.id][id]);
-};
-const names = list => new Intl.ListFormat('en-ZA').format(list.map(k => k.name));
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const when = iso => new Intl.DateTimeFormat('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Johannesburg' }).format(new Date(iso));
+const stated = (name, rel) => WORDING.state.replace(/,? ?\{who\}/, () => [name, rel].filter(Boolean).map(t => `, ${t}`).join(''));
 
-const show = (html, id) => {
-  main.innerHTML = html;
-  main.dataset.step = id;
-  scrollTo(0, 0);
-  main.querySelector('h1').focus({ preventScroll: true });
-};
-const go = (id, back) => {
-  sessionStorage.setItem(KEEP, JSON.stringify(draft));
-  history.pushState({ id, back }, '');
-  render({ id, back });
-};
-const progress = id => {
-  const list = ['you', ...NOW.asks.filter(a => fam.kids.some(k => draft.answers[k.id][a.needs] !== 'no')).map(a => a.id), 'check'];
-  const at = list.indexOf(id) + 1;
-  return `<div class="progress"><button type="button" class="back" data-back ${at === 1 ? 'hidden' : ''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back</button><span>${at} of ${list.length}</span><i aria-hidden="true"><b style="scale:${at / list.length} 1"></b></i></div>`;
-};
-const problem = (id, text) => `<p class="err" id="${id}" hidden>${text}</p>`;
-const field = (id, label, value, attrs, err) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" value="${esc(value ?? '')}" required ${attrs}>${problem(`${id}-err`, err)}</div>`;
-
-const notice = `<dialog id="notice" aria-labelledby="notice-title" closedby="any"><div class="sheet"><div class="dhead"><h2 id="notice-title">Privacy notice</h2><form method="dialog"><button class="btn small">Close</button></form></div>${NOW.notice.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}<p class="quiet">${VERSION}</p></div></dialog>`;
+const star = '<span class="req" aria-hidden="true"> *</span>';
+const problem = (id, text) => `<p class="err" id="${id}-err" hidden>${text}</p>`;
+const field = (id, label, value, attrs, err, picks) => `<div class="field"><label for="${id}">${label}${star}</label><input id="${id}" name="${id}" value="${esc(value ?? '')}" required ${attrs}>${picks ? `<div class="chips">${picks.map(p => `<button type="button" data-pick="${id}" aria-pressed="${p === value}">${p}</button>`).join('')}</div>` : ''}${problem(id, err)}</div>`;
+const tick = (id, html) => `<div class="field"><label class="tick"><input type="checkbox" id="${id}" name="${id}" required><span>${html}</span></label>${problem(id, 'Please tick this box to send the form.')}</div>`;
+const noticeText = `${WORDING.notice.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}<p class="quiet">${VERSION}</p>`;
+const notice = `<dialog id="notice" aria-labelledby="notice-title" closedby="any"><div class="sheet"><div class="dhead"><h2 id="notice-title">Privacy notice</h2><form method="dialog"><button class="btn small">Close</button></form></div>${noticeText}</div></dialog>`;
 const noticeButton = '<button type="button" class="link" data-notice>Privacy notice</button>';
 
-const kidList = `<ul class="kids">${fam?.kids.map(k => `<li><b>${esc(k.name)}</b><span>${k.grade}</span></li>`).join('')}</ul>`;
-
-const you = back => show(`${progress('you')}<form novalidate data-form="you" data-back-to="${back ?? ''}">
-<h1 tabindex="-1">Your child's details and photos</h1>
-${kidList}
-<p class="promise">${NOW.promise}</p>
-${field('name', 'Your name and surname', draft.name, 'autocomplete="name" autocapitalize="words" enterkeyhint="next"', 'Please fill in your name and surname.')}
-<div class="field"><label for="rel">Your relationship to ${fam.kids.length > 1 ? 'the children' : esc(fam.kids[0].name)}</label><input id="rel" name="rel" value="${esc(draft.rel ?? '')}" required autocapitalize="sentences" autocomplete="off" enterkeyhint="next">
-<div class="chips">${RELS.map(r => `<button type="button" data-rel="${r}" aria-pressed="${draft.rel === r}">${r}</button>`).join('')}</div>${problem('rel-err', 'Please tap or type your relationship.')}</div>
-${paper ? `<div class="officebox">${field('signed', 'Date signed on the paper', draft.signed, `type="date" max="${today()}"`, 'Please fill in the date on the paper. It cannot be in the future.')}${field('by', 'Added by', draft.by, 'autocomplete="off" autocapitalize="words"', 'Please fill in who is adding this form.')}</div>` : ''}
-<div class="actions"><button class="btn pri">${back ? 'Save' : 'Continue'}</button>${noticeButton}</div></form>${notice}`, 'you');
-
-const question = (ask, back) => {
-  const kids = kidsFor(ask);
-  show(`${progress(ask.id)}<form novalidate data-form="${ask.id}" data-back-to="${back ?? ''}">
-<h1 tabindex="-1" id="q">${esc(ask.q)}</h1>
-${facts(ask)}
-${kids.map(k => `<fieldset aria-describedby="${k.id}-err"><legend>${esc(k.name)}</legend><div class="yn">${['yes', 'no'].map(v => `<label class="${v}"><input type="radio" name="${k.id}" value="${v}" required ${draft.answers[k.id][ask.id] === v ? 'checked' : ''}><span>${v === 'yes' ? 'Yes' : 'No'}</span></label>`).join('')}</div>${problem(`${k.id}-err`, `Please choose yes or no for ${esc(k.name)}.`)}</fieldset>`).join('')}
-<div class="actions"><button class="btn pri">${back ? 'Save' : 'Continue'}</button>${noticeButton}</div></form>${notice}`, ask.id);
+const show = html => {
+  main.innerHTML = html;
+  scrollTo(0, 0);
 };
 
-const summary = (answers, asks, change) => asks.filter(a => fam.kids.some(k => answers[k.id]?.[a.id])).map(a => `<section class="line"><div><h2>${esc(a.q)}</h2>${fam.kids.filter(k => answers[k.id]?.[a.id]).map(k => `<p><span>${esc(k.name)}</span>${mark(answers[k.id][a.id])}</p>`).join('')}</div>${change ? `<button type="button" class="link" data-change="${a.id}" aria-label="Change: ${esc(a.short)}">Change</button>` : ''}</section>`).join('');
-
-const stated = () => paper ? `I state that this paper form was added by me, ${draft.by}.` : stateFor(`${draft.name}, ${draft.rel}`);
-const check = () => show(`${progress('check')}<form novalidate data-form="check">
-<h1 tabindex="-1">Check your answers</h1>
-<section class="line"><div><h2>${esc(draft.name)}</h2><p><span>${esc(draft.rel)}${paper ? `, signed ${day(draft.signed)}` : ''}</span></p></div><button type="button" class="link" data-change="you" aria-label="Change your name or relationship">Change</button></section>
-${summary(draft.answers, NOW.asks, true)}
-<div class="field"><label class="tick"><input type="checkbox" id="sure" name="sure" required><span>${paper ? 'These answers match the signed paper form, and the school has kept the paper.' : NOW.declare}</span></label>${problem('sure-err', 'Please tick this box to send the answers.')}</div>
-<div class="field"><label class="tick"><input type="checkbox" id="mine" name="mine" required><span>${esc(stated())}</span></label>${problem('mine-err', 'Please tick this box to send the answers.')}</div>
-${paper ? '' : `<div class="field"><label class="tick"><input type="checkbox" id="keep" name="keep" required><span>${esc(NOW.keep)}</span></label>${problem('keep-err', 'Please tick this box to send the answers.')}</div>`}
-<div class="actions"><button class="btn pri">${paper ? 'Save the paper form' : 'Send my answers'}</button>${noticeButton}</div></form>${notice}`, 'check');
+const form = (v = {}) => {
+  request = crypto.randomUUID();
+  show(`<form novalidate id="consent">
+<h1 tabindex="-1">Consent form</h1>
+<p>${esc(WORDING.promise)}</p>
+<p class="quiet noprint"><span class="req" aria-hidden="true">*</span> Required</p>
+${field('name', 'Your name and surname', v.name, 'maxlength="120" autocomplete="name" autocapitalize="words"', 'Please fill in your name and surname.')}
+${field('rel', 'Your relationship to the child', v.rel, 'maxlength="60" autocomplete="off" autocapitalize="sentences"', 'Please tap or type your relationship.', RELS)}
+${field('phone', 'Your cell number', v.phone, 'type="tel" maxlength="20" pattern="[+]?[0-9 ]{10,19}" autocomplete="tel"', 'Please fill in your cell number, at least 10 digits.')}
+${field('child', "Child's name and surname", v.child, 'maxlength="120" autocomplete="off" autocapitalize="words"', "Please fill in your child's name and surname.")}
+${field('grade', "Child's grade", v.grade, 'maxlength="40" autocomplete="off" autocapitalize="sentences"', 'Please tap or type the grade.', GRADES)}
+${WORDING.asks.map(a => `<fieldset aria-describedby="${a.id}-facts"><legend>${esc(a.q)}${star}</legend><dl class="facts" id="${a.id}-facts">${a.facts.map(([k, t]) => `<div><dt>${esc(k)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><div class="yn">${[['yes', 'Yes'], ['no', 'No']].map(([x, t]) => `<label class="${x}"><input type="radio" name="${a.id}" value="${x}" required ${v[a.id] === x ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${problem(a.id, 'Please choose yes or no.')}</fieldset>`).join('')}
+<div class="ticks">${tick('sure', `${esc(WORDING.declare)}${star}`)}
+${tick('mine', `<span id="stated">${esc(stated(v.name, v.rel))}</span>${star}`)}
+${tick('keep', `<span class="noprint">${esc(WORDING.keep)}</span><span class="paper">${esc(WORDING.keepPaper)}</span>${star}`)}</div>
+<div class="paper sign"><p>Signature</p><p>Date</p></div>
+<div class="actions"><button class="btn pri">Send</button>${noticeButton}</div>${problem('send', '')}
+</form>${notice}<section class="paper pnotice"><h2>Privacy notice</h2>${noticeText}</section>`);
+};
 
 const done = () => {
-  const r = latest(code);
-  show(`<div class="done"><h1 tabindex="-1">${paper ? 'Paper form saved' : `Thank you, ${esc(r.name.split(' ')[0])}`}</h1>
-<p class="quiet">${r.paper ? `Signed on paper ${day(r.paper.signed)}, added ${when(r.at)}` : `Answered ${when(r.at)}`}<br>${esc(r.name)}, ${esc(r.rel)}</p>
-${summary(r.answers, NOW.asks)}
-<div class="actions noprint">${paper ? '<a class="btn pri" href="school.html">Back to the list</a>' : '<button type="button" class="btn" data-again>Change my answers</button><button type="button" class="btn" data-print>Print or save a copy</button>'}${noticeButton}</div></div>${notice}`, 'done');
+  const line = (k, t) => `<div><dt>${esc(k)}</dt><dd>${esc(t)}</dd></div>`;
+  show(`<div class="done"><h1 tabindex="-1">Thank you</h1>
+<p>Sent on ${when(sent.at)}. To change an answer later, fill in this form again.</p>
+<dl class="facts">${line('Submitted by', `${sent.name}, ${sent.rel}`)}${line('Cell number', sent.phone)}${line('Child', `${sent.child}, ${sent.grade}`)}${WORDING.asks.map(a => line(a.q, sent[a.id] === 'yes' ? 'Yes' : 'No')).join('')}</dl>
+<div class="actions noprint"><button type="button" class="btn pri" data-another>Fill in for another child</button><button type="button" class="btn" data-change>Change my answers</button><button type="button" class="btn" data-print>Print or save a copy</button>${noticeButton}</div></div>${notice}`);
+  main.querySelector('h1').focus({ preventScroll: true });
 };
 
-const begin = () => {
-  const last = paper ? null : latest(code);
-  draft = { name: last?.name, rel: last?.rel, signed: '', by: '', answers: Object.fromEntries(fam.kids.map(k => [k.id, { ...last?.answers[k.id] }])) };
-};
-
-const render = ({ id, back }) => {
-  if (id === 'done') return done();
-  if (!draft) begin();
-  const list = steps();
-  const missing = list.slice(0, Math.max(list.indexOf(id), 0)).find(s => !ready(s));
-  const at = missing ?? (list.includes(id) ? id : 'check');
-  if (at === 'you') return you(back);
-  if (at === 'check') return check();
-  question(NOW.asks.find(a => a.id === at), back);
-};
-
-const fail = bad => {
-  main.querySelectorAll('.err').forEach(e => { e.hidden = true; });
-  main.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
-  bad.forEach(input => {
-    const id = `${input.type === 'radio' ? input.name : input.id}-err`;
-    document.getElementById(id).hidden = false;
-    input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-describedby', id);
+const errorOf = input => document.getElementById(`${input.name}-err`);
+const flag = (input, bad) => {
+  errorOf(input).hidden = !bad;
+  document.getElementsByName(input.name).forEach(i => {
+    if (bad) {
+      i.setAttribute('aria-invalid', 'true');
+      i.setAttribute('aria-describedby', `${input.name}-err`);
+    } else {
+      i.removeAttribute('aria-invalid');
+      i.removeAttribute('aria-describedby');
+    }
   });
-  bad[0]?.focus();
-  return bad.length > 0;
 };
 
-main.addEventListener('submit', e => {
-  const form = e.target.closest('[data-form]');
-  if (!form) return;
+main.addEventListener('submit', async e => {
+  if (e.target.id !== 'consent') return;
   e.preventDefault();
-  const id = form.dataset.form;
-  form.querySelectorAll('input:not([type=radio]):not([type=checkbox])').forEach(i => { i.value = i.value.trim(); });
-  if (fail([...form.querySelectorAll('input')].filter(i => !i.checkValidity()))) return;
-  const data = Object.fromEntries(new FormData(form));
-  if (id === 'check') {
-    const { name, rel, signed, by, answers } = draft;
-    save(code, { at: new Date().toISOString(), name, rel, wording: VERSION, state: stated(), keep: paper ? NOW.keepPaper : NOW.keep, ip: sampleIp(paper ? 'office' : code), ...(paper && { paper: { signed, by } }), answers });
-    draft = null;
-    sessionStorage.removeItem(KEEP);
-    history.replaceState({ id: 'done' }, '');
-    return done();
+  const f = e.target;
+  DETAILS.forEach(id => { f.elements[id].value = f.elements[id].value.replace(/\s+/g, ' ').trim(); });
+  const inputs = [...f.querySelectorAll('input')];
+  inputs.forEach(i => flag(i, !i.checkValidity()));
+  const bad = inputs.find(i => !i.checkValidity());
+  if (bad) return bad.focus();
+  const data = Object.fromEntries(new FormData(f));
+  const button = f.querySelector('.pri');
+  const err = document.getElementById('send-err');
+  button.disabled = true;
+  button.textContent = 'Sending';
+  err.hidden = true;
+  try {
+    const { at } = await send({ ...data, sure: f.sure.checked, mine: f.mine.checked, keep: f.keep.checked, request, version: VERSION });
+    sent = { ...data, at };
+    done();
+  } catch (x) {
+    err.textContent = x.status === 429 ? 'Too many tries. Please wait an hour and try again.' : x.status === 400 ? 'The form has changed. Please refresh the page and fill it in again.' : 'Not sent. Check your internet and try again.';
+    err.hidden = false;
+    button.disabled = false;
+    button.textContent = 'Send';
   }
-  if (id === 'you') Object.assign(draft, data);
-  else {
-    Object.entries(data).forEach(([kid, v]) => { draft.answers[kid][id] = v; });
-    fam.kids.forEach(k => NOW.asks.filter(a => !asked(a, draft.answers[k.id])).forEach(a => { delete draft.answers[k.id][a.id]; }));
-  }
-  const list = steps();
-  const back = form.dataset.backTo;
-  go(back ? list.find(s => !ready(s)) ?? back : list[list.indexOf(id) + 1], back);
 });
 
 main.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
-  if ('back' in d) history.back();
   if ('notice' in d) document.getElementById('notice').showModal();
   if ('print' in d) print();
-  if ('again' in d) { begin(); go('check'); }
-  if (d.change) go(d.change, 'check');
-  if (d.rel) {
-    const input = document.getElementById('rel');
-    input.value = d.rel;
+  if ('another' in d) { form(Object.fromEntries(PARENT.map(k => [k, sent[k]]))); document.getElementById('child').focus(); }
+  if ('change' in d) { form(sent); main.querySelector('h1').focus({ preventScroll: true }); }
+  if (d.pick) {
+    const input = document.getElementById(d.pick);
+    input.value = b.textContent;
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 });
 
 main.addEventListener('input', e => {
-  if (e.target.id === 'rel') main.querySelectorAll('[data-rel]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rel === e.target.value.trim()));
-  const id = `${e.target.type === 'radio' ? e.target.name : e.target.id}-err`;
-  if (e.target.checkValidity()) {
-    document.getElementById(id).hidden = true;
-    e.target.closest('form').querySelectorAll(`[name="${e.target.name}"]`).forEach(i => { if (i.checkValidity()) i.removeAttribute('aria-invalid'); });
+  const i = e.target;
+  main.querySelectorAll(`[data-pick="${i.name}"]`).forEach(b => b.setAttribute('aria-pressed', b.textContent === i.value.trim()));
+  if (i.checkValidity()) flag(i, false);
+  if (i.name === 'name' || i.name === 'rel') {
+    const f = i.form;
+    document.getElementById('stated').textContent = stated(f.elements.name.value.trim(), f.elements.rel.value.trim());
+    f.mine.checked = false;
   }
 });
 
-if (!fam) show(`<h1 tabindex="-1">Please open the link ${SCHOOL} sent you</h1><p class="quiet">This link is not complete or no longer works. Ask the school office for a new one.</p>`, 'nolink');
-else {
-  addEventListener('popstate', e => e.state && (draft ? render(e.state) : done()));
-  addEventListener('hashchange', () => location.reload());
-  const first = history.state ?? { id: !paper && latest(code) ? 'done' : 'you' };
-  history.replaceState(first, '');
-  render(first);
-}
+form();
