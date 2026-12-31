@@ -386,7 +386,7 @@ INFO.words=['stupid','idiot','moron','dumb','shut up','hate you','hit you','kill
 const LEET={'@':'a','4':'a','$':'s','5':'s','0':'o','1':'i','3':'e'};
 const badWord=t=>{const s=` ${t.toLowerCase().split(/[^\p{L}\d@$]+/u).map(w=>/\p{L}/u.test(w)?w.replace(/[@4$5013]/g,c=>LEET[c]).replace(/(.)\1{2,}/gu,'$1'):w).join(' ')} `;return INFO.words.find(w=>new RegExp(` ${w.toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(s|es|ed|er|ers|ing)? `,'u').test(s))};
 const ansOf=(f,n)=>{if(!f.yn)return'';const k=kidOf(n),v=store.get('forms',{})[f.id];return k?v?.a?.[k.id]||'':hash(n+f.id+'a')%100<82?'Yes':'No'};
-const FAMS=[{id:'f1',n:'van der Merwe',m:['Hannah van der Merwe','Johan van der Merwe'],email:'vandermerwe.family@gmail.com',in:'2026-01-12'},{id:'f2',n:'Zulu',m:['Bongani Zulu','Lindiwe Zulu'],email:'zulu.family@gmail.com',in:'2026-01-13'}];
+const FAMS=[{id:'f1',n:'van der Merwe',m:['Hannah van der Merwe','Johan van der Merwe'],email:'vandermerwe.family@gmail.com',tel:'082 555 0164',in:'2026-01-12'},{id:'f2',n:'Zulu',m:['Bongani Zulu','Lindiwe Zulu'],email:'zulu.family@gmail.com',tel:'073 555 0138',in:'2026-01-13'}];
 const DONORS=[['Pretorius Motors',15000],['Old Ridgeviewians Club',12000],['Coetzee Attorneys',7500],['The Naidoo family',3000],['Anonymous',2000],['The Khumalo family',1500],['The Molefe family',800]].map(([n,a])=>({n,a}));
 const donate=(n,a)=>{const d=DONORS.find(x=>x.n.toLowerCase()===n.trim().toLowerCase());if(d)d.a+=a;else DONORS.push({n:n.trim(),a})};
 const MARKS={},REG={};
@@ -411,7 +411,7 @@ const payN=x=>x.t||'Shop: '+SHOPCATS.find(c=>c[0]===x.id)[1];
 const refCode=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 const dueCode=d=>d.ref||refCode(d.t.split(' ')[0]);
 const partsFor=(sums,code)=>Object.entries(sums).map(([k,v])=>[k,v,payT(k).a,code||payT(k).r]);
-const payRef=(r,name)=>r.parts.map(x=>x[3]+'-'+refCode(name)).join(', ');
+const payRef=r=>r.parts.map(x=>x[3]+'-'+refCode(famNo('home'))).join(', ');
 const PERMS=[['classes','Classes and attendance'],['learners','Learner records'],['private','Medical, contact and ID details'],['subjects','Subjects and lessons'],['marks','Marking and marks'],['up','Moving learners up a grade'],['plan','Calendar, exams/tests and timetable'],['news','Announcements'],['talk','Messages'],['watch','Read everyone’s messages'],['gallery','Gallery, groups and awards'],['forms','Forms'],['gate','Gate scanning'],['extra','Extra lessons'],['access','Extensions and exam support'],['pay','Payments and school fees'],['accounts','Bank accounts and references'],['shop','Shop and stationery'],['orders','Orders'],['auto','Automations'],['reports','Reports'],['clock','Staff clock-in and hours'],['staff','Staff and roles'],['school','School details']];
 const REACH=['classes','learners','subjects','marks','up','plan','news','talk','gallery','forms','access','reports'];
 const LEVELS=[['','Off'],['own','Own'],...(ECD?[]:[['dept','Department']]),['all','School']];
@@ -481,7 +481,16 @@ const whoText=w=>Array.isArray(w)?w.length>2?w.length+' learners':w.map(whoLab).
 const FEE0={'-2':800,'-1':850,0:900,1:950,2:950,3:950,4:1000,5:1000,6:1000,7:1050,8:1100,9:1100,10:1250,11:1250,12:1400};
 const FEES=[{id:'t4',t:'Term 4 2026',at:dt(2026,10,6),due:dt(2026,11,30),g:{...FEE0},sib:0}];
 const LEDGER={};
-const accounts=()=>{const f=[{id:'home',n:HOME.name,m:KIDS.map(KIDNAME)},...FAMS],in_=new Set(f.flatMap(x=>x.m));return[...f,...[...everyone(),...Object.keys(UP.moved).filter(n=>!UP.moved[n].to)].filter(n=>!in_.has(n)).map(n=>({id:n,n:n.split(' ').slice(1).join(' '),m:[n]}))]};
+const accounts=()=>{const f=[{id:'home',n:HOME.name,m:KIDS.map(KIDNAME)},...FAMS],in_=new Set(f.flatMap(x=>x.m));return[...f,...[...everyone(),...Object.keys(UP.moved).filter(n=>!UP.moved[n].to)].filter(n=>!in_.has(n)).map(n=>({id:n,n:lastOf(n),m:[n]}))]};
+const NUMS={f:{},l:{},b:{},lastF:140,lastL:1000};
+const bareN=n=>n.replace(/ \(RS [\d-]+\)$/,'');
+const lastOf=n=>bareN(n).split(' ').slice(1).join(' ');
+const famNo=id=>NUMS.f[id];
+const learnNo=n=>{const k=kidOf(n);return k?personOf(k).no:NUMS.l[n]};
+const bornOf=n=>{const k=kidOf(n);if(k)return personOf(k).dob;const d=NUMS.b[n];return d?`${+d.slice(8)} ${MONTHS[+d.slice(5,7)-1]} ${d.slice(0,4)}`:''};
+const accId=n=>kidOf(n)?'home':famOf(n)?.id||n;
+const nextL=()=>`RS 26-${++NUMS.lastL}`;
+const numbering=()=>{const was=NUMS.lastF+NUMS.lastL;everyone().forEach(n=>{if(!kidOf(n)&&!NUMS.l[n])NUMS.l[n]=nextL()});accounts().forEach(x=>{const own=x.m.filter(n=>n!==x.id&&NUMS.f[n]);if(!NUMS.f[x.id])NUMS.f[x.id]=own.length?NUMS.f[own[0]]:'F-'+String(++NUMS.lastF).padStart(4,'0');own.forEach(n=>delete NUMS.f[n])});return was!==NUMS.lastF+NUMS.lastL};
 const payDay=w=>w.startsWith('Today')?NOW:new Date(w.replace(/^[A-Z][a-z]{2} /,'')+' 2026');
 const feeLines=x=>{const h=hash(x.id+'fees')%100,l=FEES.flatMap(f=>x.m.flatMap((n,i)=>{const c=gOf(yearCls(n)),a=f.g[c]||0,o=[{t:f.t+' · '+n.split(' ')[0],a,d:f.at}];if(i&&f.sib)o.push({t:'Sibling discount · '+n.split(' ')[0],a:-Math.round(a*f.sib/100),d:f.at});return o}));
 if(x.id==='home')store.get('pay7',SEEDPAY).filter(r=>r.status==='paid').forEach(r=>r.parts.filter(p=>p[0]==='fees').forEach(p=>l.push({t:'Paid online',a:-p[1],d:payDay(r.when),how:'Card'})));
@@ -558,15 +567,17 @@ clsAll().forEach(c=>CLASSES[c].mates.forEach(n=>{const h=hash(n+'home'),last=n.s
 }
 everyone().forEach(n=>{IDCARDS.on[n]=sampleCode(n)});STAFF.forEach(s=>{STAFFCARDS.on[s.id]=sampleCode(s.id+'staff')})}
 const WORK0=INFO.staffIn,STAFF0=new Set(STAFF.map(s=>s.id));
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,scans:SCANS,scores:PROG,idcards:IDCARDS,staffcards:STAFFCARDS,stafflog:STAFFLOG,lreg:LREG,cycle:CYCLE},seed:{},
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,scans:SCANS,scores:PROG,idcards:IDCARDS,staffcards:STAFFCARDS,stafflog:STAFFLOG,lreg:LREG,cycle:CYCLE,nums:NUMS},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
-load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db9.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
+load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db10.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
 KIDS.forEach(k=>Object.defineProperty(k,'data',{configurable:true,get:()=>viewOf(k)}));
 FAMILY.albums.forEach(x=>{if(x.who)x.k=kidsIn(x.who)});[...FORMS,...DUES].forEach(x=>{x.kids=kidsIn(x.who)});
 Object.entries(PHOTOS).forEach(([k,v])=>{IMG[k]={id:k,tall:v.tall,src:()=>v.d,full:()=>v.d}});paint()},
-save(...ks){CLSMAP=null;if(store.held()){this.load();return false}try{ks.forEach(k=>LS.set('db9.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
-reset(){LS.keys().filter(k=>k.startsWith('db9.')).forEach(k=>LS.del(k));this.load()}};
+save(...ks){CLSMAP=null;if(store.held()){this.load();return false}numbering();try{[...new Set([...ks,'nums'])].forEach(k=>LS.set('db10.'+k,this.text(this.parts[k])));return true}catch(e){this.load();toast('No space left for more photos in this demo','alert');return false}},
+reset(){LS.keys().filter(k=>k.startsWith('db10.')).forEach(k=>LS.del(k));this.load()}};
+numbering();
+Object.keys(NUMS.l).forEach(n=>{const h=hash(n+'born'),g=gOf(clsOf(n)),two=v=>String(v).padStart(2,'0');NUMS.b[n]=`${2020-g}-${two(1+h%12)}-${two(1+(h>>4)%28)}`;NUMS.l[n]=NUMS.l[n].replace('26-',two(26-h%Math.min(6,g+4))+'-')});
 Object.entries(DB.parts).forEach(([k,p])=>{DB.seed[k]=DB.text(p)});
-if(LS.keys().some(k=>/^db\d/.test(k)&&!k.startsWith('db9.')))LS.keys().forEach(k=>LS.del(k));
+if(LS.keys().some(k=>/^db\d/.test(k)&&!k.startsWith('db10.')))LS.keys().forEach(k=>LS.del(k));
 DB.load();
