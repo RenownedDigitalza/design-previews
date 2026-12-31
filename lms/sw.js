@@ -5,7 +5,7 @@ const SHELL = ['./', 'core.css', 'core.js', 'school.js', 'start.js', 'family.js'
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'no-cache' })))));
 });
 
 self.addEventListener('activate', (e) => {
@@ -24,9 +24,11 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.search || !url.pathname.startsWith(BASE)) return;
   const path = url.pathname.slice(BASE.length);
   if (path && !/^((img|vendor)\/)?[\w-]+\.(js|css|svg|webp)$/.test(path)) return;
-  e.respondWith(fetch(e.request).then((res) => {
+  e.respondWith(fetch(url.href, { cache: 'no-cache' }).then((res) => {
     if (res.status === 200) e.waitUntil(keep(e.request, res.clone()));
-    return res;
+    const headers = new Headers(res.headers);
+    headers.set('cache-control', 'no-cache');
+    return new Response(res.body, { status: res.status, headers });
   }, async (err) => {
     const hit = await caches.match(e.request);
     if (hit) return hit;
