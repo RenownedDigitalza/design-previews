@@ -362,6 +362,7 @@ const EMERG0=[];
 const PICK0=[];
 const SEEDPAY=[{id:'P-1056',parts:[['event',180,'main','CHOIR']],what:'Choir festival in Pretoria · Lerato',amt:180,when:'Today 08:12',status:'pending'},{id:'P-1055',parts:[['stationery',65,'main','STAT']],what:'Maths set',kid:'sipho',amt:65,when:'Sat 31 Oct',status:'failed',note:'The bank declined the card. No money was taken.'},{id:'P-1051',parts:[['cafe',50,'main','CAFE']],what:'Chicken wrap, Orange juice',kid:'lerato',amt:50,when:'Fri 30 Oct',status:'paid'},{id:'P-1048',parts:[['stationery',25,'main','STAT']],what:'Black pens, pack of 5',kid:'sipho',amt:25,when:'Tue 27 Oct',status:'paid'},{id:'P-1042',parts:[['fees',500,'main','FEES']],what:'School fees · Term 4',amt:500,when:'15 Oct',status:'paid'},{id:'P-1040',parts:[['stationery',35,'main','STAT']],what:'Exam pad',kid:'lerato',amt:35,when:'14 Oct',status:'paid'}];
 const SEEDASK=[{id:'RQ-SEED1',sums:{gear:110},kid:'sipho',what:'Rugby pin, Crest socks (size 6–8)',lines:[['Rugby pin',35],['Crest socks (size 6–8)',75]],amt:110,cafe:false,at:'Today 07:50',status:'waiting'}];
+{const T=t=>PERIODS.findIndex(p=>p[0]===t);new Set(Object.keys(CLASSES).map(k=>dataOf(k).classes)).forEach(l=>{l.push(...[2,4,1,3,5].flatMap((from,i)=>l.filter(r=>r[0]===from).map(r=>{const p=T(r[2]),q=p>=0&&p<2&&PERIODS[p][1]===r[3]?PERIODS[p^1]:[r[2],r[3]];return[6+i,r[1],...q,r[4]]})));l.sort((x,y)=>x[0]-y[0]||x[2].localeCompare(y[2]))})}
 const EVENTS=SCHOOL.events;
 const INFO={name:'Ridgeview School',full:'Ridgeview School',brand:'',crest:'',feesWarn:'Can’t pay by the due date? Please talk to the school office about a payment plan.',slots:['10:00 break','12:15 break'],collect:'12 Jan 2027',extra:'Maths and Science, Wednesdays 14:30',extraSubs:['Mathematics','Physical Sciences'],extraDays:['Wed 4 Nov · 14:30','Wed 11 Nov · 14:30'],nameFee:60,cardFee:50,latePct:10,staffIn:'07:15',mail:'office@ridgeview.example',hours:'Mon to Fri, 07:30 to 14:30'};
 const FORMS=[
@@ -446,7 +447,14 @@ const TERMDAY=[dt(2026,3,27),dt(2026,6,26),dt(2026,10,2),dt(2026,12,4)];
 const cardAvg=l=>Math.round(l.reduce((a,x)=>a+x[1],0)/(l.length||1));
 {const l=roster('9A');[[3,['Accounting','Geography']],[8,['Physical Sciences','Life Sciences']]].forEach(([i,subs],j)=>CHOICES.push({id:'c'+(j+1),n:l[i],g:10,subs,at:dt(2026,10,30,9+j,15),st:'wait'}));
 CHANGES.push({id:'x1',cls:'11B',c:'eng',on:dt(2026,11,4),a:'10:00',st:'off',why:'Teacher training'},{id:'x2',cls:'9D',c:'m9',on:dt(2026,11,5),a:'10:00',st:'move',to:dt(2026,11,6),ta:'12:15',tb:'13:00',where:'Room 3',why:''})}
-const lessonsOn=(d,day)=>{const at=x=>CHANGES.filter(h=>h.cls===d.cls&&h.c===x[1]&&sameD(h.on,day)&&h.a===x[2])[0];return[...d.classes.filter(x=>x[0]===day.getDay()).map(x=>{const h=at(x);return{c:x[1],a:x[2],b:x[3],k:x[4],i:d.classes.indexOf(x),st:h?.st||'',h}}),...CHANGES.filter(h=>h.cls===d.cls&&h.st==='move'&&sameD(h.to,day)&&d.courses.some(c=>c.id===h.c)).map(h=>({c:h.c,a:h.ta,b:h.tb,k:'Moved here',st:'here',where:h.where,h}))].sort((x,y)=>x.a.localeCompare(y.a))};
+const CYCLE=[];
+const isoD=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+const shutDay=day=>EVENTS.some(e=>e[3]==='closed'&&!e[4]&&!e[0].getHours()&&sameD(e[0],day));
+const cycAt=day=>CYCLE.filter(x=>x.on<=isoD(day)).at(-1);
+const dayNo=day=>{const w=day.getDay(),c=cycAt(day),end=isoD(day);if(!(w%6)||shutDay(day))return 0;if(!c?.n)return w;let k=0;for(const d=new Date(c.on+'T00:00');isoD(d)<end;d.setDate(d.getDate()+1))if(d.getDay()%6&&(c.off==='run'||!shutDay(d)))k++;return(c.no-1+k)%c.n+1};
+const cycTag=day=>{const n=cycAt(day)?.n&&dayNo(day);return n?' · Day '+n:''};
+const cycN=()=>CYCLE.at(-1)?.n||0;
+const lessonsOn=(d,day)=>{const no=dayNo(day);const at=x=>CHANGES.filter(h=>h.cls===d.cls&&h.c===x[1]&&sameD(h.on,day)&&h.a===x[2])[0];return[...d.classes.filter(x=>x[0]===no).map(x=>{const h=at(x);return{c:x[1],a:x[2],b:x[3],k:x[4],i:d.classes.indexOf(x),st:h?.st||'',h}}),...CHANGES.filter(h=>h.cls===d.cls&&h.st==='move'&&sameD(h.to,day)&&d.courses.some(c=>c.id===h.c)).map(h=>({c:h.c,a:h.ta,b:h.tb,k:'Moved here',st:'here',where:h.where,h}))].sort((x,y)=>x.a.localeCompare(y.a))};
 const sameD=(a,b)=>a.toDateString()===b.toDateString();
 const famOf=n=>FAMS.find(f=>f.m.includes(n));
 const careOf=n=>{const c=CLASSES[clsOf(n)];c.care=c.care||{};return c.care[n]=c.care[n]||{}};
@@ -541,7 +549,7 @@ clsAll().forEach(c=>CLASSES[c].mates.forEach(n=>{const h=hash(n+'home'),last=n.s
 }
 everyone().forEach(n=>{IDCARDS.on[n]=sampleCode(n)});STAFF.forEach(s=>{STAFFCARDS.on[s.id]=sampleCode(s.id+'staff')})}
 const WORK0=INFO.staffIn,STAFF0=new Set(STAFF.map(s=>s.id));
-const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,scores:PROG,idcards:IDCARDS,staffcards:STAFFCARDS,stafflog:STAFFLOG,lreg:LREG},seed:{},
+const DB={parts:{lerato:SCHOOL,sipho:SIPHO,kamo:KAMO,neo:NEO,evs:EVENTS,kids:KIDS,classes:CLASSES,family:FAMILY,fams:FAMS,teams:TEAMS,fees:FEES,ledger:LEDGER,teach:TEACH,news:NEWS,snotes:SNOTES,dues:DUES,packs:PACKS,shop:SHOP,lessons:LESSONS,taskdoc:TASKDOC,info:INFO,forms:FORMS,donors:DONORS,marks:MARKS,reg:REG,access:ACCESS,rules:RULES,reach:ROLES,up:UP,weight:WEIGHT,take:TAKE,choices:CHOICES,changes:CHANGES,cards:CARDS,people:STAFF,home:HOME,details:DETAILS,consent:CONSENT,cats:SHOPCATS,accts:ACCTS,payt:PAYT,photos:PHOTOS,daylog:DAYLOG,scores:PROG,idcards:IDCARDS,staffcards:STAFFCARDS,stafflog:STAFFLOG,lreg:LREG,cycle:CYCLE},seed:{},
 text:v=>JSON.stringify(v,(k,x)=>k==='data'||k==='events'?undefined:x),
 read:t=>JSON.parse(t,(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x),
 load(){CLSMAP=null;Object.entries(this.parts).forEach(([k,p])=>{const v=this.read(LS.get('db8.'+k)||this.seed[k]);if(Array.isArray(p))p.splice(0,p.length,...v);else{Object.keys(p).forEach(x=>delete p[x]);Object.assign(p,v)}});
