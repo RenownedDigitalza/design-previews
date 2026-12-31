@@ -1,4 +1,4 @@
-import { NOW, VERSION, SCHOOL, family, latest, save, asked, esc, when, day, today, facts, mark } from './data.js';
+import { NOW, VERSION, SCHOOL, family, latest, save, asked, stateFor, sampleIp, esc, when, day, today, facts, mark } from './data.js';
 
 const [code, mode] = location.hash.slice(1).split('/');
 const fam = family(code);
@@ -62,11 +62,13 @@ ${kids.map(k => `<fieldset aria-describedby="${k.id}-err"><legend>${esc(k.name)}
 
 const summary = (answers, asks, change) => asks.filter(a => fam.kids.some(k => answers[k.id]?.[a.id])).map(a => `<section class="line"><div><h2>${esc(a.q)}</h2>${fam.kids.filter(k => answers[k.id]?.[a.id]).map(k => `<p><span>${esc(k.name)}</span>${mark(answers[k.id][a.id])}</p>`).join('')}</div>${change ? `<button type="button" class="link" data-change="${a.id}" aria-label="Change: ${esc(a.short)}">Change</button>` : ''}</section>`).join('');
 
+const stated = () => paper ? `I state that this paper form was added by me, ${draft.by}.` : stateFor(`${draft.name}, ${draft.rel}`);
 const check = () => show(`${progress('check')}<form novalidate data-form="check">
 <h1 tabindex="-1">Check your answers</h1>
 <section class="line"><div><h2>${esc(draft.name)}</h2><p><span>${esc(draft.rel)}${paper ? `, signed ${day(draft.signed)}` : ''}</span></p></div><button type="button" class="link" data-change="you" aria-label="Change your name or relationship">Change</button></section>
 ${summary(draft.answers, NOW.asks, true)}
-<div class="field"><label class="tick"><input type="checkbox" id="sure" required><span>${paper ? 'These answers match the signed paper form, and the school has kept the paper.' : NOW.declare}</span></label>${problem('sure-err', 'Please tick this box to send the answers.')}</div>
+<div class="field"><label class="tick"><input type="checkbox" id="sure" name="sure" required><span>${paper ? 'These answers match the signed paper form, and the school has kept the paper.' : NOW.declare}</span></label>${problem('sure-err', 'Please tick this box to send the answers.')}</div>
+<div class="field"><label class="tick"><input type="checkbox" id="mine" name="mine" required><span>${esc(stated())}</span></label>${problem('mine-err', 'Please tick this box to send the answers.')}</div>
 <div class="actions"><button class="btn pri">${paper ? 'Save the paper form' : 'Send my answers'}</button>${noticeButton}</div></form>${notice}`, 'check');
 
 const done = () => {
@@ -116,7 +118,7 @@ main.addEventListener('submit', e => {
   const data = Object.fromEntries(new FormData(form));
   if (id === 'check') {
     const { name, rel, signed, by, answers } = draft;
-    save(code, { at: new Date().toISOString(), name, rel, wording: VERSION, ...(paper && { paper: { signed, by } }), answers });
+    save(code, { at: new Date().toISOString(), name, rel, wording: VERSION, state: stated(), ip: sampleIp(paper ? 'office' : code), ...(paper && { paper: { signed, by } }), answers });
     draft = null;
     sessionStorage.removeItem(KEEP);
     history.replaceState({ id: 'done' }, '');
@@ -153,7 +155,7 @@ main.addEventListener('input', e => {
   const id = `${e.target.type === 'radio' ? e.target.name : e.target.id}-err`;
   if (e.target.checkValidity()) {
     document.getElementById(id).hidden = true;
-    e.target.closest('form').querySelectorAll(`[name="${e.target.name}"], #sure`).forEach(i => { if (i.checkValidity()) i.removeAttribute('aria-invalid'); });
+    e.target.closest('form').querySelectorAll(`[name="${e.target.name}"]`).forEach(i => { if (i.checkValidity()) i.removeAttribute('aria-invalid'); });
   }
 });
 

@@ -111,7 +111,13 @@ summary{min-height:44px;align-content:center;color:var(--em-text);font-weight:50
 details h4{margin-top:16px}
 details>p{margin-top:8px}
 
+.views{width:min(320px,100%);margin-top:20px}
+.stated{margin-top:10px}
+[data-view=records] .filters>.tabs,[data-view=records] search select{display:none}
+[data-view=records] search{grid-template-columns:1fr}
+
 @media(min-width:801px){
+[data-view=records] .filters{grid-template-columns:1fr}
 .filters{grid-template-columns:auto 1fr;gap:16px}
 search{grid-template-columns:1fr 160px 220px}
 search input{grid-column:auto}
@@ -123,6 +129,7 @@ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:8px 0 1
 tbody th{grid-column:1/-1;padding-right:80px}
 [data-open]{min-height:44px;padding:0;font-size:1.125rem}
 .grade{position:absolute;right:0;top:18px;padding:0}
+.recs td[data-label]{grid-column:1/-1}
 tbody td[data-label]{display:flex;justify-content:space-between;gap:8px;padding:0;font-size:.9375rem}
 td[data-label]::before{content:attr(data-label);color:var(--muted)}
 .wait{grid-column:1/-1}
