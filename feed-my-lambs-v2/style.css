@@ -296,6 +296,16 @@ header { view-transition-name: top; }
 .asked .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 44px 0 90px; }
 
 @media (min-width: 701px) { .peek { translate: 0; } }
+@media (min-width: 1001px) and (max-height: 820px) {
+  .hero { height: clamp(430px, 100svh - 130px, 690px); padding-top: 30px; }
+  .title h1 { font-size: min(7.4vw, 15svh); white-space: nowrap; }
+  .tag { font-size: 16px; padding: 7px 15px 8px; }
+  .tag:nth-of-type(1) { left: -3%; top: -18px; }
+  .tag:nth-of-type(2) { right: -3%; top: auto; bottom: -20px; }
+  .tag:nth-of-type(3) { left: 2%; bottom: -24px; }
+  .title br { display: none; }
+  .say { margin-top: 32px; }
+}
 @media (max-width: 1140px) {
   .links { display: none; }
   header .btn.main { border-color: var(--pink); background: var(--pink); color: var(--navy); }

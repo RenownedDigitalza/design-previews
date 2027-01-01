@@ -25,6 +25,7 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0xfff0cf, 1.15));
 const sun = new THREE.DirectionalLight(0xfffaf0, 2.2);
 sun.position.set(-5, 9, 7);
 sun.castShadow = true;
+sun.shadow.autoUpdate = false;
 sun.shadow.mapSize.set(768, 768);
 Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 5, bottom: -4, near: 1, far: 26 });
 sun.shadow.radius = 5;
@@ -111,7 +112,7 @@ const acts = {
   walker: { frame(v) {
     const h = herd[v.el.dataset.n], c = cast[h.name];
     ground.visible = true;
-    act(c, { yaw: h.yaw, turn: h.yaw * -0.35, p: trot + walk * c.beat + c.phase, k: h.pace, spring: 0.8 });
+    act(c, { x: v.x, yaw: h.yaw, turn: h.yaw * -0.35, p: trot + walk * c.beat + c.phase, k: h.pace, spring: 0.8 });
   } },
   peep: { up: 0.1, y: 0.95, half: 1.2, who: ['pink'], auto: ['pink'], frame() {
     const lean = sin(time * 1.5);
@@ -162,7 +163,7 @@ const acts = {
 
 const views = [...document.querySelectorAll('canvas[data-act]')].map((el) => ({ el, ctx: el.getContext('2d'), act: acts[el.dataset.act], name: el.dataset.act, cam: new THREE.PerspectiveCamera(22, 1, 0.1, 100), hops: {}, on: false }));
 const walkers = views.filter((v) => v.name === 'walker'), [start, end] = ['hero', 'finale'].map((n) => views.find((v) => v.name === n));
-walkers.forEach((v, i) => { v.hops = herd[i].hops; v.on = true; });
+walkers.forEach((v, i) => { v.hops = herd[i].hops; v.on = true; v.x = i * 5 - 5; });
 const spotted = new THREE.Vector3();
 const seat = (v, x, z) => {
   spotted.set(x, 0, z).project(v.cam);
@@ -175,7 +176,7 @@ const aimAt = (v, x, y, half, up) => {
   v.cam.updateMatrixWorld();
 };
 const WALK = 1.75;
-const stand = (v, up) => { aimAt(v, 0, 1.28, WALK, up); v.foot = seat(v, 0, 0)[1]; };
+const stand = (v, up) => { aimAt(v, v.x, 1.28, WALK, up); v.foot = seat(v, v.x, 0)[1]; };
 let sharp = min(devicePixelRatio, 2);
 const measure = () => {
   let w = 1, h = 1;
@@ -195,21 +196,46 @@ const measure = () => {
       aimAt(v, 0, ch / 2 / v.unit - floorGap / v.unit, ch / 2 / v.unit, up);
     } else if (v.name !== 'walker') aimAt(v, 0, y, max(half, wide / v.cam.aspect), up);
   }
-  renderer.setSize(w, h, false);
+  const tile = walkers[0].el.width;
+  renderer.setSize(max(w, tile * 3), h + tile, false);
 };
-const shoot = (v) => {
-  const { width: w, height: h } = v.el;
-  for (const name in cast) cast[name].holder.visible = false;
-  meadow.visible = paws.visible = cross.visible = ground.visible = false;
-  hops = v.hops;
-  v.act.frame(v);
-  renderer.setViewport(0, 0, w, h);
-  renderer.setScissor(0, 0, w, h);
-  renderer.render(scene, v.cam);
-  v.ctx.clearRect(0, 0, w, h);
-  v.ctx.drawImage(gl, 0, gl.height - h, w, h, 0, 0, w, h);
-  if (v.el.style.background) v.el.style.background = '';
-  v.drawn = true;
+const sheet = [];
+const paste = () => {
+  for (const [v, x, y] of sheet) {
+    const { width: w, height: h } = v.el;
+    v.ctx.clearRect(0, 0, w, h);
+    v.ctx.drawImage(gl, x, gl.height - y - h, w, h, 0, 0, w, h);
+    if (v.el.style.background) v.el.style.background = '';
+    v.drawn = true;
+  }
+  sheet.length = 0;
+};
+const shoot = (list) => {
+  let x = 0, y = 0, tall = 0;
+  const flock = list.filter((v) => v.name === 'walker');
+  const draw = (v) => {
+    hops = v.hops;
+    v.act.frame(v);
+  };
+  for (const v of list) {
+    const { width: w, height: h } = v.el;
+    if (x + w > gl.width) [x, y, tall] = [0, y + tall, 0];
+    if (y + h > gl.height) { paste(); x = y = tall = 0; }
+    const next = flock.indexOf(v);
+    if (next < 1) {
+      for (const name in cast) cast[name].holder.visible = false;
+      meadow.visible = paws.visible = cross.visible = ground.visible = false;
+      (next ? [v] : flock).forEach(draw);
+    }
+    sun.shadow.needsUpdate = next < 1;
+    renderer.setViewport(x, y, w, h);
+    renderer.setScissor(x, y, w, h);
+    renderer.render(scene, v.cam);
+    sheet.push([v, x, y]);
+    x += w;
+    tall = max(tall, h);
+  }
+  paste();
 };
 
 const trail = pick('.path'), grove = pick('.grove'), STEP = 6;
@@ -389,11 +415,41 @@ const follow = (gap) => {
   for (const { el, top } of movers) el.classList.toggle('clear', calm || herd[0].y > top - 170);
 };
 
-let last = 0, slow = 0, frames = 0, turnOf = 0, redraw = false, nextHop = time + 1.5;
+const arrows = { ArrowDown: 1, ArrowUp: -1 }, pages = { PageDown: 1, PageUp: -1, ' ': 1 };
+let gliding = false, place = 0, target = 0, push = 0, since = 0;
+const glide = (gap) => {
+  if (!gliding) return;
+  if (push && time - since > 0.16) target += push * 1100 * gap;
+  target = clamp(target, 0, document.documentElement.scrollHeight - innerHeight);
+  place += (target - place) * (1 - exp(-gap / 0.08));
+  if (!push && abs(target - place) < 0.5) { place = target; gliding = false; }
+  scrollTo({ top: place, behavior: 'instant' });
+};
+const release = () => { push = 0; };
+addEventListener('keydown', (e) => {
+  const page = pages[e.key], way = arrows[e.key] ?? page;
+  if (!way) { gliding = false; push = 0; return; }
+  if (calm || time < doors || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || (e.shiftKey && e.key !== ' ')) return;
+  if (pick('[popover]:popover-open') || (e.key === ' ' && e.target.closest('a, button'))) return;
+  e.preventDefault();
+  if (push && push === way) return;
+  if (!gliding) place = target = scrollY;
+  gliding = true;
+  if (page) { target += (e.shiftKey ? -1 : 1) * page * innerHeight * 0.85; return; }
+  push = way;
+  since = time;
+  target += way * 80;
+});
+addEventListener('keyup', (e) => { if (arrows[e.key] === push) release(); });
+addEventListener('blur', release);
+for (const kind of ['wheel', 'pointerdown', 'touchstart']) addEventListener(kind, () => { gliding = false; push = 0; }, { passive: true });
+
+let last = 0, slow = 0, frames = 0, turnOf = 0, lean = false, redraw = false, nextHop = time + 1.5;
 const loop = (now) => {
   const gap = min((now - last) / 1000, 0.05) || 0.016;
   if (time > doors + 3 && ++frames > 60) {
     slow = slow * 0.95 + (now - last) * 0.05;
+    lean ||= slow > 19;
     if (slow > 30 && sharp > 1.5) { sharp = max(1.5, sharp - 0.25); slow = frames = 0; measure(); redraw = true; }
   }
   last = now;
@@ -416,6 +472,7 @@ const loop = (now) => {
     }
     shown = slid;
   }
+  glide(gap);
   follow(gap);
   const live = views.filter((v) => v.on);
   if (time > max(nextHop, doors + 2.6)) {
@@ -425,13 +482,13 @@ const loop = (now) => {
     nextHop = time + 1.6 + Math.random() * 1.6;
   }
   const busy = speed > 0.02 || stride > 0;
-  const swift = gap < 0.012;
+  const swift = lean || gap < 0.012;
   turnOf++;
-  live.forEach((v, i) => { if (redraw || (!swift && (v === start || (v.name === 'walker' && busy))) || (turnOf + i) % 2) shoot(v); });
+  shoot(live.filter((v) => redraw || (!swift && (v === start || (v.name === 'walker' && busy))) || (turnOf + (v.name === 'walker')) % 2));
   redraw = false;
   requestAnimationFrame(loop);
 };
-const pose = () => { time = 5; stride = 0; at = goal(); follow(1); views.filter((v) => v.on).forEach(shoot); };
+const pose = () => { time = 5; stride = 0; at = goal(); follow(1); shoot(views.filter((v) => v.on)); };
 
 const seen = new IntersectionObserver((list) => {
   for (const e of list) views.find((v) => v.el === e.target).on = e.isIntersecting;
@@ -447,7 +504,7 @@ new ResizeObserver(() => {
   if (calm) return pose();
   if (!opening) return;
   at = goal();
-  shoot(start);
+  shoot([start]);
   requestAnimationFrame(loop);
   if (!back) setTimeout(() => { intro.classList.add('go'); doors = time + 0.15; }, max(0, 1700 - performance.now() + hello));
 }).observe(main);
@@ -470,7 +527,7 @@ main.addEventListener('click', (e) => {
   if (lamb >= 0) return poke(walkers[lamb], herd[lamb].name);
   const v = views.find((o) => o.el === e.target && o.act.who);
   if (!v) return;
-  shoot(v);
+  shoot([v]);
   const r = v.el.getBoundingClientRect();
   const [near] = v.act.who.map((name) => {
     const c = cast[name];
