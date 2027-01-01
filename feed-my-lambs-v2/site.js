@@ -415,7 +415,8 @@ const follow = (gap) => {
   for (const { el, top } of movers) el.classList.toggle('clear', calm || herd[0].y > top - 170);
 };
 
-let last = 0, slow = 0, frames = 0, turnOf = 0, lean = false, redraw = false, nextHop = time + 1.5;
+let last = 0, slow = 0, frames = 0, turnOf = 0, lean = false, redraw = false, nextHop = time + 1.5, seenAt = scrollY, movedAt = -9;
+const desk = matchMedia('(pointer: fine)').matches;
 const loop = (now) => {
   const gap = min((now - last) / 1000, 0.05) || 0.016;
   if (time > doors + 3 && ++frames > 60) {
@@ -454,7 +455,13 @@ const loop = (now) => {
   const busy = speed > 0.02 || stride > 0;
   const swift = lean || gap < 0.012;
   turnOf++;
-  shoot(live.filter((v) => redraw || (!swift && (v === start || (v.name === 'walker' && busy))) || (turnOf + (v.name === 'walker')) % 2));
+  if (scrollY !== seenAt) movedAt = time;
+  seenAt = scrollY;
+  const rolling = desk && time - movedAt < 0.15;
+  if (rolling) shoot(live.filter((v) => redraw || !v.drawn || (v.name === 'walker' && turnOf % 3 === 0)));
+  else shoot(live.filter((v) => redraw || (!swift && (v === start || (v.name === 'walker' && busy))) || (turnOf + (v.name === 'walker')) % 2));
+  const next = !rolling && time > doors + 2 && views.find((v) => !v.drawn);
+  if (next) shoot([next]);
   redraw = false;
   requestAnimationFrame(loop);
 };
