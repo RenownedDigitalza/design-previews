@@ -155,42 +155,8 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   </div></div>
 </section>
 
-<section class="visit" id="visit">
-  <div class="wrap">
-    <div class="box">
-      <canvas class="trio" data-act="finale" role="img" aria-label="The four children waving hello as the lambs arrive"></canvas>
-      <div>
-        <h2>Come and meet us</h2>
-        <p>Tell us about your child and when you’d like to come. We’ll confirm your visit on WhatsApp.</p>
-        <div class="ctas">
-          <a class="btn main" href="book.html">Book a visit</a>
-          <a class="btn" href="questions.html">Questions parents ask</a>
-        </div>
-      </div>
-      <dl>
-        <div><dt>Phone</dt><dd><a href="tel:+27786200878">078 620 0878</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:feedmylambs@gmail.com">feedmylambs@gmail.com</a></dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="where" id="map">
-  <div class="wrap">
-    <div class="place">
-      <span class="peers" aria-hidden="true"><i><b></b></i></span>
-      <div class="spot">
-        <h2>Find us in Die Heuwel</h2>
-        <p>2 Sering Street, Die&nbsp;Heuwel, Emalahleni,&nbsp;1042</p>
-        <a class="btn main" href="https://www.google.com/maps/search/?api=1&amp;query=2%20Sering%20Street%2C%20Die%20Heuwel%2C%20Emalahleni" target="_blank" rel="noopener">Get directions</a>
-      </div>
-      <iframe class="map" src="https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&amp;output=embed" title="Google map showing 2 Sering Street, Die Heuwel" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
-
-<section id="reviews">
-  <div class="wrap"><div>
+<section class="turn" id="reviews">
+  <div class="wrap"><div data-side="r">
     <div class="head"><h2>What parents say</h2></div>
     <ul class="swipe">
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
@@ -198,6 +164,28 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
       <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
     </ul>
   </div></div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div class="box" id="map">
+      <canvas class="trio" data-act="finale" role="img" aria-label="The four children waving hello as the lambs arrive"></canvas>
+      <div class="spot">
+        <h2>Come and meet us</h2>
+        <p>Tell us about your child and when you’d like to come. We’ll confirm your visit on WhatsApp.</p>
+        <div class="ctas">
+          <a class="btn main" href="book.html">Book a visit</a>
+          <a class="btn" href="questions.html">Questions parents ask</a>
+        </div>
+        <dl>
+          <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=2%20Sering%20Street%2C%20Die%20Heuwel%2C%20Emalahleni" target="_blank" rel="noopener">2 Sering Street, Die&nbsp;Heuwel, Emalahleni,&nbsp;1042</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+27786200878">078 620 0878</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:feedmylambs@gmail.com">feedmylambs@gmail.com</a></dd></div>
+        </dl>
+      </div>
+      <iframe class="map" src="https://www.google.com/maps?q=2+Sering+Street,+Die+Heuwel,+Emalahleni&amp;output=embed" title="Google map showing 2 Sering Street, Die Heuwel" loading="lazy"></iframe>
+    </div>
+  </div>
 </section>
 </main>
 <script>
