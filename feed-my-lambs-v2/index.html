@@ -36,11 +36,11 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
 <header>
   <div class="wrap">
     <a class="logo" href="#main"><img src="media/logo.webp" alt="" width="288" height="132"><span>Feed My <span>Lambs</span><small>Nursery School</small></span></a>
-    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#join">Joining</a><a href="#map">Find us</a><a href="questions.html">Questions</a></nav>
+    <nav class="links" aria-label="Main"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#join">Joining</a><a href="#map">Find us</a><a href="questions.html">Questions</a></nav>
     <a class="btn main" href="book.html">Book a visit</a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#join">Joining</a><a href="#map">Find us</a><a href="questions.html">Questions</a><a href="book.html">Book a visit</a></nav>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#join">Joining</a><a href="#map">Find us</a><a href="questions.html">Questions</a><a href="book.html">Book a visit</a></nav>
 </header>
 
 <main id="main">
@@ -128,23 +128,10 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   </div>
 </section>
 
-<section class="turn" id="staff">
+<section class="turn" id="founder">
   <div class="wrap"><div data-side="r">
-    <h2>Meet the shepherds</h2>
-    <ul class="leads">
-      <li><span class="face">S</span><h3>Ma’am Seipati</h3><p>Founder</p></li>
-      <li><span class="face">B</span><h3>Ma’am Bontle</h3><p>Principal</p></li>
-    </ul>
-    <ul class="team" tabindex="0" aria-label="Our teachers">
-      <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
-      <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
-      <li><span class="face" style="--n: 2"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
-      <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
-      <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
-      <li><span class="face" style="--n: 2"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
-      <li><span class="face" style="--n: 0"></span><h3>Teacher’s name</h3><p>Grade RRR</p></li>
-      <li><span class="face" style="--n: 1"></span><h3>Teacher’s name</h3><p>Grade RR</p></li>
-    </ul>
+    <h2>Meet our founder</h2>
+    <div class="lead"><span class="face">S</span><h3>Ma’am Seipati</h3></div>
   </div></div>
 </section>
 
@@ -152,17 +139,6 @@ window.hello = Promise.all([lambs.decode(), document.fonts.load('40px "Lilita On
   <div class="wrap"><div data-side="l">
     <div class="row"><div class="head"><h2>Three steps to join</h2></div><canvas class="scene" data-act="off" role="img" aria-label="A boy with a backpack walking to school with a blue lamb"></canvas></div>
     <ol class="steps"><li><h3>Book a visit</h3></li><li><h3>Enrol your child</h3></li><li><h3>Settle in</h3></li></ol>
-  </div></div>
-</section>
-
-<section class="turn" id="reviews">
-  <div class="wrap"><div data-side="r">
-    <div class="head"><h2>What parents say</h2></div>
-    <ul class="swipe">
-      <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
-      <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
-      <li><p>Parent’s review to come</p><h3>Parent’s name</h3></li>
-    </ul>
   </div></div>
 </section>
 
@@ -204,8 +180,8 @@ if (held?.wide === innerWidth) {
   <div class="wrap">
     <div class="name"><img src="media/logo.webp" alt="" width="288" height="132" loading="lazy"><strong>Feed My Lambs<small>Nursery School</small></strong></div>
     <address>2 Sering Street, Die&nbsp;Heuwel, Emalahleni,&nbsp;1042<br><a href="tel:+27786200878">078 620 0878</a><br><a href="mailto:feedmylambs@gmail.com">feedmylambs@gmail.com</a><br>Monday to Friday, 06:30 to 17:30</address>
-    <nav aria-label="Footer"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#staff">Teachers</a><a href="#join">Joining</a><a href="#map">Find us</a><a href="questions.html">Questions</a><a href="book.html">Book a visit</a></nav>
-    <p class="note">Draft for review. Hours, fees, meals and staff clearances still need to be confirmed. The email address, teachers’ names and parent reviews are placeholders.</p>
+    <nav aria-label="Footer"><a href="#classes">Classes</a><a href="#day">Our day</a><a href="gallery.html">Gallery</a><a href="#join">Joining</a><a href="#map">Find us</a><a href="questions.html">Questions</a><a href="book.html">Book a visit</a></nav>
+    <p class="note">Draft for review. Fees, meals and staff clearances still need to be confirmed. The email address is a placeholder.</p>
   </div>
 </footer>
 </body>
