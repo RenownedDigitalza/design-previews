@@ -415,35 +415,6 @@ const follow = (gap) => {
   for (const { el, top } of movers) el.classList.toggle('clear', calm || herd[0].y > top - 170);
 };
 
-const arrows = { ArrowDown: 1, ArrowUp: -1 }, pages = { PageDown: 1, PageUp: -1, ' ': 1 };
-let gliding = false, place = 0, target = 0, push = 0, since = 0;
-const glide = (gap) => {
-  if (!gliding) return;
-  if (push && time - since > 0.16) target += push * 1100 * gap;
-  target = clamp(target, 0, document.documentElement.scrollHeight - innerHeight);
-  place += (target - place) * (1 - exp(-gap / 0.08));
-  if (!push && abs(target - place) < 0.5) { place = target; gliding = false; }
-  scrollTo({ top: place, behavior: 'instant' });
-};
-const release = () => { push = 0; };
-addEventListener('keydown', (e) => {
-  const page = pages[e.key], way = arrows[e.key] ?? page;
-  if (!way) { gliding = false; push = 0; return; }
-  if (calm || time < doors || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || (e.shiftKey && e.key !== ' ')) return;
-  if (pick('[popover]:popover-open') || (e.key === ' ' && e.target.closest('a, button'))) return;
-  e.preventDefault();
-  if (push && push === way) return;
-  if (!gliding) place = target = scrollY;
-  gliding = true;
-  if (page) { target += (e.shiftKey ? -1 : 1) * page * innerHeight * 0.85; return; }
-  push = way;
-  since = time;
-  target += way * 80;
-});
-addEventListener('keyup', (e) => { if (arrows[e.key] === push) release(); });
-addEventListener('blur', release);
-for (const kind of ['wheel', 'pointerdown', 'touchstart']) addEventListener(kind, () => { gliding = false; push = 0; }, { passive: true });
-
 let last = 0, slow = 0, frames = 0, turnOf = 0, lean = false, redraw = false, nextHop = time + 1.5;
 const loop = (now) => {
   const gap = min((now - last) / 1000, 0.05) || 0.016;
@@ -472,7 +443,6 @@ const loop = (now) => {
     }
     shown = slid;
   }
-  glide(gap);
   follow(gap);
   const live = views.filter((v) => v.on);
   if (time > max(nextHop, doors + 2.6)) {

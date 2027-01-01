@@ -4,7 +4,7 @@
   --big: 'Lilita One', system-ui, sans-serif; --head: 'Fredoka', system-ui, sans-serif; --body: 'Nunito', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--yellow); scroll-padding-top: 90px; -webkit-tap-highlight-color: transparent; }
+html { background: var(--yellow); scroll-padding-top: 90px; scrollbar-color: var(--navy) var(--yellow); -webkit-tap-highlight-color: transparent; }
 .settled { scroll-behavior: smooth; }
 body { margin: 0; color: var(--navy); font: 18px/1.55 var(--body); background: var(--cream) url(media/monogram.svg) 50% 0 / 240px; overflow-x: clip; }
 img, svg { display: block; }
