@@ -335,9 +335,16 @@ header { view-transition-name: top; }
   .rating a { justify-content: flex-start; gap: 8px; }
   .rating svg { width: 88px; }
   .head .creed { font-size: 19px; line-height: 1.38; }
-  .spot { padding: 30px 18px 24px; }
+  .spot { padding: 22px 16px 18px; }
+  .spot h2 { font-size: 34px; }
+  .spot p { margin-top: 10px; font-size: 16px; line-height: 1.4; }
+  .visit .ctas { gap: 8px; margin-top: 16px; }
+  .visit dl { gap: 0; margin-top: 14px; }
+  .visit dl div { display: grid; grid-template-columns: 66px 1fr; align-items: baseline; padding: 5px 0; }
+  .visit dt { font-size: 14px; }
+  .visit dd { font-size: 15px; line-height: 1.35; }
   .spot::after { inset: auto 0 -11px; width: auto; height: 11px; background: radial-gradient(circle at 50% 0, var(--yellow) 10.5px, #0000 11px) 0 0 / 22px 11px round; }
-  .map { height: 280px; min-height: 0; border-radius: 0 0 24px 24px; }
+  .map { height: 230px; min-height: 0; border-radius: 0 0 24px 24px; }
   .peers { --u: .36; gap: 4px; }
   .row { grid-template-columns: 1fr; }
   .scene { height: 232px; margin-top: -46px; }
@@ -385,6 +392,6 @@ header { view-transition-name: top; }
   .team { grid-auto-columns: 100px; gap: 14px; }
   .team .face { width: 96px; height: 96px; }
   .visit .box { padding: 8px; border-radius: 32px; }
-  .visit .btn { width: 100%; }
+  .visit .btn { width: 100%; min-height: 46px; padding-block: 8px; font-size: 16px; }
 }
 @media (max-width: 345px) { header .logo img { display: none; } }
