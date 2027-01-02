@@ -1392,3 +1392,4 @@ a.tab{text-decoration:none}
 @media (max-width:600px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lgrid .row{padding:8px;gap:8px}.lgrid .av{width:28px;height:28px;font-size:12px}.lgrid .t{font-size:14px;line-height:1.25}.lgrid .s{font-size:12.5px}}
 .form>.mebox{padding-top:20px;border-top:1px solid var(--line)}.mebox .chips:empty{display:none}.mebox .chip{min-height:44px}
 .recst{display:flex;gap:10px;align-items:flex-start}.recst .ic{flex:none;margin-top:3px;color:var(--em)}
+.yeart td:first-child{min-width:104px}.yeart .tot td{font-weight:600;border-top:2px solid var(--line2)}@media (max-width:600px){.yeart th,.yeart td{padding-left:6px;padding-right:6px;font-size:14px}}
